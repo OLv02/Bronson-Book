@@ -75,6 +75,7 @@ Press Play and the page plays the whole tune in its written form, such as AABB. 
 - **Metronome click:** an optional click on every beat, with an accent on beat 1.
 - **Tempo:** each tune starts at a learning-friendly default of 80 to 120 bpm. You can move the slider from 40 to 220 bpm while it plays, and the music speeds up or slows down smoothly without restarting.
 - **Start from any bar:** tap a bar in the chord chart to start there, with a count-in, so you can drill one tricky change.
+- **Link to a tune:** add `#tune-` and the songbook number to the page address, for example `https://olv02.github.io/Bronson-Book/#tune-46` for Spootiskerry. The address bar updates as you change tunes, so you can copy the link for any tune.
 - **Loop:** plays the tune over and over, carrying the pickup notes into each new time through.
 - **Previewing a chord:** tap a chord button while stopped to hear one bass note and one strum.
 

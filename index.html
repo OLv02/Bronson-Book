@@ -673,7 +673,12 @@ $("tempo").oninput=()=>{
 $("vol").oninput=()=>{$("volOut").textContent=$("vol").value+"%";if(gBus)gBus.gain.value=($("vol").value/100)*1.6};
 ["flip","alt"].forEach(id=>{$(id).checked=store.get(id,$(id).checked);$(id).onchange=()=>{store.set(id,$(id).checked);drawBoard(-1,null)}});
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!only&&!["INPUT","SELECT","BUTTON","TEXTAREA","AUDIO","SUMMARY"].includes(document.activeElement.tagName)&&!document.activeElement.classList.contains("bar")){e.preventDefault();mode?stop():begin(0)}});
-loadSong(store.get("song",47));
+// Deep links: index.html#tune-46 opens tune #46; the address bar follows the current tune.
+function hashTune(){const m=/^#tune-(\d+)$/.exec(location.hash);if(!m)return null;const n=+m[1];return SONGS.some(x=>x.n===n)||SBN[n]?n:null}
+function markHash(){try{if(location.hash!=="#tune-"+curN)history.replaceState(null,"","#tune-"+curN)}catch(e){}}
+const _loadSong=loadSong;loadSong=function(n){_loadSong(n);markHash()};
+window.addEventListener("hashchange",()=>{const n=hashTune();if(n!==null&&n!==curN)loadSong(n)});
+loadSong(hashTune()??store.get("song",47));
 </script>
 
 </body></html>
