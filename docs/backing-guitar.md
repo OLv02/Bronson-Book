@@ -4,7 +4,7 @@ Oct 25, 2026 · @Owen
 
 ## Overview
 
-Backing guitar is a practice page for 44 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 34 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
+Backing guitar is a practice page for 53 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 43 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
 
 It's built for a guitarist learning to back up a fiddle session. You can pick a tune, watch the chord changes come up in time, and play along at any tempo. Everything in it comes from the songbook file itself:
 
@@ -52,7 +52,7 @@ Everything else the songbook holds for the tune, so you don't need the songbook 
 - **Sheet music:** every sheet image saved for the tune, with its caption, such as "Page 1 of 4" or "Simple harmony". Tap an image to open it full size. Tunes with no saved image link to their sheet source instead.
 - **Nashville numbers:** the tune's Nashville Number System line, with the songbook's note on how to read it.
 - **Recordings:** a player for each saved recording, with 0.5×, 0.75× and 1× speed buttons. Father Kelly's has Melody 90, Harmony 90 and Slow 64 versions, and Reel de Montréal has Main and Slow. Tunes with a YouTube reference embed the video, and tunes with no direct audio file link to their source with the songbook's note about why. Starting the play-along pauses any recording.
-- **Learn melody:** for the 33 tunes with stored notation, a collapsible section that draws the melody as notation with guitar TAB. Tap a note to see its letter name. It also has the songbook's practice note and a warm-up scale in the tune's key.
+- **Learn melody:** for the 42 tunes with stored notation, a collapsible section that draws the melody as notation with guitar TAB. Tap a note to see its letter name. It also has the songbook's practice note and a warm-up scale in the tune's key.
 - **Tags:** the songbook's tags for the tune, such as "New tunes — October 2026".
 
 A Circle of fifths reference sits at the bottom of the page.
@@ -70,7 +70,7 @@ Press Play and the page plays the whole tune in its written form, such as AABB. 
 
 - **Alternating bass:** with the toggle on, the second bass note of the bar moves to a different string, such as the open 5th string under a D chord. In waltzes it alternates bar by bar.
 - **Chord changes mid-bar:** when a bar has two or more chords, they split the bar evenly. If a change lands on a strum, the new chord's bass note plays there instead, so you always hear its root.
-- **Melody:** for 34 tunes a fiddle-style melody plays on top at the written fiddle pitch, with its own volume slider. Turn it to 0 to practice over the backing alone.
+- **Melody:** for 43 tunes a fiddle-style melody plays on top at the written fiddle pitch, with its own volume slider. Turn it to 0 to practice over the backing alone.
 - **Count-in:** one bar of clicks before the tune starts. Pickup notes come in at the end of the count-in, the way the tune is written.
 - **Metronome click:** an optional click on every beat, with an accent on beat 1.
 - **Tempo:** each tune starts at a learning-friendly default of 80 to 120 bpm. You can move the slider from 40 to 220 bpm while it plays, and the music speeds up or slows down smoothly without restarting.
@@ -94,7 +94,7 @@ The fretboard shows frets 1 to 5 in standard tuning, with every shape drawn as y
 
 **Capo.** When a song uses a capo, the nut bar turns green and a label reads "Shapes shown relative to capo 2" (or whichever fret). Fret numbers count from the capo, so you read the shapes as you know them. The audio is transposed up by the capo amount, so it sounds at the real pitch and matches recordings and fiddlers.
 
-**Regular chords / Easy capo.** A switch at the top of the fretboard panel, on the 21 tunes that use a capo. It starts on **Regular** and the page remembers your choice.
+**Regular chords / Easy capo.** A switch at the top of the fretboard panel, on the 23 tunes that use a capo. It starts on **Regular** and the page remembers your choice.
 
 - **Regular chords:** the real chords with no capo. The page moves each capo shape up by the capo amount, so with capo 2, G becomes A, C becomes D and Am becomes Bm. Some tunes then need barre chords.
 - **Easy capo:** the capo shapes from your "easiest way" notes, with the capo on.
@@ -102,7 +102,7 @@ The fretboard shows frets 1 to 5 in standard tuning, with every shape drawn as y
 - Your songbook chart text and the Nashville numbers stay as written, since the Nashville numbers are the same in either key.
 - Two tunes are special cases. Your songbook lists no capo for **Bonnie Kate**, so Easy capo uses capo 7 with G, C and D7 shapes, like your other D-major tunes. **Kettle Valley Line**'s capo 3 is there to match a recording's key, so Regular plays the sheet's Am, Em, C and Dm with no capo, in A minor as printed. Easy capo puts the capo on 3 to match the recording, so that tune sounds different between the modes.
 
-**Chords / Melody.** A second switch, on the 34 tunes with a melody, swaps the chord shape for the melody line:
+**Chords / Melody.** A second switch, on the 43 tunes with a melody, swaps the chord shape for the melody line:
 
 - Each note shows its string, fret and finger, an octave below the fiddle like your songbook's TAB. The next note shows as a dashed ring, and the shaded frets are where your hand sits.
 - A TAB line under the fretboard shows the bar you're in.
@@ -116,7 +116,7 @@ The fretboard shows frets 1 to 5 in standard tuning, with every shape drawn as y
 
 Every chord and note on the page traces back to the songbook file. The rules below decide which source wins for each song.
 
-1. **Melody notation, when a tune has it.** 33 tunes have melody notation stored behind their Learn Melody panels. That notation sets the tune's structure: its parts, repeats, endings, pickup and key. The chord chart is fitted to it, so every one of the 33 lines up bar for bar. Where the notation file has its own chord symbols, those can be used too.
+1. **Melody notation, when a tune has it.** 42 tunes have melody notation stored behind their Learn Melody panels. That notation sets the tune's structure: its parts, repeats, endings, pickup and key. The chord chart is fitted to it, so every one of the 42 lines up bar for bar. Where the notation file has its own chord symbols, those can be used too.
 2. **Chord symbols on the sheet music.** Where the sheet image prints chords above the staff, they're read bar by bar and translated into your capo shapes. Slash chords become the plain chord (G/B plays as G), following your cheater rules.
 3. **Your written chord chart.** When the sheet has no chord symbols, your own chart is used. If it lists fewer entries than the tune has bars, each entry is spread over 2 bars.
 4. **Suggested chords.** For the few tunes with no chords anywhere in the file, the chords are a suggestion based on the melody line, and the song is tagged so you know to check them by ear.
@@ -136,7 +136,7 @@ A song's note also flags anything specific. Examples include a key change (Reel 
 
 ## Song-by-song coverage
 
-All 46 of the songbook's entries are on the page. 44 have a backing, and 34 of them play a melody. The two bossa nova songs are listed under "Songbook only (no backing)" and show just their songbook panel. In the Form column, letters and numbers name the parts in playing order. Songs with special part names, like Redwing's verse and chorus, use labels like V1, V2 and C.
+All 56 of the songbook’s entries are on the page. 53 have a backing, and 43 of them play a melody. The two bossa nova songs and The Irish Rover are listed under "Songbook only (no backing)" and show just their songbook panel. In the Form column, letters and numbers name the parts in playing order. Songs with special part names, like Redwing's verse and chorus, use labels like V1, V2 and C.
 
 | # | Tune | Type | Key | Capo | Melody | Chords from | Form |
 |---|---|---|---|---|---|---|---|
@@ -184,8 +184,18 @@ All 46 of the songbook's entries are on the page. 44 have a backing, and 34 of t
 | 45 | Reel Béatrice | Reel | A Minor | — | No | Sheet chord symbols | A A B B C |
 | 46 | Spootiskerry | Reel | G Major | — | No | Sheet chord symbols | A A B |
 | 47 | Bonnie Kate | Reel | D Major | — | Yes | Sheet chord symbols | A A B B |
+| 49 | The Spey in Spate | Reel | D Major | — | Yes | Melody file chord symbols | A A B B |
+| 50 | Paddy on the Turnpike | Reel | G Dorian | 5 (suggested) | Yes | Melody file chord symbols | A A B B |
+| 51 | Farewell to Nova Scotia | Song | A Minor | — | Yes | Melody file chord symbols | Verse, Chorus |
+| 52 | The Parting Glass | Song | B Minor | 2 (suggested) | Yes | Melody file chord symbols | Verse 1, Verse 2 |
+| 53 | Blooming Heather / Go Lassie Go (Wild Mountain Thyme) | Song | G Major | — | Yes | Melody file chord symbols | A A Ending |
+| 54 | Cuckoo’s Nest | Hornpipe | D Major | — | Yes | Melody file chord symbols | A A B B |
+| 55 | Temperance Reel | Reel | G Major | — | Yes | Melody file chord symbols | A A B B |
+| 56 | Fiddle Fingers | Reel | D Major | — | Yes | Melody file chord symbols | A A B B |
+| 57 | Danny Boy (Londonderry Air) | Song | G Major | — | Yes | Melody file chord symbols | A B |
 | 37 | Água de Beber | Bossa nova | A Minor | — | No | Songbook only, no backing | — |
 | 39 | How Insensitive | Bossa nova | — | — | No | Songbook only, no backing | — |
+| 48 | The Irish Rover | Song | — | — | No | Songbook only, no backing (notation pending) | — |
 
 ## Limitations and things to know
 
@@ -194,6 +204,9 @@ All 46 of the songbook's entries are on the page. 44 have a backing, and 34 of t
 - **Some melody files are different settings from the sheet.** Rubber Dolly's melody is in F and Orange Blossom Special's is a simple break in E, so their backing follows the melody, not the printed arrangement or your written chart.
 - **Estimated and suggested chords need checking.** Tunes tagged "Timing estimated" or "Suggested chords" are best-effort, so trust your ear and the recording over the page.
 - **Two songs have no backing.** Água de Beber and How Insensitive are bossa nova chord-melody arrangements with jazz voicings that don't fit a boom-chick vamp, and How Insensitive's sheet isn't saved in the songbook. Their sheet music, notes and links are still on the page.
+- **The November 2026 tunes (#49–57) take their chords from the melody files.** Your songbook has no "easiest way" capo notes for them, so the capos on Paddy on the Turnpike (5) and The Parting Glass (2) are suggestions; the rest use open chords with no capo. Fiddle Fingers' double stops play as their top note.
+- **The Parting Glass mixes 4/4 and 6/4 bars.** Its chart counts in half bars of two beats each: a 4/4 bar takes two boxes and a 6/4 bar takes three. The vamp is still bass, strum, alternate bass, strum.
+- **The Irish Rover has no backing yet.** Your songbook marks its notation as pending, so it's listed under "Songbook only (no backing)" with its source link.
 - **Recordings and videos need internet.** They play from the original sites. If you open the page straight from your computer (file://), YouTube may refuse the embedded video; its link still works.
 - **Sound needs a tap to start.** Browsers only allow audio after you press a button. On an iPhone, make sure the silent switch is off.
 - **Settings stay on one device.** The page remembers your last song, player's view and alternating bass in your browser only, so they don't carry over to another device.
