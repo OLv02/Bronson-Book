@@ -30,6 +30,7 @@ It applies the supplied deliberate-practice research report (and principles from
 | 10 | [Songbook gap analysis](10-gap-analysis.md) | Strengths, coverage, gaps, multi-level arrangements, data fixes, additions |
 | 11 | [First four weeks](11-first-four-weeks.md) | Day-by-day plans |
 | 12 | [Assumptions and limitations](12-assumptions-limitations.md) | Assumptions, limitations, QC checklist, decisions to confirm, v2.0 feedback |
+| 13 | [Plain-language notes](13-plain-language-notes.md) | Beginner-friendly notes for every week and day, plus a glossary (shown in the Practice Stand dashboard) |
 
 ## Conventions
 
