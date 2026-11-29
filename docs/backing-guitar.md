@@ -216,6 +216,7 @@ All 57 of the songbook’s entries are on the page. 54 have a backing, and 44 of
 - **The Irish Rover has no backing yet.** Your songbook marks its notation as pending, so it's listed under "Songbook only (no backing)" with its source link.
 - **Recordings and videos need internet.** They play from the original sites. If you open the page straight from your computer (file://), YouTube may refuse the embedded video; its link still works.
 - **Sound needs a tap to start.** Browsers only allow audio after you press a button. On an iPhone, make sure the silent switch is off.
+- **If Play gets stuck on an iPhone,** the page restarts its sound on your next tap. iPhone Safari can pause a page's audio, for example after a call or another app plays sound, and then the play-along can't move. The page starts fresh audio when you tap Play. If the sound still doesn't start within 2 seconds, it stops and asks you to tap Play again. If that doesn't work, reload the page.
 - **Settings stay on one device.** The page remembers your last song, player's view and alternating bass in your browser only, so they don't carry over to another device.
 - **The site is public.** It's published with GitHub Pages at https://olv02.github.io/Bronson-Book/, so anyone with the address can open it.
 

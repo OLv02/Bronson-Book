@@ -566,9 +566,15 @@ function playbackSession(){
     keep=new Audio(URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"})));keep.loop=true}
   keep.play().catch(()=>{});
 }
+// iPhone Safari can leave an audio context "interrupted" or suspended (after another app takes the audio,
+// or the tab sleeps), and then its clock never moves and resume() may never answer. Play runs off that
+// clock, so a stuck context means nothing happens. ensure() runs inside the tap, where Safari allows a
+// fresh context, so it replaces any context that isn't running; begin() watches for a clock that stays put.
+let audioStuck=false,watch=null;
 function ensure(){
   playbackSession();
-  try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();mk()}
+  try{if(ctx&&(audioStuck||ctx.state!=="running")){try{ctx.close()}catch(e){}ctx=null;audioStuck=false}
+    if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();mk()}
     ctx.resume().then(()=>{if(ctx.state!=="running")$("status").textContent="The browser is holding back sound. Tap Play again."}).catch(()=>{});
     return true}
   catch(e){$("status").textContent="Audio isn't available in this browser";return false}
@@ -639,6 +645,9 @@ function begin(fromBar){
   curE8=e8();anchorT=off;anchorTime=ctx.currentTime+0.12+lead*curE8;
   clickT=off-(ci||0);countEnd=off;
   mode="play";$("play").textContent="Stop";timer=setInterval(sched,25);
+  const t0=ctx.currentTime;clearTimeout(watch);
+  watch=setTimeout(()=>{if(mode==="play"&&ctx.currentTime===t0){stop();audioStuck=true;
+    $("status").textContent="The sound didn't start. Tap Play again. If it still won't play, reload the page."}},2000);
 }
 function stop(){
   clearInterval(timer);if(keep)keep.pause();mode=null;vq=[];
