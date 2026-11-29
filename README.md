@@ -1,6 +1,6 @@
 # Bronson Book
 
-**Backing guitar**: a practice page for 53 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 43 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
+**Backing guitar**: a practice page for 54 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 44 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
 
 **Live page:** https://olv02.github.io/Bronson-Book/
 
@@ -8,6 +8,7 @@ Or open `index.html` in any browser, on a phone or a computer. There's no build 
 
 - `index.html`: the page, including all song data.
 - `sheets/`: sheet music images from the songbook, plus the circle of fifths chart.
+- `tabs/`: original tab files, such as Fei Ho's PowerTab arrangement of Wild Mountain Thyme (#58). Open `.ptb` files in Power Tab Editor or TuxGuitar.
 - `vendor/abcjs-basic-6.6.4.min.js`: [abcjs](https://abcjs.net) (MIT license), which draws the melody notation. It loads only when you open Learn melody.
 
 Keep these together: the page loads the images and abcjs from those folders.

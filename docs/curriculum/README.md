@@ -34,7 +34,11 @@ It applies the supplied deliberate-practice research report (and principles from
 
 ## Conventions
 
-- Song numbers (#2–#57) are the songbook IDs used on the Backing Guitar page.
+- Song numbers (#2–#58) are the songbook IDs used on the Backing Guitar page.
 - **R** = rhythm/accompaniment difficulty, **M** = melody difficulty (1–10). Skill codes: **R** rhythm, **L** lead, **E** ear, **F** fingerstyle (file 4).
 - Tempos are the page's numbers: quarter-note bpm for 4/4 and 2/4, dotted-quarter bpm for 6/8.
 - Numeric thresholds are teaching heuristics unless file 1 marks them as evidence-based.
+
+## Added after v1.0
+
+- **#58 Wild Mountain Thyme (Fei Ho Fingerstyle Arrangement):** a solo guitar arrangement of #53 in D, in dropped D tuning. It's the dropped-D arrangement that file 4 (R18) and file 10 asked for, and a first fingerstyle piece below bossa level (F1–F3 gap). It has a row in the [CSV](songbook-evaluation.csv) (Stretch: the intro vamp fits the week 37 dropped D module, the full arrangement is year 2). The v1.0 files, including file 3 and the 52-week plan, still describe the 56 original entries.
