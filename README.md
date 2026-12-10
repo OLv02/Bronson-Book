@@ -10,6 +10,10 @@ Or open `index.html` in any browser, on a phone or a computer. There's no build 
 
 [docs/curriculum/](docs/curriculum/README.md) holds a 52-week deliberate-practice guitar curriculum built from this songbook, aimed at bluegrass and Celtic guitar. It includes an evaluation of every tune, a skill tree, week-by-week and day-by-day plans, practice templates, assessments and plain-language notes. Start with [the first four weeks](docs/curriculum/11-first-four-weeks.md).
 
+**Practice Stand dashboard:** https://claude.ai/artifact/RU18ZMSBcbFREjfGhYmyMp
+
+Open it at the start of every practice session. It shows today's plan and notes, and logs your sessions and Sunday tests. It's private: it only opens when you're signed in to claude.ai as its owner.
+
 ## Files
 
 - `index.html`: the page, including all song data.
