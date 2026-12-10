@@ -6,6 +6,12 @@
 
 Or open `index.html` in any browser, on a phone or a computer. There's no build step. Below the play-along, a songbook panel shows each tune's sheet music, Nashville numbers, recordings and melody notation with guitar TAB.
 
+## Guitar curriculum
+
+[docs/curriculum/](docs/curriculum/README.md) holds a 52-week deliberate-practice guitar curriculum built from this songbook, aimed at bluegrass and Celtic guitar. It includes an evaluation of every tune, a skill tree, week-by-week and day-by-day plans, practice templates, assessments and plain-language notes. Start with [the first four weeks](docs/curriculum/11-first-four-weeks.md).
+
+## Files
+
 - `index.html`: the page, including all song data.
 - `sheets/`: sheet music images from the songbook, plus the circle of fifths chart.
 - `tabs/`: original tab files, such as Fei Ho's PowerTab arrangement of Wild Mountain Thyme (#58). Open `.ptb` files in Power Tab Editor or TuxGuitar.
