@@ -1,0 +1,4644 @@
+{
+ "skills": [
+  {
+   "id": "R1",
+   "track": "R",
+   "name": "Pulse and steady strumming",
+   "pre": [],
+   "intro": "Muted-string downstrokes with the player's metronome click, 60 s; count aloud \"1 2 3 4\"",
+   "mastery": "60 s at 70 bpm with no lost beat, recorded and checked against the click",
+   "transfer": "Everything",
+   "tunes": [
+    53
+   ],
+   "by": "Week 1 exercises; #53"
+  },
+  {
+   "id": "R2",
+   "track": "R",
+   "name": "Open chords, G family (G, C, D, D7, Em, Am)",
+   "pre": [
+    "R1"
+   ],
+   "intro": "Place–strum–lift–replace ×10; string-by-string check for buzzes",
+   "mastery": "Each shape formed from silence in ≤ 2 s with all strings ringing (pluck test)",
+   "transfer": "40+ songbook tunes via capo",
+   "tunes": [
+    53,
+    4,
+    19,
+    28,
+    36,
+    30
+   ],
+   "by": "#53, #4, #19"
+  },
+  {
+   "id": "R3",
+   "track": "R",
+   "name": "Chord transitions",
+   "pre": [
+    "R2"
+   ],
+   "intro": "One-minute changes (count clean changes in 60 s); pivot/anchor fingers (G→D: ring finger stays; C→Am: two fingers stay)",
+   "mastery": "≥ 30 clean changes/min for each pair G–C, G–D, C–D, G–Em, Am–D; 16 consecutive changes on beat at 70 bpm",
+   "transfer": "Everything",
+   "tunes": [
+    53,
+    4
+   ],
+   "by": "#53, #4"
+  },
+  {
+   "id": "R4",
+   "track": "R",
+   "name": "Boom-chuck (bass–strum) in 4/4",
+   "pre": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "intro": "Bass on the root, strum on 2 and 4, on one chord, then G–C–D",
+   "mastery": "90 s of #19 at 90 bpm with the player: correct root bass, distinct bass vs strum, no lost beat",
+   "transfer": "Bluegrass, country, Ottawa Valley backing",
+   "tunes": [
+    19,
+    36,
+    4,
+    2,
+    14,
+    24,
+    49
+   ],
+   "by": "#19, #36 L1, #4"
+  },
+  {
+   "id": "R5",
+   "track": "R",
+   "name": "Alternating bass",
+   "pre": [
+    "R4"
+   ],
+   "intro": "Root–5th alternation per chord (G: 6th→4th string; C: 5th→4th; D: 4th→5th)",
+   "mastery": "One full #36 loop at 90 bpm with alternating bass on every chord, matching the player",
+   "transfer": "Waltzes, country, bass runs",
+   "tunes": [
+    36,
+    19,
+    4,
+    30
+   ],
+   "by": "#36 L1 (page toggle)"
+  },
+  {
+   "id": "R6",
+   "track": "R",
+   "name": "Two changes per bar",
+   "pre": [
+    "R3"
+   ],
+   "intro": "Bar-split drill: G–C on beats 1/3; anticipation (lift on the \"and\" of 2)",
+   "mastery": "#29 at 100 bpm, every half-bar change on time",
+   "transfer": "Polkas, hornpipes, Irish reels",
+   "tunes": [
+    4,
+    29,
+    33,
+    13,
+    43,
+    34,
+    47
+   ],
+   "by": "#4 cadences, #29, #33"
+  },
+  {
+   "id": "R7",
+   "track": "R",
+   "name": "Waltz 3/4 (bass–strum–strum)",
+   "pre": [
+    "R4"
+   ],
+   "intro": "Count \"BOOM chuck chuck\" aloud; alternate bass bar-by-bar",
+   "mastery": "Full #30 form (ABAB) at 100 bpm, one chord per bar, no lost beat",
+   "transfer": "Country waltzes, airs",
+   "tunes": [
+    30,
+    5,
+    9
+   ],
+   "by": "#30"
+  },
+  {
+   "id": "R8",
+   "track": "R",
+   "name": "Jig 6/8 backing",
+   "pre": [
+    "R4",
+    "E6"
+   ],
+   "intro": "Say \"ONE-two-three FOUR-five-six\"; bass on 1, strum on 3, bass on 4, strum on 6 (player pattern); then the Irish D-U-D strum (R19)",
+   "mastery": "#3 backing at 90 bpm dotted-quarter; the dancer test passes (a jig, not a 4/4 shuffle)",
+   "transfer": "All jigs",
+   "tunes": [
+    20,
+    26,
+    3,
+    6,
+    21,
+    23,
+    32
+   ],
+   "by": "#20, #26"
+  },
+  {
+   "id": "R9",
+   "track": "R",
+   "name": "Polka 2/4 backing",
+   "pre": [
+    "R4"
+   ],
+   "intro": "Bass–strum on eighths; accent the off-beat",
+   "mastery": "#28 at 110 bpm with clear off-beat accents",
+   "transfer": "Polkas, slides, fast songs",
+   "tunes": [
+    28,
+    29
+   ],
+   "by": "#28"
+  },
+  {
+   "id": "R10",
+   "track": "R",
+   "name": "Open D family and transposition (D, A, A7, G, Em, Bm substitute; capo ↔ open; Nashville numbers)",
+   "pre": [
+    "R2",
+    "R3"
+   ],
+   "intro": "Play one Nashville line (1–4–5) in G shapes, then D shapes; D–A, D–G, A–D changes",
+   "mastery": "Any 1–4–5 chart from the player played in both G-family and D-family shapes; ≥ 30 D–A changes/min",
+   "transfer": "Every key; session flexibility",
+   "tunes": [
+    49,
+    56,
+    7,
+    33,
+    23,
+    47
+   ],
+   "by": "#49, #56"
+  },
+  {
+   "id": "R11",
+   "track": "R",
+   "name": "Bass runs and walk-ups (G→C walk 0-1-2; D→G; the G run)",
+   "pre": [
+    "R5"
+   ],
+   "intro": "#36 bars 2, 4, 10; walk-ups between any two chords a 4th apart",
+   "mastery": "Walk-ups land on beat 1 of the new chord in 4/4 loops at 90 bpm, 5/5 times",
+   "transfer": "Country, bluegrass, Ottawa Valley",
+   "tunes": [
+    36,
+    5,
+    4,
+    30
+   ],
+   "by": "#36 L2"
+  },
+  {
+   "id": "R12",
+   "track": "R",
+   "name": "Minor and modal backing (i–♭VII, Dorian, Mixolydian ♭VII)",
+   "pre": [
+    "R6",
+    "R10"
+   ],
+   "intro": "Em–D, Am–G, D–C loops; sing the tonic over them",
+   "mastery": "Back #41 and #32 with correct modal chords chosen **by ear**, 3 of 4 changes right on first hearing",
+   "transfer": "Irish sessions; modal tunes",
+   "tunes": [
+    51,
+    32,
+    6,
+    41,
+    40,
+    25,
+    54,
+    44
+   ],
+   "by": "#51, #32, #6"
+  },
+  {
+   "id": "R13",
+   "track": "R",
+   "name": "Hornpipe swing backing",
+   "pre": [
+    "R4",
+    "L12"
+   ],
+   "intro": "Swing the chuck (\"long-short\"); alternate bass in dotted feel",
+   "mastery": "#54 backing with swing a listener can identify (recorded)",
+   "transfer": "Hornpipes, schottisches, Ottawa Valley clogs",
+   "tunes": [
+    54,
+    43,
+    42,
+    17
+   ],
+   "by": "#54"
+  },
+  {
+   "id": "R14",
+   "track": "R",
+   "name": "Fills inside rhythm (hammer-ons, pull-offs, slides, double-stop licks)",
+   "pre": [
+    "R11",
+    "L9"
+   ],
+   "intro": "#36 L3 bars 1, 5, 7; one fill per 4 bars only",
+   "mastery": "#36 L3 at 80 bpm with fills that don't delay the next downbeat",
+   "transfer": "Bluegrass and country rhythm",
+   "tunes": [
+    36,
+    31,
+    4
+   ],
+   "by": "#36 L3"
+  },
+  {
+   "id": "R15",
+   "track": "R",
+   "name": "Dominant 7ths and secondary dominants (E7, A7, B7, G7)",
+   "pre": [
+    "R6"
+   ],
+   "intro": "Chain E7→A7→D7→G, one bar each",
+   "mastery": "#5 verse with the E7–A7–D7 chain at 100 bpm, no gaps",
+   "transfer": "Country, songs, airs",
+   "tunes": [
+    5,
+    57,
+    4,
+    52
+   ],
+   "by": "#5"
+  },
+  {
+   "id": "R16",
+   "track": "R",
+   "name": "F and barre chords (Fmaj7 → mini F → full F; Bm)",
+   "pre": [
+    "R15"
+   ],
+   "intro": "Fmaj7 (xx3210) → F triad (xx3211) → full barre; daily 1-minute barre hold",
+   "mastery": "Mini-F in #52 changes on time at 80 bpm; full barre is a year-2 target",
+   "transfer": "Songs, Irish minor keys",
+   "tunes": [
+    52,
+    57,
+    38
+   ],
+   "by": "#52"
+  },
+  {
+   "id": "R17",
+   "track": "R",
+   "name": "Accompanying a singer (irregular phrase lengths)",
+   "pre": [
+    "R16",
+    "E3"
+   ],
+   "intro": "Sing and strum #51; follow a recording that stretches phrases",
+   "mastery": "#52 played under a recording without losing the singer through 4/4–6/4 changes",
+   "transfer": "Songs, sessions",
+   "tunes": [
+    51,
+    38,
+    52,
+    48,
+    57
+   ],
+   "by": "#51, #38, #52"
+  },
+  {
+   "id": "R18",
+   "track": "R",
+   "name": "Dropped D accompaniment (DADGAD in year 2)",
+   "pre": [
+    "R19",
+    "R10"
+   ],
+   "intro": "Retune; D drone with moving top voice; D–G–A shapes in dropped D",
+   "mastery": "Back one D jig and one D reel in dropped D at 2/3 of target tempo",
+   "transfer": "Celtic guitar",
+   "tunes": [
+    23,
+    47,
+    33
+   ],
+   "by": "Q3 module (external material)"
+  },
+  {
+   "id": "R19",
+   "track": "R",
+   "name": "Irish session strum (reel: D-U eighths with accents; jig: D-U-D D-U-D)",
+   "pre": [
+    "R8",
+    "R12"
+   ],
+   "intro": "Muted reel and jig strums at 60/80/100 bpm",
+   "mastery": "Reel and jig strums alternating every 8 bars on cue, no lost beat",
+   "transfer": "Irish/Scottish sessions",
+   "tunes": [
+    41,
+    6,
+    3,
+    23,
+    29
+   ],
+   "by": "#41, #6"
+  },
+  {
+   "id": "L1",
+   "track": "L",
+   "name": "Pick grip, tone, single notes",
+   "pre": [],
+   "intro": "Open-string downstrokes, small motion from the wrist; listen for even volume",
+   "mastery": "4 open strings × 8 even downstrokes at 70 bpm, recorded, no clicks or misses",
+   "transfer": "Everything",
+   "tunes": [
+    53
+   ],
+   "by": "#53"
+  },
+  {
+   "id": "L2",
+   "track": "L",
+   "name": "Alternate picking, one string",
+   "pre": [
+    "L1"
+   ],
+   "intro": "D-U eighths on one string at 60 → 90 bpm",
+   "mastery": "16 eighths at 90 bpm, even volume, strict D-U",
+   "transfer": "Reels, hornpipes",
+   "tunes": [
+    28,
+    4
+   ],
+   "by": "#28"
+  },
+  {
+   "id": "L3",
+   "track": "L",
+   "name": "Adjacent string crossing",
+   "pre": [
+    "L2"
+   ],
+   "intro": "Two-string D-U loops (outside and inside picking); #33 bar 1 \"AFDF\" fragment",
+   "mastery": "#33 A-part bar 1 looped 8× at 80 bpm, no wrong strings",
+   "transfer": "All fiddle tunes",
+   "tunes": [
+    46,
+    33,
+    7,
+    40
+   ],
+   "by": "#46, #33"
+  },
+  {
+   "id": "L4",
+   "track": "L",
+   "name": "First-position scales: G, D, A (capo 2), E Dorian, A minor",
+   "pre": [
+    "L3"
+   ],
+   "intro": "One-octave then two-octave scales in eighths; the player's warm-up scale for each tune",
+   "mastery": "Each scale up and down in eighths at 80 bpm, from memory",
+   "transfer": "All keys in the book",
+   "tunes": [],
+   "by": "Page warm-ups"
+  },
+  {
+   "id": "L5",
+   "track": "L",
+   "name": "Song melodies (quarters and eighths)",
+   "pre": [
+    "L1",
+    "L2"
+   ],
+   "intro": "Lilt, then find, then play phrase by phrase",
+   "mastery": "Full melody from memory with backing at the player default",
+   "transfer": "Airs, songs",
+   "tunes": [
+    53,
+    4,
+    51,
+    28,
+    9,
+    30,
+    57
+   ],
+   "by": "#53, #4, #51"
+  },
+  {
+   "id": "L6",
+   "track": "L",
+   "name": "Continuous-eighth reel picking",
+   "pre": [
+    "L3",
+    "L4"
+   ],
+   "intro": "4-bar \"reel engine\" (scale patterns in eighths); start on a downbeat after pickups",
+   "mastery": "One AABB reel from memory at 90 bpm (tempo ratio ≥ 0.45 of a 200 bpm session reel)",
+   "transfer": "All reels and hornpipes",
+   "tunes": [
+    46,
+    33,
+    55,
+    7,
+    43,
+    41
+   ],
+   "by": "#46, #33"
+  },
+  {
+   "id": "L7",
+   "track": "L",
+   "name": "Jig picking (D-U-D D-U-D)",
+   "pre": [
+    "L3",
+    "R8"
+   ],
+   "intro": "Open-string jig picking; say \"jig-a-ty\"",
+   "mastery": "#26 from memory at 70 bpm dotted-quarter with D-U-D directions kept",
+   "transfer": "All jigs",
+   "tunes": [
+    26,
+    3,
+    6,
+    23,
+    20
+   ],
+   "by": "#26"
+  },
+  {
+   "id": "L8",
+   "track": "L",
+   "name": "Arpeggios, string skips and pedal patterns",
+   "pre": [
+    "L6"
+   ],
+   "intro": "Chord-shape arpeggios (D, G, A); #12 B-part pedal loop",
+   "mastery": "#56 A part at 80 bpm; #12 B part at 70 bpm",
+   "transfer": "Breaks, crosspicking",
+   "tunes": [
+    7,
+    56,
+    12,
+    19,
+    44,
+    2
+   ],
+   "by": "#7, #56"
+  },
+  {
+   "id": "L9",
+   "track": "L",
+   "name": "Hammer-ons, pull-offs, slides",
+   "pre": [
+    "L6"
+   ],
+   "intro": "Open-string H/P on 0-2, 0-3; slide 2→4 on one string",
+   "mastery": "Even H/P/slide pairs in time at 80 bpm, slurred note as loud as the picked one",
+   "transfer": "Bluegrass fills; Celtic ornaments",
+   "tunes": [
+    36,
+    23,
+    35,
+    31
+   ],
+   "by": "#36 L3, #23"
+  },
+  {
+   "id": "L10",
+   "track": "L",
+   "name": "Position shifting",
+   "pre": [
+    "L8"
+   ],
+   "intro": "Shift slides (2nd→5th position on one string); octave-displacement drill",
+   "mastery": "#47 B part with planned shifts at 80 bpm, no gaps at shifts",
+   "transfer": "Upper-register tunes",
+   "tunes": [
+    47,
+    7,
+    32,
+    35
+   ],
+   "by": "#47"
+  },
+  {
+   "id": "L11",
+   "track": "L",
+   "name": "Triplets and Celtic ornament substitutes (picked triplets, hammer triplets, cuts as hammer-ons)",
+   "pre": [
+    "L9"
+   ],
+   "intro": "Triplet on one note (D-U-D), then scalar; \"roll\" = note–hammer–pull–note",
+   "mastery": "Triplet pickups in #43 at 80 bpm without rushing the following downbeat",
+   "transfer": "Irish reels and jigs",
+   "tunes": [
+    55,
+    43,
+    23,
+    11,
+    42
+   ],
+   "by": "#55, #43"
+  },
+  {
+   "id": "L12",
+   "track": "L",
+   "name": "Swing and dotted phrasing (hornpipe, march)",
+   "pre": [
+    "L6"
+   ],
+   "intro": "Same scale straight, then swung; dotted \"e2e>f\" pairs",
+   "mastery": "Recorded #54 that a listener identifies as a hornpipe",
+   "transfer": "Hornpipes, Scottish tunes",
+   "tunes": [
+    54,
+    17,
+    43,
+    22
+   ],
+   "by": "#54"
+  },
+  {
+   "id": "L13",
+   "track": "L",
+   "name": "Crosspicking (3-string D-U-U / D-D-U patterns)",
+   "pre": [
+    "L8"
+   ],
+   "intro": "Rolls on G, C, D shapes at 60 bpm (external etude)",
+   "mastery": "One 8-bar crosspicked chord pattern at 80 bpm, even",
+   "transfer": "Bluegrass, ballad backing",
+   "tunes": [
+    4,
+    5
+   ],
+   "by": "Q4 module (gap)"
+  },
+  {
+   "id": "L14",
+   "track": "L",
+   "name": "Variation and breaks",
+   "pre": [
+    "L10",
+    "L11",
+    "R6"
+   ],
+   "intro": "Add one variation per 8 bars (slide-in, passing note, rhythmic displacement); Hayes Griffith ideas",
+   "mastery": "Two different A-part versions of #33 played back to back",
+   "transfer": "Jams, improvisation",
+   "tunes": [
+    33,
+    35,
+    7,
+    56
+   ],
+   "by": "#33 (Q4), #35"
+  },
+  {
+   "id": "L15",
+   "track": "L",
+   "name": "Pinches and double stops",
+   "pre": [
+    "L8"
+   ],
+   "intro": "Two-string pinches in D and G shapes",
+   "mastery": "#56 endings and #35 pickup clean at 80 bpm",
+   "transfer": "Bluegrass breaks",
+   "tunes": [
+    56,
+    35,
+    36
+   ],
+   "by": "#56, #35"
+  },
+  {
+   "id": "E1",
+   "track": "E",
+   "name": "Lilting/singing the tune",
+   "pre": [],
+   "intro": "Lilt the A part of a known tune; record and compare with the recording",
+   "mastery": "Lilt the A and B parts of a target tune in time with the player's melody",
+   "transfer": "Ear-first learning",
+   "tunes": [],
+   "by": "Week 1"
+  },
+  {
+   "id": "E2",
+   "track": "E",
+   "name": "Hearing chord changes (I, IV, V, vi)",
+   "pre": [
+    "E1"
+   ],
+   "intro": "Page melody on, guitar off: call \"1, 4, 5\" aloud each bar; check against the grid",
+   "mastery": "8 of 10 changes named correctly in an unseen 8-bar part",
+   "transfer": "Jamming, fixing estimated charts",
+   "tunes": [],
+   "by": "Week 2"
+  },
+  {
+   "id": "E3",
+   "track": "E",
+   "name": "Form tracking (AABB, parts, road maps)",
+   "pre": [
+    "E1"
+   ],
+   "intro": "Count bars aloud with the player; tap a new section on its first downbeat",
+   "mastery": "Never lose the form in a full play-through of #2 (10 parts)",
+   "transfer": "Sessions, sets",
+   "tunes": [
+    19,
+    2,
+    17,
+    38,
+    15
+   ],
+   "by": "#19"
+  },
+  {
+   "id": "E4",
+   "track": "E",
+   "name": "Phrase imitation by ear",
+   "pre": [
+    "E1"
+   ],
+   "intro": "Call-and-response: player loops one bar, you play it back without TAB",
+   "mastery": "4-note phrases (wk 4) → 2-bar phrases (Q2) → 4-bar (Q3) copied in ≤ 3 tries",
+   "transfer": "Learning by ear",
+   "tunes": [],
+   "by": "Week 2"
+  },
+  {
+   "id": "E5",
+   "track": "E",
+   "name": "Learning tunes from recordings",
+   "pre": [
+    "E4"
+   ],
+   "intro": "0.5× / 0.75× speed buttons in the player; 2-bar chunks",
+   "mastery": "Learn an 8-bar part in one week from audio only, then check against the sheet",
+   "transfer": "Session repertoire growth",
+   "tunes": [
+    41,
+    14,
+    13,
+    25
+   ],
+   "by": "#41"
+  },
+  {
+   "id": "E6",
+   "track": "E",
+   "name": "Tune-type discrimination (reel, jig, hornpipe, polka, waltz, march)",
+   "pre": [],
+   "intro": "Verify in the diagnostic only",
+   "mastery": "10/10 types identified from the player's recordings",
+   "transfer": "Rhythm choice",
+   "tunes": [],
+   "by": "Diagnostic"
+  },
+  {
+   "id": "E7",
+   "track": "E",
+   "name": "Hearing modes (major, Dorian, Mixolydian, minor)",
+   "pre": [
+    "E6",
+    "R12"
+   ],
+   "intro": "Drone + scale; compare C♮/C♯ in #40",
+   "mastery": "Correctly call the mode of 4 of 5 unseen tunes",
+   "transfer": "Chord choice in sessions",
+   "tunes": [
+    40,
+    41,
+    6,
+    54,
+    50
+   ],
+   "by": "#40, #41"
+  },
+  {
+   "id": "E8",
+   "track": "E",
+   "name": "Playing with recordings and recovering",
+   "pre": [
+    "E2",
+    "E3"
+   ],
+   "intro": "Intentional-stop drill: stop, then re-enter on the next downbeat",
+   "mastery": "Re-enter within 1 beat after a deliberate stop, 5/5 times",
+   "transfer": "Jams",
+   "tunes": [],
+   "by": "Week 5"
+  },
+  {
+   "id": "E9",
+   "track": "E",
+   "name": "Playing with people (jam, session, duet)",
+   "pre": [
+    "E8",
+    "E5"
+   ],
+   "intro": "Duet with a friend or teacher; slow session",
+   "mastery": "Back 3 tunes in a live slow session without stopping",
+   "transfer": "The overarching goal",
+   "tunes": [],
+   "by": "Q2 wk 26"
+  },
+  {
+   "id": "E10",
+   "track": "E",
+   "name": "Dynamics and phrasing",
+   "pre": [
+    "E1"
+   ],
+   "intro": "Play one 8-bar part at three dynamic levels; shape long notes",
+   "mastery": "A recorded air with audible phrase shaping (crescendo to the phrase peak)",
+   "transfer": "Musical level everywhere",
+   "tunes": [
+    9,
+    53,
+    52,
+    57,
+    30
+   ],
+   "by": "#9, #53"
+  },
+  {
+   "id": "F1",
+   "track": "F",
+   "name": "Thumb bass + finger pinch",
+   "pre": [
+    "R4"
+   ],
+   "intro": "Thumb on roots (beats 1, 3) with fingers on 2, 4, using the boom-chuck you know",
+   "mastery": "#51 fingerstyle at 80 bpm, thumb steady",
+   "transfer": "Songs, bossa",
+   "tunes": [
+    51,
+    38,
+    57
+   ],
+   "by": "#51 (fingerstyle variant)"
+  },
+  {
+   "id": "F2",
+   "track": "F",
+   "name": "Arpeggio patterns (p-i-m-a, waltz p-i-m)",
+   "pre": [
+    "F1"
+   ],
+   "intro": "p-i-m-a on Am, C, G; waltz p-i-m on #30",
+   "mastery": "#30 in a fingerstyle waltz at 90 bpm",
+   "transfer": "Airs",
+   "tunes": [
+    30,
+    9,
+    57
+   ],
+   "by": "#30 (variant)"
+  },
+  {
+   "id": "F3",
+   "track": "F",
+   "name": "Bossa thumb and syncopation",
+   "pre": [
+    "F1",
+    "F4"
+   ],
+   "intro": "Thumb on 1 and 3 while the fingers play the chord rhythm printed on #37's comp staff (hits on 1 and 2, then off-beat hits in the second half of the bar); slow loop on Am7",
+   "mastery": "#37 intro comp (5 bars) at 70 bpm, thumb never displaced",
+   "transfer": "Syncopated accompaniment",
+   "tunes": [
+    37
+   ],
+   "by": "#37"
+  },
+  {
+   "id": "F4",
+   "track": "F",
+   "name": "Seventh-chord vocabulary (Am7, Dm7, E7, B7, Fmaj7, G7)",
+   "pre": [
+    "R15"
+   ],
+   "intro": "Shape drill; voice-leading pairs (Am7→B7, E7→Am7)",
+   "mastery": "Shapes formed in ≤ 2 s",
+   "transfer": "Bossa, country, airs",
+   "tunes": [
+    37,
+    21,
+    22
+   ],
+   "by": "#37, #21 (Am7)"
+  },
+  {
+   "id": "F5",
+   "track": "F",
+   "name": "Chord-melody",
+   "pre": [
+    "F2",
+    "L10"
+   ],
+   "intro": "Melody note on top of a held chord shape, one note per bar",
+   "mastery": "Year 2",
+   "transfer": "Solo guitar",
+   "tunes": [
+    57,
+    37
+   ],
+   "by": "#57 (year 2)"
+  }
+ ],
+ "units": [
+  {
+   "id": "1A",
+   "title": "First sounds",
+   "quarter": "Quarter 1: Foundations",
+   "lessons": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "1B",
+   "title": "Boom-chuck repertoire and open D",
+   "quarter": "Quarter 1: Foundations",
+   "lessons": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "1C",
+   "title": "6/8 and continuous eighths",
+   "quarter": "Quarter 1: Foundations",
+   "lessons": [
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "2A",
+   "title": "Reels in G and D",
+   "quarter": "Quarter 2: Flatpicking fundamentals and jam backing",
+   "lessons": [
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "2B",
+   "title": "Jigs and G reels",
+   "quarter": "Quarter 2: Flatpicking fundamentals and jam backing",
+   "lessons": [
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "2C",
+   "title": "Country, D reels, minor",
+   "quarter": "Quarter 2: Flatpicking fundamentals and jam backing",
+   "lessons": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "3A",
+   "title": "Minor, modal, ear-first",
+   "quarter": "Quarter 3: Celtic deepening",
+   "lessons": [
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "3B",
+   "title": "Ornaments and hornpipes",
+   "quarter": "Quarter 3: Celtic deepening",
+   "lessons": [
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  {
+   "id": "3C",
+   "title": "Positions, dropped D, songs",
+   "quarter": "Quarter 3: Celtic deepening",
+   "lessons": [
+    36,
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "id": "4A",
+   "title": "Canadian and bossa",
+   "quarter": "Quarter 4: Integration",
+   "lessons": [
+    40,
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "4B",
+   "title": "Breaks, crosspicking, crossing etude",
+   "quarter": "Quarter 4: Integration",
+   "lessons": [
+    44,
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": "4C",
+   "title": "Expression, stretch, capstone",
+   "quarter": "Quarter 4: Integration",
+   "lessons": [
+    48,
+    49,
+    50,
+    51,
+    52
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "n": 1,
+   "unit": "1A",
+   "title": "Pulse, G and C, first notes",
+   "objective": "Hold a steady pulse while changing between G and C; play single notes with even tone.",
+   "primary": "#53 Blooming Heather (R: G–C; M: bars 1–4).",
+   "supporting": "None (diagnostic week).",
+   "focus": [
+    "R1",
+    "R2",
+    "R3",
+    "L1",
+    "E1"
+   ],
+   "dp": "60-s muted pulse with the player click at 60/70; G and C place–strum–lift ×10; one-minute G–C change count; open-string downstrokes for even volume.",
+   "review": "Diagnostic battery (file 9).",
+   "application": "Lilt #53, then play bars 1–4 over the player backing at 60 with the melody volume up.",
+   "adaptation": "Faster: add Em and Am and the whole melody. Slower: strum only on beat 1 (three beats to prepare each change); melody bars 1–2.",
+   "primaryIds": [
+    53
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w1c1",
+     "text": "G–C ≥ 20 clean changes/min",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "R3"
+     ],
+     "metric": {
+      "kind": "count",
+      "target": 20,
+      "unit": "changes/min"
+     }
+    },
+    {
+     "id": "w1c2",
+     "text": "60 s at 70 with no lost beat",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "R1"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w1c3",
+     "text": "#53 bars 1–4 from memory",
+     "role": "M",
+     "tunes": [
+      53
+     ],
+     "skills": [
+      "L1",
+      "E1"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Two chords (G and C), a steady pulse, and the first single notes of Blooming Heather.",
+   "why": "Everything in traditional music sits on a steady beat. Dancers and other players notice a wobbly beat before a wrong note.",
+   "builds": "Backing a whole tune without stopping."
+  },
+  {
+   "n": 2,
+   "unit": "1A",
+   "title": "D and D7; boom-chuck begins",
+   "objective": "Change G–C–D on the beat; separate bass from strum.",
+   "primary": "#4 Redwing (R); #53 (M, full).",
+   "supporting": "—",
+   "focus": [
+    "R2",
+    "R3",
+    "R4",
+    "E2"
+   ],
+   "dp": "One-minute G–D and C–D; boom-chuck on G alone, then G–C; E2: with the player melody on and guitar off, call \"1 / 4 / 5\" each bar.",
+   "review": "#53 rhythm.",
+   "application": "Back the Redwing verse with downstrums at 70, then boom-chuck.",
+   "adaptation": "Faster: alternating bass on G. Slower: strum on beats 1 and 3 only.",
+   "primaryIds": [
+    4,
+    53
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w2c1",
+     "text": "G–D ≥ 25/min",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "R3"
+     ],
+     "metric": {
+      "kind": "count",
+      "target": 25,
+      "unit": "changes/min"
+     }
+    },
+    {
+     "id": "w2c2",
+     "text": "Redwing verse at 70 with no stop",
+     "role": "R",
+     "tunes": [
+      4
+     ],
+     "skills": [
+      "R2",
+      "R3",
+      "R4",
+      "E2"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w2c3",
+     "text": "#53 full melody from memory",
+     "role": "M",
+     "tunes": [
+      53
+     ],
+     "skills": [
+      "E2",
+      "L5"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Adds D and D7, the third chord behind most of the songbook, and starts the boom-chuck.",
+   "why": "Boom-chuck is the core sound of bluegrass and Ottawa Valley backing.",
+   "builds": "Backing a real reel next week."
+  },
+  {
+   "n": 3,
+   "unit": "1A",
+   "title": "A real reel backing",
+   "objective": "Boom-chuck through a full AABB reel without losing the form.",
+   "primary": "#19 Big John McNeil (R, capo 2).",
+   "supporting": "#4 Redwing (M, verse).",
+   "focus": [
+    "R4",
+    "R3",
+    "E3"
+   ],
+   "dp": "Bass-string targeting with eyes closed (G = 6th, C = 5th, D7 = 4th); bars 7–8 cadence loop (G–C | D7–G); count parts aloud.",
+   "review": "#53, #4 (R).",
+   "application": "Full AABB with the player at 80; say \"A\", \"B\" on each section's first downbeat.",
+   "adaptation": "Faster: 90–100 bpm with alternating bass. Slower: one chord per bar (G G G D7 | G G C D7).",
+   "primaryIds": [
+    19
+   ],
+   "supportIds": [
+    4
+   ],
+   "checks": [
+    {
+     "id": "w3c1",
+     "text": "Big John at 80 with no lost beat and correct bass string ≥ 90%",
+     "role": "R",
+     "tunes": [
+      19
+     ],
+     "skills": [
+      "R4",
+      "R3",
+      "E3"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w3c2",
+     "text": "Redwing verse melody from memory at 70",
+     "role": "M",
+     "tunes": [
+      4
+     ],
+     "skills": [
+      "E3",
+      "L5"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Boom-chuck through Big John McNeil with a capo, keeping track of the A and B parts.",
+   "why": "It's your first real dance tune, and as a dancer you can judge whether it feels danceable.",
+   "builds": "Steady backing for any 3-chord reel."
+  },
+  {
+   "n": 4,
+   "unit": "1A",
+   "title": "Eighth notes and the polka",
+   "objective": "Strict alternate picking in eighths; polka backing.",
+   "primary": "#28 I'll Tell Me Ma (R + M).",
+   "supporting": "#4 Redwing (M, chorus).",
+   "focus": [
+    "L2",
+    "R9",
+    "R2"
+   ],
+   "dp": "16 eighths on the open G string at 60→80; loop the B-part bar \"dd dB\"; polka off-beat accent.",
+   "review": "#53, #4, #19.",
+   "application": "Sing and strum I'll Tell Me Ma; then play the melody over the player backing.",
+   "adaptation": "Faster: #28 B part, and Redwing in full. Slower: melody in quarter notes (first note of each pair).",
+   "primaryIds": [
+    28
+   ],
+   "supportIds": [
+    4
+   ],
+   "checks": [
+    {
+     "id": "w4c1",
+     "text": "#28 melody A part at 80 with strict alternate picking",
+     "role": "M",
+     "tunes": [
+      28
+     ],
+     "skills": [
+      "L2"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w4c2",
+     "text": "#28 backing at 100",
+     "role": "R",
+     "tunes": [
+      28
+     ],
+     "skills": [
+      "R9",
+      "R2"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 100,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": "unit",
+   "checkpoint": false,
+   "holds": "Two notes per beat with strict down-up picking, on I'll Tell Me Ma. Monthly check on Saturday.",
+   "why": "Down-up picking is the engine of every fiddle-tune melody.",
+   "builds": "Your first reel melodies in weeks 12–16."
+  },
+  {
+   "n": 5,
+   "unit": "1B",
+   "title": "Alternating bass",
+   "objective": "Root–fifth alternating bass on G, C and D in a 12-bar loop; recover after an error.",
+   "primary": "#36 Country Bluegrass Jam in G, Level 1 (bass–strum with alternating bass).",
+   "supporting": "#28 (M, B part).",
+   "focus": [
+    "R5",
+    "E8"
+   ],
+   "dp": "Alternation per chord (G 6→4, C 5→4, D 4→5) for 8 bars each; stop-and-re-enter drill: stop deliberately, re-enter on the next downbeat.",
+   "review": "#19, #4.",
+   "application": "#36 with the player (alternating-bass toggle on) at 80, then with the YouTube reference.",
+   "adaptation": "Faster: the first walk-up (bar 4, 0-1-2) early. Slower: alternate on G only.",
+   "primaryIds": [
+    36
+   ],
+   "supportIds": [
+    28
+   ],
+   "checks": [
+    {
+     "id": "w5c1",
+     "text": "Two #36 loops at 80 with alternating bass matching the player's orange ring",
+     "role": "R",
+     "tunes": [
+      36
+     ],
+     "skills": [
+      "R5",
+      "E8"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w5c2",
+     "text": "re-entry within 1 beat 4 times out of 5",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "R5",
+      "E8"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Alternating bass: the bass note switches strings each time. Country Bluegrass Jam in G.",
+   "why": "It makes backing sound fuller and moving. You also practise keeping going after a mistake.",
+   "builds": "Walk-ups (week 14) and fills (week 25)."
+  },
+  {
+   "n": 6,
+   "unit": "1B",
+   "title": "Minor key; sing and strum",
+   "objective": "Am in context (C–Am–G); a minor-key melody; accompany your own voice.",
+   "primary": "#51 Farewell to Nova Scotia (R + M).",
+   "supporting": "#38 Kettle Valley Line (Dm; recreational).",
+   "focus": [
+    "R2",
+    "R12",
+    "L5",
+    "R17"
+   ],
+   "dp": "C–Am and Am–G one-minute changes; melody pickup into bar 1 (G → c); count the tied A across bars 4–5.",
+   "review": "#28, #36 L1.",
+   "application": "Sing a verse while strumming; then the melody with the player.",
+   "adaptation": "Faster: fingerstyle thumb-bass variant (F1 preview). Slower: strum on 1 and 3 while singing.",
+   "primaryIds": [
+    51
+   ],
+   "supportIds": [
+    38
+   ],
+   "checks": [
+    {
+     "id": "w6c1",
+     "text": "#51 melody from memory at 80",
+     "role": "M",
+     "tunes": [
+      51
+     ],
+     "skills": [
+      "L5"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w6c2",
+     "text": "a strummed and sung verse without stopping",
+     "role": "R",
+     "tunes": [
+      51
+     ],
+     "skills": [
+      "R2",
+      "R12",
+      "R17"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "A minor chord (Am) and Farewell to Nova Scotia, sung while you strum.",
+   "why": "Minor keys give the darker sound of many Celtic tunes. Singing shows your hands can run on autopilot.",
+   "builds": "Backing singers and minor-key tunes."
+  },
+  {
+   "n": 7,
+   "unit": "1B",
+   "title": "The open-D family",
+   "objective": "D, A, A7 and G in open position; the same Nashville line in two shape families.",
+   "primary": "#56 Fiddle Fingers (R) and #49 The Spey in Spate (R), Regular chords mode, no capo.",
+   "supporting": "#19 Big John in D-family shapes (transposition).",
+   "focus": [
+    "R10",
+    "R3",
+    "R5"
+   ],
+   "dp": "D–A and D–G one-minute changes; A7 vs A; play Big John's 1–4–5 in G shapes, then D shapes.",
+   "review": "#51, #4.",
+   "application": "Back Fiddle Fingers with alternating bass at 80 (D: 4th→5th string; A: 5th→4th).",
+   "adaptation": "Faster: Bm substitute (x2443x triad) for later tunes. Slower: A7 instead of A everywhere.",
+   "primaryIds": [
+    56,
+    49
+   ],
+   "supportIds": [
+    19
+   ],
+   "checks": [
+    {
+     "id": "w7c1",
+     "text": "D–A ≥ 25/min",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "R3",
+      "R10"
+     ],
+     "metric": {
+      "kind": "count",
+      "target": 25,
+      "unit": "changes/min"
+     }
+    },
+    {
+     "id": "w7c2",
+     "text": "Spey and Fiddle Fingers loops at 80 with no lost beat",
+     "role": "R",
+     "tunes": [
+      56,
+      49
+     ],
+     "skills": [
+      "R10",
+      "R3",
+      "R5"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "D, A and A7 chords without a capo. Playing the same tune in two chord families.",
+   "why": "Most fiddle tunes are in D, and open D chords sound fuller than capo shapes.",
+   "builds": "Soldier's Joy and Saint Anne's in the next quarter."
+  },
+  {
+   "n": 8,
+   "unit": "1B",
+   "title": "Consolidation",
+   "objective": "Close the biggest gap in the log; build stamina and form tracking.",
+   "primary": "#2 The Mason's Apron (R): ten parts over one loop.",
+   "supporting": "The weakest item from your log.",
+   "focus": [
+    "E3",
+    "R4"
+   ],
+   "dp": "The month's worst change pair (from the log), 3 × 1 minute daily.",
+   "review": "All Q1 repertoire, cold.",
+   "application": "Dancer test: record Big John or Mason's Apron and judge whether you could dance to it.",
+   "adaptation": "Faster: start week 9 early. Slower: repeat week 7 material.",
+   "primaryIds": [
+    2
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w8c1",
+     "text": "Mason's Apron, all 10 parts at 90 without losing your place",
+     "role": "R",
+     "tunes": [
+      2
+     ],
+     "skills": [
+      "E3",
+      "R4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 90,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": "unit",
+   "checkpoint": false,
+   "holds": "No new tune. Fix your weakest spot, build stamina on the ten-part Mason's Apron, and run monthly check #2.",
+   "why": "Skills stick when you come back to them after a gap.",
+   "builds": "The end-of-quarter check in week 13."
+  },
+  {
+   "n": 9,
+   "unit": "1B",
+   "title": "Waltz time; tempo and key changes",
+   "objective": "3/4 boom-chuck-chuck; boom-chuck at a faster tempo; follow a key change.",
+   "primary": "#30 My Cape Breton Home (R).",
+   "supporting": "#24 Rubber Dolly (R, capo 5, tempo ladder) and #14 Reel de Montréal / Sherbrooke (R, key change).",
+   "focus": [
+    "R7",
+    "R4"
+   ],
+   "dp": "Count \"BOOM chuck chuck\"; alternate the bass bar by bar; Rubber Dolly tempo ladder 90 → 100 → 110 (move up only after 2 clean passes).",
+   "review": "#56/#49 (R), #51.",
+   "application": "Cape Breton Home along with its recording; switch to the player with the harmony line.",
+   "adaptation": "Faster: the #30 melody in the enjoyment slot. Slower: drop #14.",
+   "primaryIds": [
+    30
+   ],
+   "supportIds": [
+    24,
+    14
+   ],
+   "checks": [
+    {
+     "id": "w9c1",
+     "text": "#30 full ABAB at 100",
+     "role": "R",
+     "tunes": [
+      30
+     ],
+     "skills": [
+      "R7",
+      "R4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 100,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w9c2",
+     "text": "Rubber Dolly at 110 with no lost beat",
+     "role": "R",
+     "tunes": [
+      24
+     ],
+     "skills": [
+      "R7",
+      "R4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 110,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w9c3",
+     "text": "Montréal → Sherbrooke shape change on time",
+     "role": "R",
+     "tunes": [
+      14
+     ],
+     "skills": [
+      "R7",
+      "R4"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Waltz time (bass–strum–strum), a faster backing on Rubber Dolly, and a key change.",
+   "why": "Waltzes are in every dance. Speed comes from relaxed control, not effort.",
+   "builds": "The country waltz in week 22."
+  },
+  {
+   "n": 10,
+   "unit": "1C",
+   "title": "The jig",
+   "objective": "6/8 backing feel; jig picking direction D-U-D D-U-D.",
+   "primary": "#26 Cock of the North (M, A part) and #20 Shady Nook (R).",
+   "supporting": "#26 (R; capo 7 or open D).",
+   "focus": [
+    "R8",
+    "L7",
+    "E6"
+   ],
+   "dp": "Say \"ONE-two-three FOUR-five-six\" with the player; open-string jig picking 2 min; #26 bars 1–2 groups \"F2F FED\".",
+   "review": "#30, #36 L1.",
+   "application": "Back Shady Nook at 70 (dotted quarter); #26 A part over the player.",
+   "adaptation": "Faster: #26 B part. Slower: jig picking on open strings only, plus Shady Nook rhythm.",
+   "primaryIds": [
+    26,
+    20
+   ],
+   "supportIds": [
+    26
+   ],
+   "checks": [
+    {
+     "id": "w10c1",
+     "text": "Shady Nook AABB at 80",
+     "role": "R",
+     "tunes": [
+      20
+     ],
+     "skills": [
+      "R8",
+      "E6"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w10c2",
+     "text": "#26 A part at 60 keeping D-U-D",
+     "role": "M",
+     "tunes": [
+      26
+     ],
+     "skills": [
+      "L7",
+      "E6"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 60,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Jig time: two beats per bar, each split in three. Jig picking (down-up-down).",
+   "why": "Jigs are about half of Irish session music, and they need their own picking pattern.",
+   "builds": "Complete jig melodies in weeks 11 and 19."
+  },
+  {
+   "n": 11,
+   "unit": "1C",
+   "title": "A full jig",
+   "objective": "First complete jig melody; 4-chord jig backing.",
+   "primary": "#26 (M, full) and #3 The Irish Washerwoman (R).",
+   "supporting": "—",
+   "focus": [
+    "L7",
+    "R8",
+    "R6"
+   ],
+   "dp": "#26 bar 7 turn \"FGF EFE\"; #3 bar 7 \"Am–D\" change on beat 4.",
+   "review": "#20, #28.",
+   "application": "Alternate melody and backing on player loop: melody for AA, rhythm for BB.",
+   "adaptation": "Faster: #3 melody A part early. Slower: stay on #26.",
+   "primaryIds": [
+    26,
+    3
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w11c1",
+     "text": "#26 from memory at 70",
+     "role": "M",
+     "tunes": [
+      26
+     ],
+     "skills": [
+      "L7"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w11c2",
+     "text": "#3 backing at 85",
+     "role": "R",
+     "tunes": [
+      3
+     ],
+     "skills": [
+      "R8",
+      "R6"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 85,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "The whole Cock of the North melody, plus backing for The Irish Washerwoman.",
+   "why": "This is your first complete fiddle-tune melody.",
+   "builds": "The Irish Washerwoman melody in week 18."
+  },
+  {
+   "n": 12,
+   "unit": "1C",
+   "title": "The reel engine",
+   "objective": "Continuous alternate-picked eighths in G first position.",
+   "primary": "#46 Spootiskerry (M, A part; R full).",
+   "supporting": "—",
+   "focus": [
+    "L6",
+    "L3",
+    "L4"
+   ],
+   "dp": "G scale in eighths at 70; A-part bars 4 and 8 leap to high g (3rd fret, high E); play along with the TrailJams 45 bpm track.",
+   "review": "#26, #3 (R), #53.",
+   "application": "The 45 bpm play-along, then the player at matching speed.",
+   "adaptation": "Faster: B part. Slower: A part bars 1–4 only.",
+   "primaryIds": [
+    46
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w12c1",
+     "text": "A part with the 45 track, 2 clean passes in a row",
+     "role": "M",
+     "tunes": [
+      46
+     ],
+     "skills": [
+      "L6",
+      "L3",
+      "L4"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Non-stop down-up picking on Spootiskerry, with a slow play-along track.",
+   "why": "Reels are the most common tune type in the book, and this is their basic motion.",
+   "builds": "Full reels through the next quarter."
+  },
+  {
+   "n": 13,
+   "unit": "1C",
+   "title": "Q1 consolidation",
+   "objective": "Prove retention; recalibrate Q2.",
+   "primary": "None new.",
+   "supporting": "#46 B part (optional).",
+   "focus": [],
+   "dp": "Two targeted fixes chosen from the monthly results.",
+   "review": "All Q1 core, cold.",
+   "application": "Record a 10-minute Q1 set: #53 and #4 (melody), #19 and #36 (rhythm), #51 (sung), #26 (melody), #30 (rhythm).",
+   "adaptation": "Apply the progression rules: below 60% passes → repeat phase 1C before Q2.",
+   "primaryIds": [],
+   "supportIds": [
+    46
+   ],
+   "checks": [],
+   "assess": "quarterly",
+   "checkpoint": true,
+   "holds": "Nothing new. Record a short set and do the end-of-quarter check.",
+   "why": "It shows what has really stuck, so the next quarter fits you.",
+   "builds": "Flatpicking and jam backing in Q2."
+  },
+  {
+   "n": 14,
+   "unit": "2A",
+   "title": "First complete reel; walk-ups",
+   "objective": "A full reel from memory; bass walk-ups landing on beat 1.",
+   "primary": "#46 Spootiskerry (M, full) and #36 Level 2 (walk-ups).",
+   "supporting": "—",
+   "focus": [
+    "L6",
+    "E3",
+    "R11"
+   ],
+   "dp": "Chunk the B part in 4-bar units (memorize 1–4, 5–8, then join); walk-up 0-1-2 into C, timed so C lands on 1.",
+   "review": "#26, #30, #19.",
+   "application": "#46 with the 65 bpm track; #36 L2 at 80.",
+   "adaptation": "Faster: the 85 bpm track. Slower: B part bars 1–8 only.",
+   "primaryIds": [
+    46,
+    36
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w14c1",
+     "text": "#46 from memory with the 65 track",
+     "role": "M",
+     "tunes": [
+      46
+     ],
+     "skills": [
+      "L6",
+      "E3"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    },
+    {
+     "id": "w14c2",
+     "text": "walk-ups 5 of 5 on beat",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "E3",
+      "R11"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "All of Spootiskerry, and walk-ups: single bass notes that climb into the next chord.",
+   "why": "Walk-ups are the classic bluegrass way to join chords.",
+   "builds": "Fills and solo breaks later in the year."
+  },
+  {
+   "n": 15,
+   "unit": "2A",
+   "title": "Adjacent crossings in D",
+   "objective": "Cross between the D and G strings on every note without hitting the wrong string.",
+   "primary": "#33 The Soldier's Joy (M, A part; R: bluegrass D–G–A chart, open D).",
+   "supporting": "D scale, first position (D3–A4).",
+   "focus": [
+    "L3",
+    "L4",
+    "R10"
+   ],
+   "dp": "\"AFDF\" crossing loop (8 × 4 reps per day); outside vs inside picking check; D scale in eighths at 80.",
+   "review": "#46, #56 (R).",
+   "application": "#33 A part with the player at 70.",
+   "adaptation": "Faster: B part. Slower: bar 1 and bar 5 only, at 60.",
+   "primaryIds": [
+    33
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w15c1",
+     "text": "A part at 70, 2 clean passes",
+     "role": "M",
+     "tunes": [
+      33
+     ],
+     "skills": [
+      "L3",
+      "L4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w15c2",
+     "text": "≤ 1 X-code error per pass",
+     "role": "B",
+     "tunes": [
+      33
+     ],
+     "skills": [
+      "L3",
+      "L4",
+      "R10"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Soldier's Joy, first part: the pick crosses between neighbouring strings on almost every note.",
+   "why": "String crossing is the main technical hurdle in fiddle tunes.",
+   "builds": "Saint Anne's Reel and faster reels."
+  },
+  {
+   "n": 16,
+   "unit": "2A",
+   "title": "Full Soldier's Joy; swap roles",
+   "objective": "Full tune; switch between melody and rhythm in real time.",
+   "primary": "#33 (M, B part + full; R full harmony with Em/A7 and two-chord bars).",
+   "supporting": "—",
+   "focus": [
+    "L3",
+    "R6"
+   ],
+   "dp": "B part \"fdfd fagf\" high-string alternation; bar 7 \"fafd egec\".",
+   "review": "#46, #3 (R).",
+   "application": "Role swap: on player loop, play melody for AA and rhythm for BB, then reverse.",
+   "adaptation": "Faster: 90. Slower: keep the bluegrass chart for rhythm.",
+   "primaryIds": [
+    33
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w16c1",
+     "text": "#33 full from memory at 80",
+     "role": "M",
+     "tunes": [
+      33
+     ],
+     "skills": [
+      "L3"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w16c2",
+     "text": "role swap without stopping",
+     "role": "B",
+     "tunes": [
+      33
+     ],
+     "skills": [
+      "L3",
+      "R6"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "All of Soldier's Joy, switching between melody and rhythm.",
+   "why": "In a jam you change roles on the spot.",
+   "builds": "Your own solo break in week 44."
+  },
+  {
+   "n": 17,
+   "unit": "2A",
+   "title": "The polka in the session",
+   "objective": "Two changes per bar at polka speed; your first Irish session tune.",
+   "primary": "#29 John Ryan's Polka (R + M; open D).",
+   "supporting": "—",
+   "focus": [
+    "R6",
+    "R9",
+    "L2"
+   ],
+   "dp": "D–G half-bar change drill at 100; \"B/c/d/B/\" turn as an isolated loop.",
+   "review": "#28, #33.",
+   "application": "#29 played AABB (the session way) with the player on loop.",
+   "adaptation": "Faster: rhythm at 120. Slower: capo 7 G-shape version.",
+   "primaryIds": [
+    29
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w17c1",
+     "text": "#29 rhythm at 110 and melody at 90 from memory",
+     "role": "B",
+     "tunes": [
+      29
+     ],
+     "skills": [
+      "R6",
+      "R9",
+      "L2"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 110,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": "unit",
+   "checkpoint": false,
+   "holds": "John Ryan's Polka: two chord changes per bar. Monthly check.",
+   "why": "It's the most common first tune at Irish sessions.",
+   "builds": "Joining a slow session."
+  },
+  {
+   "n": 18,
+   "unit": "2B",
+   "title": "Jig with skips",
+   "objective": "Jig picking with string skips.",
+   "primary": "#3 The Irish Washerwoman (M, A part).",
+   "supporting": "#21 Irishman's Heart (R).",
+   "focus": [
+    "L7",
+    "L8"
+   ],
+   "dp": "\"BGG DGG\" rocking drill across the open B, G and D strings with D-U-D on every group, then the B-part skip \"CGG B,GG\" (A string → G string), 4 × 2 min.",
+   "review": "#26, #29.",
+   "application": "A part with player backing at 60.",
+   "adaptation": "Faster: B part. Slower: first-note-of-group skeleton.",
+   "primaryIds": [
+    3
+   ],
+   "supportIds": [
+    21
+   ],
+   "checks": [
+    {
+     "id": "w18c1",
+     "text": "A part at 65 with D-U-D directions kept",
+     "role": "M",
+     "tunes": [
+      3
+     ],
+     "skills": [
+      "L7",
+      "L8"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 65,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "The Irish Washerwoman melody: rocking across strings and one string skip.",
+   "why": "Jigs move across strings constantly. Clean crossings make them sound smooth.",
+   "builds": "The full jig next week."
+  },
+  {
+   "n": 19,
+   "unit": "2B",
+   "title": "Full jig",
+   "objective": "Full Irish Washerwoman; low-register B part.",
+   "primary": "#3 (M, B part + full).",
+   "supporting": "#20 Shady Nook (M, reinforcement).",
+   "focus": [
+    "L7",
+    "L4"
+   ],
+   "dp": "B part bar 6 \"CGG B,GG\" (A string); bar 7 direction reversal \"cBc Adc\".",
+   "review": "#26, #46.",
+   "application": "Jig set: #26 → #3 back to back with the player.",
+   "adaptation": "Faster: the #20 melody fully. Slower: A part again.",
+   "primaryIds": [
+    3
+   ],
+   "supportIds": [
+    20
+   ],
+   "checks": [
+    {
+     "id": "w19c1",
+     "text": "#3 from memory at 70",
+     "role": "M",
+     "tunes": [
+      3
+     ],
+     "skills": [
+      "L7",
+      "L4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w19c2",
+     "text": "the set without stopping",
+     "role": "M",
+     "tunes": [
+      3
+     ],
+     "skills": [
+      "L7",
+      "L4"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "All of The Irish Washerwoman, then two jigs back to back as a set.",
+   "why": "Sessions play tunes in sets of two or three.",
+   "builds": "Session sets in week 47."
+  },
+  {
+   "n": 20,
+   "unit": "2B",
+   "title": "Second reel; triplet pickup",
+   "objective": "Reel melody with a triplet pickup and a relative-minor B part.",
+   "primary": "#55 Temperance Reel (R + M).",
+   "supporting": "—",
+   "focus": [
+    "L6",
+    "L11",
+    "R12"
+   ],
+   "dp": "\"(3DEF\" pickup as D-U-D into a downbeat G; A-part \"dgge\" leap; B-part \"Add^c\" (C♯).",
+   "review": "#46, #33.",
+   "application": "Reel set: #46 → #55.",
+   "adaptation": "Faster: 90. Slower: pickup as a single quarter note.",
+   "primaryIds": [
+    55
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w20c1",
+     "text": "#55 from memory at 80",
+     "role": "M",
+     "tunes": [
+      55
+     ],
+     "skills": [
+      "L6",
+      "L11"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Temperance Reel, which starts with a triplet: three quick notes leading in.",
+   "why": "Triplets are a common Celtic decoration.",
+   "builds": "Ornaments in Q3."
+  },
+  {
+   "n": 21,
+   "unit": "2B",
+   "title": "Consolidation",
+   "objective": "Retention cycle; two-chord bars in G.",
+   "primary": "None new.",
+   "supporting": "#13 Father Kelly's (R) with the Slow 64 recording.",
+   "focus": [
+    "R6"
+   ],
+   "dp": "Targeted fixes from the monthly check.",
+   "review": "All Q2 to date, cold.",
+   "application": "Back Father Kelly's with the Melody 90 recording.",
+   "adaptation": "By progression rules.",
+   "primaryIds": [],
+   "supportIds": [
+    13
+   ],
+   "checks": [],
+   "assess": "unit",
+   "checkpoint": true,
+   "holds": "No new tune. Fix weak spots and back Father Kelly's with its slow recording. Monthly check.",
+   "why": "Spaced review keeps older tunes from fading.",
+   "builds": "The end-of-quarter check in week 26."
+  },
+  {
+   "n": 22,
+   "unit": "2C",
+   "title": "Country waltz and dominant 7ths",
+   "objective": "Chain of dominant 7ths; country bass walks in 3/4.",
+   "primary": "#5 The Tennessee Waltz (R, capo 7).",
+   "supporting": "#5 melody (recreational).",
+   "focus": [
+    "R15",
+    "R7",
+    "R11"
+   ],
+   "dp": "E7 → A7 → D7 → G chain, one bar each, 2 min; walk G→C in 3/4 (bass G-A-B → C).",
+   "review": "#30, #36 L2.",
+   "application": "Back the recording; sing if you like.",
+   "adaptation": "Faster: open-D version with F♯7 as a partial. Slower: one-finger E7/A7 cheats.",
+   "primaryIds": [
+    5
+   ],
+   "supportIds": [
+    5
+   ],
+   "checks": [
+    {
+     "id": "w22c1",
+     "text": "#5 verse and bridge at 100 with no gaps at the 7th chords",
+     "role": "R",
+     "tunes": [
+      5
+     ],
+     "skills": [
+      "R15",
+      "R7",
+      "R11"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 100,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Tennessee Waltz: a chain of seventh chords, each pulling into the next.",
+   "why": "That pull is the core sound of country music.",
+   "builds": "Richer harmony in Danny Boy."
+  },
+  {
+   "n": 23,
+   "unit": "2C",
+   "title": "Saint Anne's (A part)",
+   "objective": "Three-string arpeggio crossings in a D reel; the full A chord.",
+   "primary": "#7 Saint Anne's Reel (M, A part; R with D, G, Em, A).",
+   "supporting": "—",
+   "focus": [
+    "L8",
+    "R10"
+   ],
+   "dp": "\"A2FA DAFA\" and \"B2GB EBGB\" loops (bar 2/3/4); play each as a held chord shape first.",
+   "review": "#33, #55.",
+   "application": "A part with the player at 75.",
+   "adaptation": "Faster: B part. Slower: bars 2–4 as chord arpeggios only.",
+   "primaryIds": [
+    7
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w23c1",
+     "text": "A part at 75, 2 clean passes",
+     "role": "M",
+     "tunes": [
+      7
+     ],
+     "skills": [
+      "L8"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 75,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Saint Anne's Reel, first part: chord notes picked one at a time across three strings (arpeggios).",
+   "why": "It's a standard in bluegrass, Celtic and French-Canadian sessions alike.",
+   "builds": "The full guitar arrangement in week 49."
+  },
+  {
+   "n": 24,
+   "unit": "2C",
+   "title": "Saint Anne's (B part); minor jig backing",
+   "objective": "High-string B part; i–♭VII–v backing.",
+   "primary": "#7 (M, B part + full).",
+   "supporting": "#32 Rakes of Kildare (R) and #25 The Ale Is Dear (R, capo 2).",
+   "focus": [
+    "L3",
+    "R12"
+   ],
+   "dp": "B-part bar 2 \"Bggf\" leap; bar 4 \"baa^g abag\", played an octave lower if needed.",
+   "review": "#33, #3.",
+   "application": "Back Rakes of Kildare with its recording.",
+   "adaptation": "Faster: #7 bar 4 in 4th position. Slower: drop #25.",
+   "primaryIds": [
+    7
+   ],
+   "supportIds": [
+    32,
+    25
+   ],
+   "checks": [
+    {
+     "id": "w24c1",
+     "text": "#7 from memory at 80",
+     "role": "M",
+     "tunes": [
+      7
+     ],
+     "skills": [
+      "L3"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w24c2",
+     "text": "Rakes backing at 85",
+     "role": "R",
+     "tunes": [
+      32
+     ],
+     "skills": [
+      "R12"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 85,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Saint Anne's Reel on the high strings, plus backing minor jigs.",
+   "why": "This finishes your first big session standard.",
+   "builds": "Celtic minor-key backing in Q3."
+  },
+  {
+   "n": 25,
+   "unit": "2C",
+   "title": "Fills and trading",
+   "objective": "Hammer-ons, pull-offs and slides inside rhythm; jam-style trading.",
+   "primary": "#36 Level 3 (full TAB).",
+   "supporting": "#31 Orange Blossom Special (R, recreational: the train vamp on D7).",
+   "focus": [
+    "R14",
+    "L9"
+   ],
+   "dp": "Bar 1 pull-off, bar 5 hammer-on, bar 7 slide; one fill per 4 bars, landing on the downbeat.",
+   "review": "#33, #7.",
+   "application": "Jam simulation: player loops #33; you play melody once, then rhythm with fills.",
+   "adaptation": "Faster: fills in #4 Redwing. Slower: walk-ups only.",
+   "primaryIds": [
+    36
+   ],
+   "supportIds": [
+    31
+   ],
+   "checks": [
+    {
+     "id": "w25c1",
+     "text": "#36 L3 at 80 with no delayed downbeats",
+     "role": "B",
+     "tunes": [
+      36
+     ],
+     "skills": [
+      "R14",
+      "L9"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Hammer-ons, pull-offs and slides inside your rhythm, and a practice jam.",
+   "why": "Fills make rhythm guitar sound like bluegrass.",
+   "builds": "Your first break."
+  },
+  {
+   "n": 26,
+   "unit": "2C",
+   "title": "Q2 consolidation",
+   "objective": "Retention; first external feedback.",
+   "primary": "None new.",
+   "supporting": "—",
+   "focus": [],
+   "dp": "Two targeted fixes.",
+   "review": "All core through week 25, cold.",
+   "application": "Record a Q2 set. Get external feedback: one lesson, a slow jam, or an online video review (see file 9).",
+   "adaptation": "By progression rules.",
+   "primaryIds": [],
+   "supportIds": [],
+   "checks": [],
+   "assess": "quarterly",
+   "checkpoint": true,
+   "holds": "Nothing new. End-of-quarter check and your first outside feedback.",
+   "why": "Another ear catches what you can't hear yourself.",
+   "builds": "Celtic work in Q3."
+  },
+  {
+   "n": 27,
+   "unit": "3A",
+   "title": "Swallowtail (A part); Irish jig strum",
+   "objective": "E Dorian jig melody with skips; Irish jig strum (D-U-D D-U-D) as an alternative to boom-chick.",
+   "primary": "#6 Swallowtail Jig (R + M, A part).",
+   "supporting": "E Dorian scale (player warm-up).",
+   "focus": [
+    "L7",
+    "L8",
+    "R19",
+    "R12"
+   ],
+   "dp": "\"GEE BEE\" skip; muted jig strum at 80, then on Em–D.",
+   "review": "#3, #32 (R).",
+   "application": "Back Swallowtail with the Irish strum, then with boom-chick, and compare the recordings.",
+   "adaptation": "Faster: B part. Slower: pedal version (E on beats 1 and 4).",
+   "primaryIds": [
+    6
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w27c1",
+     "text": "A part at 70",
+     "role": "M",
+     "tunes": [
+      6
+     ],
+     "skills": [
+      "L7",
+      "L8"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w27c2",
+     "text": "jig strum for a full AABB at 85",
+     "role": "R",
+     "tunes": [
+      6
+     ],
+     "skills": [
+      "R19",
+      "R12"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 85,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Swallowtail Jig in E Dorian, and Irish-style strumming instead of boom-chuck.",
+   "why": "Irish sessions use a different backing style from bluegrass.",
+   "builds": "Session-ready Irish backing."
+  },
+  {
+   "n": 28,
+   "unit": "3A",
+   "title": "Swallowtail (B part); phrase imitation",
+   "objective": "Full jig; 2-bar phrases by ear.",
+   "primary": "#6 (M, full).",
+   "supporting": "#21 Irishman's Heart (M, reinforcement).",
+   "focus": [
+    "L7",
+    "E4"
+   ],
+   "dp": "B-part \"Bcd e2f\" climb; E4 drill: player loops 2 bars, you copy them without TAB.",
+   "review": "#26, #29.",
+   "application": "Jig set: #3 → #6 (key change G → Em).",
+   "adaptation": "Faster: full #21. Slower: stay on the A part.",
+   "primaryIds": [
+    6
+   ],
+   "supportIds": [
+    21
+   ],
+   "checks": [
+    {
+     "id": "w28c1",
+     "text": "#6 from memory at 75",
+     "role": "M",
+     "tunes": [
+      6
+     ],
+     "skills": [
+      "L7",
+      "E4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 75,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w28c2",
+     "text": "2-bar phrases copied in ≤ 3 tries",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "L7",
+      "E4"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "All of Swallowtail, plus copying 2-bar phrases by ear.",
+   "why": "Traditional music is passed on by ear, not paper.",
+   "builds": "Learning a whole tune by ear next week."
+  },
+  {
+   "n": 29,
+   "unit": "3A",
+   "title": "Tarbolton by ear",
+   "objective": "Learn a reel primarily by ear; Irish reel strum on modal chords.",
+   "primary": "#41 The Tarbolton (M by ear from the 65 bpm track; R Em/D).",
+   "supporting": "—",
+   "focus": [
+    "E5",
+    "E7",
+    "R19",
+    "L6"
+   ],
+   "dp": "2-bar chunks from audio at 0.75×; sing each before finding it; open the sheet only to check, at the end of each day.",
+   "review": "#33, #7.",
+   "application": "Reel strum (D-U eighths, accent the off-beats) under the track.",
+   "adaptation": "Faster: learn Longford Collector (Tarbolton set) from a recording. Slower: A part only.",
+   "primaryIds": [
+    41
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w29c1",
+     "text": "A part from ear alone",
+     "role": "M",
+     "tunes": [
+      41
+     ],
+     "skills": [
+      "E5",
+      "E7",
+      "L6"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    },
+    {
+     "id": "w29c2",
+     "text": "full tune at the 65 track speed by Sunday",
+     "role": "B",
+     "tunes": [
+      41
+     ],
+     "skills": [
+      "E5",
+      "E7",
+      "R19",
+      "L6"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "The Tarbolton, learned mainly from a recording.",
+   "why": "You already hear these tunes as a dancer. Now your hands follow your ears.",
+   "builds": "Picking up new session tunes on your own."
+  },
+  {
+   "n": 30,
+   "unit": "3A",
+   "title": "Frost Is All Over (A part)",
+   "objective": "D jig with arpeggio crossings; jig backing in open D.",
+   "primary": "#23 The Frost Is All Over (R + M, A part).",
+   "supporting": "#18 Bert Ferguson (R; verify the stretched chart by ear against The Session).",
+   "focus": [
+    "L7",
+    "L8",
+    "R8",
+    "R10"
+   ],
+   "dp": "Bar 3 \"DFA dFA\" arpeggio; long notes \"~d3\" as plain dotted quarters for now.",
+   "review": "#6, #41.",
+   "application": "A part with the player.",
+   "adaptation": "Faster: B part. Slower: backing only this week.",
+   "primaryIds": [
+    23
+   ],
+   "supportIds": [
+    18
+   ],
+   "checks": [
+    {
+     "id": "w30c1",
+     "text": "A part at 70",
+     "role": "M",
+     "tunes": [
+      23
+     ],
+     "skills": [
+      "L7",
+      "L8"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": "unit",
+   "checkpoint": false,
+   "holds": "The Frost Is All Over, a D jig. Monthly check.",
+   "why": "It's a classic session jig with long notes ready for decoration.",
+   "builds": "Ornaments next week."
+  },
+  {
+   "n": 31,
+   "unit": "3B",
+   "title": "Ornament substitutes",
+   "objective": "Guitar substitutes for rolls and cuts on long notes.",
+   "primary": "#23 (M, B part + full, with ornaments).",
+   "supporting": "#27 The High Road to Linton (R; check the suggested chords by ear).",
+   "focus": [
+    "L9",
+    "L11"
+   ],
+   "dp": "\"Roll\" = d–(hammer e)–(pull d)–c♯–d pattern at 50, then 60; slides into long notes; one ornament per 4 bars only.",
+   "review": "#6, #3.",
+   "application": "Play #23 twice: plain, then ornamented. Record both and compare.",
+   "adaptation": "Faster: ornaments in #6. Slower: plain melody only.",
+   "primaryIds": [
+    23
+   ],
+   "supportIds": [
+    27
+   ],
+   "checks": [
+    {
+     "id": "w31c1",
+     "text": "#23 at 75 with 2 ornaments that don't delay the beat",
+     "role": "M",
+     "tunes": [
+      23
+     ],
+     "skills": [
+      "L9",
+      "L11"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 75,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Guitar versions of fiddle ornaments: hammer-ons and slides on long notes.",
+   "why": "They give the Celtic character, but they're seasoning, so the beat comes first.",
+   "builds": "Ornamented jigs and reels."
+  },
+  {
+   "n": 32,
+   "unit": "3B",
+   "title": "Hornpipe swing and ♭VII",
+   "objective": "Swung long-short eighths in both hands; the Mixolydian C chord.",
+   "primary": "#54 Cuckoo's Nest (R + M).",
+   "supporting": "#34 The Wind That Shakes the Barley (R; half-bar changes in the B part).",
+   "focus": [
+    "L12",
+    "R13",
+    "E7"
+   ],
+   "dp": "Scale straight, then swung; C♮ vs C♯ (bar 3 \"=c2 cB\"); B part \"GE=CE GECE\" crossings.",
+   "review": "#33, #23.",
+   "application": "Back Cuckoo's Nest with a swung chuck.",
+   "adaptation": "Faster: 90. Slower: straight eighths first.",
+   "primaryIds": [
+    54
+   ],
+   "supportIds": [
+    34
+   ],
+   "checks": [
+    {
+     "id": "w32c1",
+     "text": "#54 at 80",
+     "role": "B",
+     "tunes": [
+      54
+     ],
+     "skills": [
+      "L12",
+      "R13",
+      "E7"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w32c2",
+     "text": "a listener identifies it as a hornpipe",
+     "role": "M",
+     "tunes": [
+      54
+     ],
+     "skills": [
+      "L12",
+      "E7"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Cuckoo's Nest: hornpipe swing (long-short) and the C chord in a D tune.",
+   "why": "Hornpipes have their own lilt, which your feet know.",
+   "builds": "Fisher's Hornpipe next week."
+  },
+  {
+   "n": 33,
+   "unit": "3B",
+   "title": "Fisher's Hornpipe",
+   "objective": "Half-bar D–G changes; triplet pickups.",
+   "primary": "#43 Fisher's Hornpipe (R + M).",
+   "supporting": "#42 Rambler's Hornpipe (R).",
+   "focus": [
+    "R6",
+    "L11",
+    "L12"
+   ],
+   "dp": "\"(3ABc\" pickup into a downbeat d; D–G half-bar changes at 90.",
+   "review": "#54, #55.",
+   "application": "Hornpipe set: #54 → #43.",
+   "adaptation": "Faster: #42 melody. Slower: triplets as two eighths.",
+   "primaryIds": [
+    43
+   ],
+   "supportIds": [
+    42
+   ],
+   "checks": [
+    {
+     "id": "w33c1",
+     "text": "#43 at 80",
+     "role": "B",
+     "tunes": [
+      43
+     ],
+     "skills": [
+      "R6",
+      "L11",
+      "L12"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w33c2",
+     "text": "set without stopping",
+     "role": "B",
+     "tunes": [
+      43
+     ],
+     "skills": [
+      "R6",
+      "L11",
+      "L12"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Fisher's Hornpipe: chord changes every two beats, and triplet lead-ins.",
+   "why": "It's a bluegrass and old-time staple.",
+   "builds": "A hornpipe set."
+  },
+  {
+   "n": 34,
+   "unit": "3B",
+   "title": "Drones and modes",
+   "objective": "Repeated open-string figure; hear Dorian vs Mixolydian.",
+   "primary": "#40 Growling Old Man… (M, A part; R).",
+   "supporting": "—",
+   "focus": [
+    "L3",
+    "L6",
+    "E7",
+    "R12"
+   ],
+   "dp": "A-part figure (C–A–E–A on the A and D strings, open A as the drone) with accents; Am vs A switch in the B-part backing.",
+   "review": "Consolidation of Q3 so far.",
+   "application": "Back the reference recording.",
+   "adaptation": "Faster: B part melody. Slower: A part at 90.",
+   "primaryIds": [
+    40
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w34c1",
+     "text": "A part at 110 in the player (the sheet's half = 80 is 160 in the player, a year-2 target)",
+     "role": "M",
+     "tunes": [
+      40
+     ],
+     "skills": [
+      "L3",
+      "L6",
+      "E7"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 110,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w34c2",
+     "text": "mode identification 4/5",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "L3",
+      "L6",
+      "E7",
+      "R12"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": "unit",
+   "checkpoint": false,
+   "holds": "Growling Old Man: a repeated figure around an open string, and hearing two modes. Monthly check.",
+   "why": "Modes explain why Celtic tunes sound between major and minor.",
+   "builds": "Choosing chords by ear."
+  },
+  {
+   "n": 35,
+   "unit": "3B",
+   "title": "Melody from chord shapes",
+   "objective": "Arpeggio melody from D, G and A shapes; pinches; thumb-bass preview.",
+   "primary": "#56 Fiddle Fingers (M).",
+   "supporting": "#51 Farewell to Nova Scotia (fingerstyle thumb-bass variant, F1).",
+   "focus": [
+    "L8",
+    "L15",
+    "F1"
+   ],
+   "dp": "A-part bars 3–4 descent to low G (6th string, 3rd fret); bar 5 \"A,2CE\"; double-stop endings as pinches.",
+   "review": "#7, #33.",
+   "application": "#56 with the player, then back it while the player plays melody.",
+   "adaptation": "Faster: B part at 80. Slower: A part only.",
+   "primaryIds": [
+    56
+   ],
+   "supportIds": [
+    51
+   ],
+   "checks": [
+    {
+     "id": "w35c1",
+     "text": "#56 A part at 80",
+     "role": "M",
+     "tunes": [
+      56
+     ],
+     "skills": [
+      "L8",
+      "L15",
+      "F1"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w35c2",
+     "text": "full by Sunday at 75",
+     "role": "M",
+     "tunes": [
+      56
+     ],
+     "skills": [
+      "L8",
+      "L15",
+      "F1"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 75,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Fiddle Fingers melody, built from chord shapes. A first try at fingerstyle.",
+   "why": "If you see melodies inside chord shapes, solos get much easier.",
+   "builds": "Breaks and the bossa module."
+  },
+  {
+   "n": 36,
+   "unit": "3C",
+   "title": "First position shift",
+   "objective": "Planned shift to 4th/5th position on a stepwise melody.",
+   "primary": "#47 Bonnie Kate (R + M).",
+   "supporting": "#32 Rakes of Kildare (M, position practice).",
+   "focus": [
+    "L10",
+    "R6"
+   ],
+   "dp": "Shift drill: slide on one string from 2nd to 5th position, then the B-part phrase with the shift marked.",
+   "review": "#7, #43.",
+   "application": "Reel set: #7 → #47.",
+   "adaptation": "Faster: #7 bar 4 in position. Slower: B part an octave lower.",
+   "primaryIds": [
+    47
+   ],
+   "supportIds": [
+    32
+   ],
+   "checks": [
+    {
+     "id": "w36c1",
+     "text": "#47 B part with shifts at 80, no gap at the shift",
+     "role": "M",
+     "tunes": [
+      47
+     ],
+     "skills": [
+      "L10"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Bonnie Kate: moving your hand up the neck for the high notes.",
+   "why": "Many tunes go higher than the first frets reach.",
+   "builds": "Upper-register tunes and arrangements."
+  },
+  {
+   "n": 37,
+   "unit": "3C",
+   "title": "Dropped D module",
+   "objective": "Irish-style accompaniment in dropped D.",
+   "primary": "Dropped D exercises (external; see file 10), applied to #23, #47 and #33.",
+   "supporting": "#8 and #11 (R), verifying the estimated charts by ear.",
+   "focus": [
+    "R18",
+    "E2"
+   ],
+   "dp": "D drone on the 6th string with moving top voice; D, G and A shapes in dropped D.",
+   "review": "#6, #41.",
+   "application": "Back #23 in dropped D.",
+   "adaptation": "Faster: DADGAD preview. Slower: skip to week 38 and revisit in year 2.",
+   "primaryIds": [
+    23,
+    47,
+    33
+   ],
+   "supportIds": [
+    8,
+    11
+   ],
+   "checks": [
+    {
+     "id": "w37c1",
+     "text": "One jig and one reel at 2/3 of target tempo in dropped D",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "R18",
+      "E2"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Dropped D: tune the low string down to D and back D tunes with a drone.",
+   "why": "It's the classic Celtic guitar sound.",
+   "builds": "DADGAD tuning in year 2."
+  },
+  {
+   "n": 38,
+   "unit": "3C",
+   "title": "Following a singer",
+   "objective": "The F chord; accompany a mixed-meter vocal line.",
+   "primary": "#52 The Parting Glass (R, capo 2).",
+   "supporting": "#9 Ashokan Farewell (recreational, phrasing).",
+   "focus": [
+    "R16",
+    "R17",
+    "E10"
+   ],
+   "dp": "Fmaj7 → mini F (xx3211); 1-minute C–F and Am–F changes; mark the 6/4 bars on the chart.",
+   "review": "#51, #5.",
+   "application": "Accompany a recording or your own singing.",
+   "adaptation": "Faster: full F barre. Slower: Fmaj7 throughout.",
+   "primaryIds": [
+    52
+   ],
+   "supportIds": [
+    9
+   ],
+   "checks": [
+    {
+     "id": "w38c1",
+     "text": "Full #52 without losing the singer",
+     "role": "R",
+     "tunes": [
+      52
+     ],
+     "skills": [
+      "R16",
+      "R17",
+      "E10"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    },
+    {
+     "id": "w38c2",
+     "text": "F changes on time at 80",
+     "role": "R",
+     "tunes": [
+      52
+     ],
+     "skills": [
+      "R16",
+      "R17",
+      "E10"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "The Parting Glass: the F chord and bars of uneven length.",
+   "why": "Singers stretch phrases, and the guitar has to follow.",
+   "builds": "Accompanying songs anywhere."
+  },
+  {
+   "n": 39,
+   "unit": "3C",
+   "title": "Q3 consolidation",
+   "objective": "Retention; a session visit.",
+   "primary": "None new.",
+   "supporting": "—",
+   "focus": [],
+   "dp": "Two targeted fixes.",
+   "review": "All core, cold.",
+   "application": "Attend a slow session or jam and back at least 3 tunes; record a Q3 set.",
+   "adaptation": "By progression rules.",
+   "primaryIds": [],
+   "supportIds": [],
+   "checks": [],
+   "assess": "quarterly",
+   "checkpoint": true,
+   "holds": "Nothing new. End-of-quarter check and a visit to a real session.",
+   "why": "Playing with people is the goal of the whole year.",
+   "builds": "Putting it all together in Q4."
+  },
+  {
+   "n": 40,
+   "unit": "4A",
+   "title": "Maple Sugar (A part)",
+   "objective": "Dotted long-short melody; road-map form.",
+   "primary": "#17 Maple Sugar (R + M, A part).",
+   "supporting": "—",
+   "focus": [
+    "L12",
+    "E3"
+   ],
+   "dp": "\"e2e>f\" dotted pairs (D then U); straight-then-dotted comparison.",
+   "review": "#54, #43.",
+   "application": "Back the full road map AABBAACC with the player.",
+   "adaptation": "Faster: B part. Slower: straight eighths.",
+   "primaryIds": [
+    17
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w40c1",
+     "text": "A part at 80",
+     "role": "M",
+     "tunes": [
+      17
+     ],
+     "skills": [
+      "L12",
+      "E3"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w40c2",
+     "text": "backing for the whole road map without losing your place",
+     "role": "R",
+     "tunes": [
+      17
+     ],
+     "skills": [
+      "E3"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Maple Sugar: dotted long-short rhythm and a part order to follow.",
+   "why": "It's a Canadian dance staple you probably know from the floor.",
+   "builds": "Dance sets."
+  },
+  {
+   "n": 41,
+   "unit": "4A",
+   "title": "Maple Sugar (B and C parts)",
+   "objective": "Modulation A → E; chromatic notes.",
+   "primary": "#17 (M, B + C parts).",
+   "supporting": "#45 Reel Béatrice (R, optional stretch: major V in a minor key).",
+   "focus": [
+    "L12",
+    "E7",
+    "R10"
+   ],
+   "dp": "C part \"^g2g>f\" and \"f^dcd\" (G♯, D♯).",
+   "review": "#7, #56.",
+   "application": "Full road map with the recording.",
+   "adaptation": "Faster: 90. Slower: A and B only.",
+   "primaryIds": [
+    17
+   ],
+   "supportIds": [
+    45
+   ],
+   "checks": [
+    {
+     "id": "w41c1",
+     "text": "#17 full at 80",
+     "role": "M",
+     "tunes": [
+      17
+     ],
+     "skills": [
+      "L12",
+      "E7"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Maple Sugar's last parts, including a key change.",
+   "why": "This finishes a three-part dance tune.",
+   "builds": "Longer tunes and medleys."
+  },
+  {
+   "n": 42,
+   "unit": "4A",
+   "title": "Bossa nova (1)",
+   "objective": "Thumb on 1 and 3, syncopated chord hits; 7th chords.",
+   "primary": "#37 Água de Beber (R comp, intro, bars 1–5).",
+   "supporting": "—",
+   "focus": [
+    "F3",
+    "F4",
+    "F1"
+   ],
+   "dp": "Thumb-only bass at 60; fingers-only chord rhythm; combine on Am7 alone; then Am7–B7–E7.",
+   "review": "#51 (fingerstyle), #33.",
+   "application": "Intro comp under the melody line (record yourself playing the melody first, then comp along).",
+   "adaptation": "Faster: A section. Slower: Am7–E7 only.",
+   "primaryIds": [
+    37
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w42c1",
+     "text": "Intro at 70 with the thumb never displaced",
+     "role": "R",
+     "tunes": [
+      37
+     ],
+     "skills": [
+      "F3",
+      "F4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Bossa nova: your thumb keeps a steady bass while your fingers play off the beat.",
+   "why": "Keeping the hands independent sharpens every style.",
+   "builds": "A full bossa section next week."
+  },
+  {
+   "n": 43,
+   "unit": "4A",
+   "title": "Bossa nova (2)",
+   "objective": "A-section comp with Fmaj7 and the altered E chords.",
+   "primary": "#37 (R, A section).",
+   "supporting": "#38 Kettle Valley Line (fingerstyle, recreational).",
+   "focus": [
+    "F3",
+    "F4"
+   ],
+   "dp": "Fmaj7 → Am7; E+♯9 → E+7 voice leading.",
+   "review": "#52, #5.",
+   "application": "Comp a bossa recording of the tune (at 0.75× if needed).",
+   "adaptation": "Faster: the melody staff. Slower: stay on the intro.",
+   "primaryIds": [
+    37
+   ],
+   "supportIds": [
+    38
+   ],
+   "checks": [
+    {
+     "id": "w43c1",
+     "text": "Intro + A section at 70",
+     "role": "R",
+     "tunes": [
+      37
+     ],
+     "skills": [
+      "F3",
+      "F4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": "unit",
+   "checkpoint": false,
+   "holds": "More bossa (Água de Beber), plus a monthly check.",
+   "why": "It completes your secondary-interest strand for year 1.",
+   "builds": "More Latin in year 2 if you want it."
+  },
+  {
+   "n": 44,
+   "unit": "4B",
+   "title": "Your first break",
+   "objective": "Make a variation: a personal bluegrass break.",
+   "primary": "#33 Soldier's Joy (M, Level 2: variation).",
+   "supporting": "#35 ideas (pinch, slide).",
+   "focus": [
+    "L14",
+    "L9",
+    "L15"
+   ],
+   "dp": "One change per 4 bars: slide into a note, add a pinch at a phrase end, replace a run with a chord arpeggio. Write it down.",
+   "review": "#7, #46.",
+   "application": "Jam simulation: rhythm → your break → rhythm.",
+   "adaptation": "Faster: a break for #7. Slower: one variation only.",
+   "primaryIds": [
+    33
+   ],
+   "supportIds": [
+    35
+   ],
+   "checks": [
+    {
+     "id": "w44c1",
+     "text": "Two A-part versions back to back at 85",
+     "role": "M",
+     "tunes": [
+      33
+     ],
+     "skills": [
+      "L14",
+      "L9",
+      "L15"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 85,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Your own variation of Soldier's Joy: your first break.",
+   "why": "In bluegrass jams everyone takes a solo turn.",
+   "builds": "Improvising."
+  },
+  {
+   "n": 45,
+   "unit": "4B",
+   "title": "Crosspicking introduction",
+   "objective": "3-string crosspicking rolls over chord shapes.",
+   "primary": "Crosspicking etude (external; see file 10) applied to #4 Redwing and #5 Tennessee Waltz backing.",
+   "supporting": "—",
+   "focus": [
+    "L13"
+   ],
+   "dp": "D-U-U and D-D-U patterns on G, C and D at 60 → 80.",
+   "review": "#4, #5.",
+   "application": "Crosspicked backing for Redwing's chorus.",
+   "adaptation": "Faster: crosspick the #5 verse. Slower: one shape only.",
+   "primaryIds": [
+    4,
+    5
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w45c1",
+     "text": "8 bars crosspicked at 80, even",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "L13"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Crosspicking: a rolling pick pattern across three strings.",
+   "why": "It's a signature bluegrass guitar sound.",
+   "builds": "Fuller backing and breaks."
+  },
+  {
+   "n": 46,
+   "unit": "4B",
+   "title": "Devil's Dream as a crossing etude",
+   "objective": "Open-string pedal patterns at speed.",
+   "primary": "#12 The Devil's Dream (M, B part as etude; R full).",
+   "supporting": "#19 Big John McNeil B part (same mechanics); #44 Fiddler's Despair B part (optional stretch).",
+   "focus": [
+    "L8",
+    "L3"
+   ],
+   "dp": "\"ceAe ceAe\" and \"dfBf\" 1-bar loops at 60 → 80; pick-direction check.",
+   "review": "#56, #7.",
+   "application": "Back the recording; play the B part over the player.",
+   "adaptation": "Faster: A part \"eaga\". Slower: one bar only.",
+   "primaryIds": [
+    12
+   ],
+   "supportIds": [
+    19,
+    44
+   ],
+   "checks": [
+    {
+     "id": "w46c1",
+     "text": "B part at 70",
+     "role": "M",
+     "tunes": [
+      12
+     ],
+     "skills": [
+      "L8",
+      "L3"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Devil's Dream as a fast string-crossing workout.",
+   "why": "It's the hardest crossing pattern in the book, in small doses.",
+   "builds": "Faster, cleaner fiddle tunes."
+  },
+  {
+   "n": 47,
+   "unit": "4B",
+   "title": "Session simulation",
+   "objective": "Play sets as at a session or jam.",
+   "primary": "Sets — Irish jigs: #26 → #3 → #6; Irish reels: #41 → #55; hornpipes: #54 → #43; bluegrass: #33 → #4 → #36.",
+   "supporting": "—",
+   "focus": [
+    "E8",
+    "E9",
+    "R19"
+   ],
+   "dp": "The transitions between tunes (last 2 bars of one into the first 2 of the next).",
+   "review": "All core.",
+   "application": "Play sets with someone or along with recordings.",
+   "adaptation": "By progression rules.",
+   "primaryIds": [
+    26,
+    3,
+    6,
+    41,
+    55,
+    54,
+    43,
+    33,
+    4,
+    36
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w47c1",
+     "text": "Two sets without stopping",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "E8",
+      "E9",
+      "R19"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": "unit",
+   "checkpoint": false,
+   "holds": "Playing whole sets as at a session. Monthly check.",
+   "why": "Real sessions run tune into tune without stopping.",
+   "builds": "Live playing."
+  },
+  {
+   "n": 48,
+   "unit": "4C",
+   "title": "An air with expression (stretch)",
+   "objective": "Expressive control; rich harmony simplified.",
+   "primary": "#57 Danny Boy (M; R simplified).",
+   "supporting": "#9 Ashokan Farewell.",
+   "focus": [
+    "E10",
+    "R15",
+    "L10"
+   ],
+   "dp": "Phrase-peak crescendo; sustain long notes; chord set G, C, D7, Em, Am, A7.",
+   "review": "#52, #5.",
+   "application": "Record the air at musical level.",
+   "adaptation": "Faster: Bm and Cm. Slower: A section only.",
+   "primaryIds": [
+    57
+   ],
+   "supportIds": [
+    9
+   ],
+   "checks": [
+    {
+     "id": "w48c1",
+     "text": "Melody from memory at 70 with audible phrasing",
+     "role": "M",
+     "tunes": [
+      57
+     ],
+     "skills": [
+      "E10",
+      "L10"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Danny Boy: a slow air played with feeling.",
+   "why": "Expression, not speed, makes people listen.",
+   "builds": "Musical-level playing."
+  },
+  {
+   "n": 49,
+   "unit": "4C",
+   "title": "A real guitar arrangement (stretch)",
+   "objective": "Bluegrass flatpicking vocabulary from a printed arrangement.",
+   "primary": "#35 St. Anne's (Hayes Griffith), A part.",
+   "supporting": "#22 Memories of Father Angus MacDonnell (R, optional stretch: up to 4 changes per bar).",
+   "focus": [
+    "L9",
+    "L10",
+    "L15"
+   ],
+   "dp": "Pickup pinch; bar 1 string skip; one 2-bar fragment per day.",
+   "review": "#7, #33 break.",
+   "application": "Alternate fiddle-version A and Hayes Griffith A.",
+   "adaptation": "Faster: B part. Slower: the 4 bars you like best.",
+   "primaryIds": [
+    35
+   ],
+   "supportIds": [
+    22
+   ],
+   "checks": [
+    {
+     "id": "w49c1",
+     "text": "A part at the survival level at 70",
+     "role": "M",
+     "tunes": [
+      35
+     ],
+     "skills": [
+      "L9",
+      "L10",
+      "L15"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 70,
+      "unit": "bpm"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "The first part of a real bluegrass guitar arrangement of Saint Anne's Reel.",
+   "why": "It shows where your fiddle-tune skills lead.",
+   "builds": "Year-2 arrangements."
+  },
+  {
+   "n": 50,
+   "unit": "4C",
+   "title": "Ear-learning capstone",
+   "objective": "Learn a complete new tune by ear in one week.",
+   "primary": "#14 Reel de Montréal / Sherbrooke (from the Slow recording), or #25 The Ale Is Dear.",
+   "supporting": "—",
+   "focus": [
+    "E5",
+    "E2",
+    "E3"
+   ],
+   "dp": "2-bar chunks at 0.75×; sing before playing; work out chords by ear before opening the chart.",
+   "review": "#41.",
+   "application": "Play it with the original recording on Sunday.",
+   "adaptation": "Faster: both tunes. Slower: the A part.",
+   "primaryIds": [
+    14,
+    25
+   ],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w50c1",
+     "text": "Full tune by ear",
+     "role": "M",
+     "tunes": [],
+     "skills": [
+      "E5",
+      "E2",
+      "E3",
+      "L5"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    },
+    {
+     "id": "w50c2",
+     "text": "≥ 6/8 chords right per part before checking",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "E5",
+      "E2",
+      "E3"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Learn a whole new tune by ear in one week.",
+   "why": "This is the skill that keeps your repertoire growing without a teacher.",
+   "builds": "Independence."
+  },
+  {
+   "n": 51,
+   "unit": "4C",
+   "title": "Performance preparation",
+   "objective": "Perform under realistic conditions.",
+   "primary": "A 15-minute set list chosen from the year.",
+   "supporting": "—",
+   "focus": [
+    "E8",
+    "E9"
+   ],
+   "dp": "Cold starts (begin each tune without warming up on it); start from random bars.",
+   "review": "All core.",
+   "application": "Play for or with other people; record it.",
+   "adaptation": "—",
+   "primaryIds": [],
+   "supportIds": [],
+   "checks": [
+    {
+     "id": "w51c1",
+     "text": "The set with no stops",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "E8",
+      "E9"
+     ],
+     "metric": {
+      "kind": "pass"
+     }
+    }
+   ],
+   "assess": null,
+   "checkpoint": false,
+   "holds": "Prepare and perform a short set for, or with, other people.",
+   "why": "Playing under a little pressure shows what you really own.",
+   "builds": "The final check."
+  },
+  {
+   "n": 52,
+   "unit": "4C",
+   "title": "Final assessment and year-2 plan",
+   "objective": "Measure the year; recalibrate.",
+   "primary": "None new.",
+   "focus": [],
+   "review": "All core, cold, without first rehearsing.",
+   "application": "Final recorded set; seek external feedback.",
+   "adaptation": "Write the Version 2.0 plan using the questions in file 12.",
+   "primaryIds": [],
+   "supportIds": [],
+   "checks": [],
+   "assess": "quarterly",
+   "checkpoint": true,
+   "holds": "Final check, then plan year 2 from your own data.",
+   "why": "The plan should fit how you actually learn.",
+   "builds": "Version 2.0 of the curriculum."
+  }
+ ],
+ "daily": {
+  "1": {
+   "goal": "60 s of pulse at 70 with no lost beat; G–C ≥ 20 clean changes per minute; #53 bars 1–4 from memory.",
+   "days": {
+    "Mon": [
+     "Diagnostic (file 9, section 9.1), about 45 min instead of a normal session. Record everything; write the scores in the log"
+    ],
+    "Tue": [
+     "Muted downstrums with the player click at 60, 2 × 60 s. Count \"1 2 3 4\" aloud",
+     "G shape: place – strum – lift – replace × 10. Then pluck each string: fix any buzz. Same for C",
+     "Lilt #53 bars 1–4 along with the player melody (tempo 60) × 3. Find the first 4 notes (G, E, D, D) slowly",
+     "Open-string downstrokes, 8 per string, even volume. Listen for one string being louder",
+     "Strum G and C in any rhythm you like"
+    ],
+    "Wed": [
+     "Pulse 60 s at 65",
+     "One-minute G→C changes: count clean changes in 60 s, 3 rounds; log the best. Use the 2-3-4 G fingering so the ring finger slides 6th → 5th string",
+     "#53 bar 1–2 melody with the player at 60, melody volume 100%",
+     "Lilt bars 5–8",
+     "Free"
+    ],
+    "Thu": [
+     "Pulse 60 s at 70",
+     "One-minute G→C × 2; then change on the beat: strum G on beat 1, change during beats 2–4, strum C on the next beat 1",
+     "#53 bars 1–4 melody with the player; then chords with one strum per bar (G C, G, C, G…; hold C where the chart says Em/Am)",
+     "E2: player melody on, guitar off: say \"G\" or \"C\" each bar before you hear it",
+     "Free"
+    ],
+    "Fri": [
+     "Pulse 60 s at 70",
+     "Em shape (two fingers) × 10; G→Em changes × 1 min",
+     "#53 with the player, guitar volume 0: you play chords, strumming on beats 1 and 3",
+     "Record yourself playing bars 1–4 melody. Listen once for timing only",
+     "Free"
+    ],
+    "Sat": [
+     "Pulse 60 s at 70",
+     "The worst item from Fri's recording (probably the C change or a late note), 10-min block (file 8, section 8.3)",
+     "#53 melody bars 1–4 from memory, player melody volume 50% → 0",
+     "Lilt the whole of #53; try finding bars 5–6 by ear",
+     "Longer free play"
+    ],
+    "Sun": [
+     "Cold test, no warm-up: (1) 60-s pulse at 70, recorded; (2) G–C changes in 60 s; (3) #53 bars 1–4 from memory with backing at 60. Log pass/fail and the tempo ratio (60/90)"
+    ]
+   }
+  },
+  "2": {
+   "goal": "G–D ≥ 25/min; Redwing verse rhythm at 70 without stopping; #53 full melody from memory.",
+   "days": {
+    "Mon": [
+     "Pulse at 70; G–C changes count",
+     "Baseline: record Redwing verse chords at 60 with one strum per bar. Code errors (mostly C, probably). Learn D and D7: place × 10 each",
+     "#53 bars 5–8 melody: Em bar \"A<G-G4\" and Am bar \"c3B A3G\"",
+     "E2 on Redwing: player melody on, guitar off, call \"1 / 4 / 5\" each bar",
+     "Free"
+    ],
+    "Tue": [
+     "Pulse; G–D changes × 1 min",
+     "One-minute G→D and C→D, 3 rounds each; anchor: the D shape's ring finger sits on the 2nd string, 3rd fret; if your G also covers that note (the 320033 G), leave that finger down",
+     "Redwing verse with the player at 60, strums on beats 1 and 3",
+     "#53 full melody, page 100%",
+     "Free"
+    ],
+    "Wed": [
+     "Pulse",
+     "Boom-chuck on G alone: bass = 6th string on beats 1 and 3, chuck = strings 1–4 on beats 2 and 4. 2 min. Then G–C with boom-chuck (C bass = 5th string)",
+     "Redwing verse boom-chuck at 60 (D bass = 4th string)",
+     "Lilt Redwing chorus",
+     "Free"
+    ],
+    "Thu": [
+     "Pulse",
+     "D→A5 and A5→D loop (verse bars 6–8), player loop on bar 7",
+     "Redwing verse + chorus boom-chuck at 65",
+     "#53 melody, player melody 0",
+     "Free"
+    ],
+    "Fri": [
+     "Pulse",
+     "Worst coded error from Thu, 10-min block",
+     "Simulated ensemble: player plays Redwing melody; you boom-chuck the whole form at 70. Stop deliberately once and re-enter",
+     "Record #53 melody; listen for notes only",
+     "Free"
+    ],
+    "Sat": [
+     "Pulse",
+     "Redwing melody, verse bars 1–4 (\"G3D G2 B2 | d6 B2\"): G = open G, D = open D, B = open B, d = 2nd string 3rd fret. Count the 3-beat d (\"d6\" = six eighths)",
+     "Review #53 rhythm + melody",
+     "Lilt Redwing verse",
+     "Long free play"
+    ],
+    "Sun": [
+     "Cold test: (1) G–D changes per minute; (2) Redwing verse rhythm at 70 with the player; (3) #53 full melody from memory with backing at 70. Record; log"
+    ]
+   }
+  },
+  "3": {
+   "goal": "#19 Big John McNeil AABB at 80, no lost beat, bass on the right string ≥ 90%; Redwing verse melody from memory at 70.",
+   "days": {
+    "Mon": [
+     "Pulse at 75",
+     "Baseline: record Big John at 70, one chord per bar (G G G D7 | G G C D7). Code the errors",
+     "Redwing verse melody bars 1–8 slowly",
+     "Listen to the Big John recording (player, 1×) and call \"A\" / \"B\" at each part",
+     "Free"
+    ],
+    "Tue": [
+     "G–C, C–D7 changes × 1 min",
+     "Bass targeting, eyes closed: say a chord name, hit its bass string, 20 reps. Then boom-chuck on each chord for 4 bars",
+     "Big John written chart at 70 (two changes in bars 4, 7, 8)",
+     "Redwing melody bars 9–16",
+     "Free"
+    ],
+    "Wed": [
+     "Pulse",
+     "Cadence loop: tap bar 7, loop on, at 70: \"G–C | D7–G\", 3 min. Then bar 4 \"C–D7\" the same way",
+     "Big John AABB at 75; say \"A\" and \"B\" aloud on each part's first beat",
+     "Lilt Big John's A part with the recording",
+     "Free"
+    ],
+    "Thu": [
+     "Pulse",
+     "Worst coded error (expect C on bar 7 or a wrong bass string X)",
+     "Big John AABB at 80 with the player",
+     "Redwing melody full verse",
+     "Free"
+    ],
+    "Fri": [
+     "Pulse",
+     "Stop-and-re-enter: play Big John, stop at a random point, re-enter on the next downbeat × 5",
+     "Play along with the Big John MP3 (player recordings, 0.75× then 1× if possible). It's faster: follow, don't chase it",
+     "Record Redwing verse melody",
+     "Free"
+    ],
+    "Sat": [
+     "Pulse",
+     "Dancer test: record Big John at 80. Would you dance to it? Write one sentence on what would make it more danceable (often: a crisper chuck, a stronger bass)",
+     "Review #53 and Redwing rhythm",
+     "E2: call the chord numbers of #19 without the chart",
+     "Long free play"
+    ],
+    "Sun": [
+     "Cold test: (1) Big John AABB at 80, recorded; count wrong-string bass notes; (2) Redwing verse melody from memory at 70. Log"
+    ]
+   }
+  },
+  "4": {
+   "goal": "#28 I'll Tell Me Ma melody A part at 80 with strict alternate picking; #28 backing at 100; Monthly check #1.",
+   "days": {
+    "Mon": [
+     "Pulse at 80",
+     "Alternate picking on one string: open G string, 16 eighths (D-U-D-U…) at 60, then 70, 80. Even volume; small motion",
+     "#28 backing at 90 (polka: accent the chuck)",
+     "Lilt #28 (you may know the song: sing it)",
+     "Free"
+    ],
+    "Tue": [
+     "One-minute G–D7",
+     "#28 A part bars 1–2 \"DG B>B | cB B>c\": D on the dotted note, U on the short note. Loop × 5 clean",
+     "#28 A part with the player at 60, melody 100%",
+     "Big John cold (review)",
+     "Free"
+    ],
+    "Wed": [
+     "Pulse",
+     "#28 bars 3–4 \"BA A>B | AG G2\" and the pickup D",
+     "#28 A part at 70, melody volume 50%",
+     "E4: loop one bar of #28's B part in the player; copy it without looking at the TAB",
+     "Free"
+    ],
+    "Thu": [
+     "Pulse",
+     "Worst coded error (P is likely on the dotted pairs)",
+     "#28: sing and strum the song; then melody A part at 75",
+     "Redwing chorus melody (optional)",
+     "Free"
+    ],
+    "Fri": [
+     "Pulse",
+     "#28 B part \"dd dB | cc cA\": D-U-D-U on repeated notes",
+     "#28 A + B with the player at 70",
+     "Record #28 melody",
+     "Free"
+    ],
+    "Sat": [
+     "Monthly check #1 (file 9, section 9.3), about 40 min: score the 10 dimensions on #19 (rhythm) and #28 (melody); retention draw from #53, #4; compare with the week-1 diagnostic recordings"
+    ],
+    "Sun": [
+     "Cold test: #28 melody A part at 80; #28 backing at 100; #53 and Redwing cold. Decide: go to week 5, or repeat the weakest week's material (progression rules, file 9, section 9.5)"
+    ]
+   }
+  }
+ },
+ "dayNotes": {
+  "Mon": "Play this week's tune once, cold, and record it. It isn't a test you can fail: it shows exactly what to work on, so you don't have to guess.",
+  "Tue": "Loop the one weak spot from Monday, slowly, until it's clean five times running. Fixing a small piece is faster than replaying the whole tune.",
+  "Wed": "Same fix, then try it somewhere else (another bar, tempo or tune). That proves you learned the movement, not just one spot.",
+  "Thu": "Put the fixed piece back into the whole tune, with the backing playing.",
+  "Fri": "Play as if with other people: backing track on, swap roles, keep going through mistakes. Real music doesn't stop.",
+  "Sat": "Revisit older tunes and train your ear. Old tunes fade unless you play them; ear skills let you learn without TAB.",
+  "Sun": "Play this week's targets once, with no warm-up. If it works cold, you've really learned it. Then decide: move on, stay, or step back."
+ },
+ "special": {
+  "diagnostic": "Today is a one-off check of where you're starting: a few short tasks, recorded. Nothing to pass or fail. It sets your starting point.",
+  "monthly": "Today is a monthly check: cold run-throughs, a quick score in ten areas, and three older tunes. It shows what to focus on next month."
+ },
+ "glossary": [
+  {
+   "m": [
+    "pulse"
+   ],
+   "t": "Pulse",
+   "d": "The steady beat you'd tap your foot or step to. A pulse check means strumming (or strumming muted strings) along with the click and staying exactly with it."
+  },
+  {
+   "m": [
+    "click",
+    "metronome"
+   ],
+   "t": "Click",
+   "d": "The player's tick on every beat. Switch it on with the Metronome toggle."
+  },
+  {
+   "m": [
+    "muted"
+   ],
+   "t": "Muted strum",
+   "d": "Rest your fretting hand lightly on the strings so a strum makes a 'chk' instead of a chord. You hear only the rhythm."
+  },
+  {
+   "m": [
+    "boom-chuck",
+    "boom-chick"
+   ],
+   "t": "Boom-chuck",
+   "d": "A bass note on the beat ('boom'), then a strum of the higher strings ('chuck'). The basic bluegrass and old-time backing."
+  },
+  {
+   "m": [
+    "alternating bass",
+    "alternate bass",
+    "alternation"
+   ],
+   "t": "Alternating bass",
+   "d": "The 'boom' switches between two strings each time, so the bass moves instead of repeating."
+  },
+  {
+   "m": [
+    "walk-up",
+    "walk "
+   ],
+   "t": "Walk-up",
+   "d": "A few single bass notes that climb into the next chord."
+  },
+  {
+   "m": [
+    "capo"
+   ],
+   "t": "Capo",
+   "d": "A clamp across the strings at one fret. Easy chord shapes then sound in a higher key."
+  },
+  {
+   "m": [
+    "one-minute",
+    "changes/min",
+    "per minute"
+   ],
+   "t": "One-minute changes",
+   "d": "Switch between two chords as many times as you cleanly can in 60 seconds, and count. The number is your progress."
+  },
+  {
+   "m": [
+    "anchor"
+   ],
+   "t": "Anchor finger",
+   "d": "A finger that stays on the same string or fret while you change chords, guiding the others."
+  },
+  {
+   "m": [
+    "alternate picking",
+    "d-u",
+    "down-up"
+   ],
+   "t": "Alternate picking",
+   "d": "Pick down, then up, strictly in turn. Even when notes repeat."
+  },
+  {
+   "m": [
+    "eighth"
+   ],
+   "t": "Eighth notes",
+   "d": "Two notes per beat."
+  },
+  {
+   "m": [
+    "jig picking",
+    "d-u-d"
+   ],
+   "t": "Jig picking",
+   "d": "A jig beat splits in three. Pick down-up-down for each group of three."
+  },
+  {
+   "m": [
+    "6/8",
+    "dotted quarter",
+    "dotted-quarter"
+   ],
+   "t": "6/8 (jig time)",
+   "d": "Two beats per bar, each split in three: ONE-two-three FOUR-five-six. Jig tempos count the big beats."
+  },
+  {
+   "m": [
+    "3/4",
+    "waltz"
+   ],
+   "t": "3/4 (waltz time)",
+   "d": "Three beats per bar: BOOM-chuck-chuck."
+  },
+  {
+   "m": [
+    "polka",
+    "2/4"
+   ],
+   "t": "Polka (2/4)",
+   "d": "Two quick beats per bar, with a punchy off-beat."
+  },
+  {
+   "m": [
+    "aabb",
+    " a part",
+    "b part",
+    "a and b",
+    "form "
+   ],
+   "t": "Parts and form",
+   "d": "Fiddle tunes come in parts, usually 8 bars each. AABB means the A part twice, then the B part twice."
+  },
+  {
+   "m": [
+    "pickup"
+   ],
+   "t": "Pickup",
+   "d": "Notes before the first full bar that lead into the tune."
+  },
+  {
+   "m": [
+    "lilt"
+   ],
+   "t": "Lilting",
+   "d": "Singing a tune to nonsense syllables ('diddly-dee'), the way dancers carry tunes in their heads."
+  },
+  {
+   "m": [
+    "crossing",
+    "cross "
+   ],
+   "t": "String crossing",
+   "d": "Moving the pick from one string to another in the middle of a melody."
+  },
+  {
+   "m": [
+    "skip"
+   ],
+   "t": "String skip",
+   "d": "Jumping the pick over a string to reach the next one."
+  },
+  {
+   "m": [
+    "arpeggio"
+   ],
+   "t": "Arpeggio",
+   "d": "The notes of a chord played one at a time."
+  },
+  {
+   "m": [
+    "reliable tempo"
+   ],
+   "t": "Reliable tempo",
+   "d": "The fastest speed at which you can play it cleanly twice in a row. Not your best-ever single attempt."
+  },
+  {
+   "m": [
+    "tempo ratio"
+   ],
+   "t": "Tempo ratio",
+   "d": "Your reliable tempo divided by real session speed. 0.5 means half session speed."
+  },
+  {
+   "m": [
+    "cold"
+   ],
+   "t": "Cold",
+   "d": "Without warming up on that tune first. It shows what you really remember."
+  },
+  {
+   "m": [
+    "baseline"
+   ],
+   "t": "Baseline",
+   "d": "A first recording you compare against later."
+  },
+  {
+   "m": [
+    "bottleneck"
+   ],
+   "t": "Bottleneck",
+   "d": "The one spot that's holding the whole tune back. You fix that first."
+  },
+  {
+   "m": [
+    "code the errors",
+    "error code",
+    "coded error"
+   ],
+   "t": "Error codes",
+   "d": "Label each mistake: L left hand, P pick direction, X wrong string, T timing, M memory, C late chord change."
+  },
+  {
+   "m": [
+    "first position"
+   ],
+   "t": "First position",
+   "d": "Your fretting hand near the end of the neck, covering frets 1–4."
+  },
+  {
+   "m": [
+    "position",
+    "shift"
+   ],
+   "t": "Position shift",
+   "d": "Moving your whole hand up or down the neck to reach other notes."
+  },
+  {
+   "m": [
+    "hammer"
+   ],
+   "t": "Hammer-on",
+   "d": "Sound a second note by tapping a fretting finger down, with no pick stroke."
+  },
+  {
+   "m": [
+    "pull-off",
+    "pull "
+   ],
+   "t": "Pull-off",
+   "d": "Sound a lower note by flicking a fretting finger off the string."
+  },
+  {
+   "m": [
+    "slide"
+   ],
+   "t": "Slide",
+   "d": "Move a fretted finger along the string to the next note while it rings."
+  },
+  {
+   "m": [
+    "triplet"
+   ],
+   "t": "Triplet",
+   "d": "Three quick notes in the time of two."
+  },
+  {
+   "m": [
+    "roll",
+    "ornament",
+    "cut "
+   ],
+   "t": "Ornament",
+   "d": "A quick decoration around a note (rolls and cuts on fiddle). On guitar: hammer-ons, pull-offs and slides."
+  },
+  {
+   "m": [
+    "swing",
+    "swung",
+    "hornpipe"
+   ],
+   "t": "Swing",
+   "d": "Playing pairs of notes long-short instead of even. That lilt is what makes a hornpipe."
+  },
+  {
+   "m": [
+    "dorian",
+    "mixolydian",
+    "modal",
+    "modes"
+   ],
+   "t": "Mode",
+   "d": "A scale flavour between major and minor. Dorian sounds minor but brighter; Mixolydian sounds major with a lowered 7th note."
+  },
+  {
+   "m": [
+    "drone"
+   ],
+   "t": "Drone",
+   "d": "A note left ringing under the melody, like bagpipes."
+  },
+  {
+   "m": [
+    "dropped d",
+    "drop d"
+   ],
+   "t": "Dropped D",
+   "d": "Tune the lowest string down from E to D for a deep D drone."
+  },
+  {
+   "m": [
+    "a5",
+    "power chord"
+   ],
+   "t": "Power chord (A5)",
+   "d": "A two-note chord (root and fifth). An easy stand-in for a full chord."
+  },
+  {
+   "m": [
+    "d7",
+    "a7",
+    "e7",
+    "b7",
+    "g7",
+    "seventh",
+    "7th"
+   ],
+   "t": "Seventh chord",
+   "d": "A chord with one extra note that pulls toward the next chord. Written D7, A7 and so on."
+  },
+  {
+   "m": [
+    "1 / 4 / 5",
+    "1, 4, 5",
+    "1–4–5",
+    "nashville",
+    "chord number"
+   ],
+   "t": "Chord numbers",
+   "d": "Chords named by their place in the key: 1 is home, and 4 and 5 are the other main chords. In G, 1 = G, 4 = C, 5 = D."
+  },
+  {
+   "m": [
+    "tab ",
+    "tab.",
+    "tab,"
+   ],
+   "t": "TAB",
+   "d": "Guitar notation: six lines for the strings, with numbers for frets."
+  },
+  {
+   "m": [
+    "survival",
+    "solid",
+    "musical"
+   ],
+   "t": "Survival, solid, musical",
+   "d": "Survival: you get through it. Solid: reliable and in time. Musical: it also sounds good."
+  },
+  {
+   "m": [
+    "dancer test",
+    "danceable"
+   ],
+   "t": "Dancer test",
+   "d": "Would you happily dance to your recording? As a dancer, you're the expert judge."
+  },
+  {
+   "m": [
+    "road map"
+   ],
+   "t": "Road map",
+   "d": "The order the parts are played in, e.g. AABBAACC."
+  },
+  {
+   "m": [
+    "retention"
+   ],
+   "t": "Retention check",
+   "d": "Playing an older tune cold to make sure it hasn't faded."
+  },
+  {
+   "m": [
+    "set ",
+    "sets"
+   ],
+   "t": "Set",
+   "d": "Two or three tunes played back to back without stopping, as at a session."
+  },
+  {
+   "m": [
+    "break ",
+    "break.",
+    "breaks"
+   ],
+   "t": "Break",
+   "d": "Your solo turn on the melody in a jam."
+  },
+  {
+   "m": [
+    "crosspick"
+   ],
+   "t": "Crosspicking",
+   "d": "A rolling pick pattern across three strings that sounds like banjo rolls."
+  },
+  {
+   "m": [
+    "bossa",
+    "syncopat"
+   ],
+   "t": "Syncopation",
+   "d": "Accents that land between the beats, as in bossa nova."
+  },
+  {
+   "m": [
+    "fingerstyle",
+    "thumb"
+   ],
+   "t": "Fingerstyle",
+   "d": "Playing with thumb and fingers instead of a pick. The thumb usually keeps the bass."
+  },
+  {
+   "m": [
+    "gate"
+   ],
+   "t": "Gate",
+   "d": "This week's pass criteria. Pass them cold on Sunday to move on."
+  },
+  {
+   "m": [
+    "blocked"
+   ],
+   "t": "Blocked practice",
+   "d": "Repeating one small thing in a loop until it's clean, before mixing it into the tune."
+  },
+  {
+   "m": [
+    "chunk"
+   ],
+   "t": "Chunking",
+   "d": "Learning a tune in small pieces (2 bars, then 4) and joining them."
+  },
+  {
+   "m": [
+    "backing"
+   ],
+   "t": "Backing",
+   "d": "Playing chords and rhythm under someone else's melody."
+  }
+ ],
+ "tunes": {
+  "2": {
+   "t": "The Mason's Apron",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "3": {
+   "t": "The Irish Washerwoman",
+   "ty": "Jig",
+   "cls": "Core"
+  },
+  "4": {
+   "t": "Redwing",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "5": {
+   "t": "The Tennessee Waltz",
+   "ty": "Waltz",
+   "cls": "Core"
+  },
+  "6": {
+   "t": "Swallowtail Jig",
+   "ty": "Jig",
+   "cls": "Core"
+  },
+  "7": {
+   "t": "Saint Anne's Reel",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "8": {
+   "t": "The Maid Behind The Bar",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "9": {
+   "t": "Ashokan Farewell",
+   "ty": "Waltz",
+   "cls": "Recreational"
+  },
+  "10": {
+   "t": "Mason's Apron (The Session #74)",
+   "ty": "Reel",
+   "cls": "Deferred"
+  },
+  "11": {
+   "t": "The Silver Spear",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "12": {
+   "t": "The Devil's Dream",
+   "ty": "Reel",
+   "cls": "Stretch"
+  },
+  "13": {
+   "t": "Father Kelly's",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "14": {
+   "t": "Reel de Montréal / Reel de Sherbrooke",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "15": {
+   "t": "The Road to Errogie",
+   "ty": "Reel",
+   "cls": "Deferred"
+  },
+  "16": {
+   "t": "Rannie MacLellan",
+   "ty": "Reel",
+   "cls": "Deferred"
+  },
+  "17": {
+   "t": "Maple Sugar",
+   "ty": "March",
+   "cls": "Core"
+  },
+  "18": {
+   "t": "Bert Ferguson",
+   "ty": "Jig",
+   "cls": "Reinforcement"
+  },
+  "19": {
+   "t": "Big John McNeil",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "20": {
+   "t": "Shady Nook",
+   "ty": "Jig",
+   "cls": "Core"
+  },
+  "21": {
+   "t": "Irishman's Heart to the Ladies",
+   "ty": "Jig",
+   "cls": "Reinforcement"
+  },
+  "22": {
+   "t": "Memories of Father Angus MacDonnell",
+   "ty": "March",
+   "cls": "Stretch"
+  },
+  "23": {
+   "t": "The Frost Is All Over / Done",
+   "ty": "Jig",
+   "cls": "Core"
+  },
+  "24": {
+   "t": "Rubber Dolly (Back Up and Push)",
+   "ty": "Breakdown",
+   "cls": "Reinforcement"
+  },
+  "25": {
+   "t": "The Ale Is Dear",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "26": {
+   "t": "Cock of the North",
+   "ty": "Jig",
+   "cls": "Core"
+  },
+  "27": {
+   "t": "The High Road to Linton",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "28": {
+   "t": "I'll Tell Me Ma",
+   "ty": "Polka",
+   "cls": "Core"
+  },
+  "29": {
+   "t": "John Ryan's Polka",
+   "ty": "Polka",
+   "cls": "Core"
+  },
+  "30": {
+   "t": "My Cape Breton Home",
+   "ty": "Waltz",
+   "cls": "Core"
+  },
+  "31": {
+   "t": "Orange Blossom Special",
+   "ty": "Breakdown",
+   "cls": "Recreational"
+  },
+  "32": {
+   "t": "The Rakes of Kildare",
+   "ty": "Jig",
+   "cls": "Reinforcement"
+  },
+  "33": {
+   "t": "The Soldier's Joy",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "34": {
+   "t": "The Wind That Shakes the Barley",
+   "ty": "Reel",
+   "cls": "Reinforcement"
+  },
+  "35": {
+   "t": "St. Anne's Reel (Hayes Griffith Guitar Arrangement)",
+   "ty": "Reel",
+   "cls": "Stretch"
+  },
+  "36": {
+   "t": "Country Bluegrass Jam in G",
+   "ty": "Jam",
+   "cls": "Core"
+  },
+  "37": {
+   "t": "Água de Beber",
+   "ty": "Bossa",
+   "cls": "Core"
+  },
+  "38": {
+   "t": "Kettle Valley Line",
+   "ty": "Song",
+   "cls": "Recreational"
+  },
+  "39": {
+   "t": "How Insensitive",
+   "ty": "Bossa",
+   "cls": "Deferred"
+  },
+  "40": {
+   "t": "Growling Old Man and Grumbling Old Woman",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "41": {
+   "t": "The Tarbolton",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "42": {
+   "t": "Rambler's Hornpipe / Old French",
+   "ty": "Hornpipe",
+   "cls": "Reinforcement"
+  },
+  "43": {
+   "t": "Fisher's Hornpipe",
+   "ty": "Hornpipe",
+   "cls": "Core"
+  },
+  "44": {
+   "t": "Fiddler's Despair",
+   "ty": "Reel",
+   "cls": "Stretch"
+  },
+  "45": {
+   "t": "Reel Béatrice",
+   "ty": "Reel",
+   "cls": "Stretch"
+  },
+  "46": {
+   "t": "Spootiskerry",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "47": {
+   "t": "Bonnie Kate",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "48": {
+   "t": "The Irish Rover",
+   "ty": "Song",
+   "cls": "Recreational"
+  },
+  "49": {
+   "t": "The Spey in Spate",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "50": {
+   "t": "Paddy on the Turnpike",
+   "ty": "Reel",
+   "cls": "Deferred"
+  },
+  "51": {
+   "t": "Farewell to Nova Scotia",
+   "ty": "Song",
+   "cls": "Core"
+  },
+  "52": {
+   "t": "The Parting Glass",
+   "ty": "Song",
+   "cls": "Core"
+  },
+  "53": {
+   "t": "Blooming Heather / Go Lassie Go (Wild Mountain Thyme)",
+   "ty": "Song",
+   "cls": "Core"
+  },
+  "54": {
+   "t": "Cuckoo's Nest",
+   "ty": "Hornpipe",
+   "cls": "Core"
+  },
+  "55": {
+   "t": "Temperance Reel",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "56": {
+   "t": "Fiddle Fingers",
+   "ty": "Reel",
+   "cls": "Core"
+  },
+  "57": {
+   "t": "Danny Boy (Londonderry Air)",
+   "ty": "Song",
+   "cls": "Stretch"
+  }
+ },
+ "TRACK": {
+  "R": "Rhythm",
+  "L": "Lead",
+  "E": "Ear",
+  "F": "Fingerstyle"
+ }
+}

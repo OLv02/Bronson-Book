@@ -10,13 +10,26 @@ Or open `index.html` in any browser, on a phone or a computer. There's no build 
 
 [docs/curriculum/](docs/curriculum/README.md) holds a 52-week deliberate-practice guitar curriculum built from this songbook, aimed at bluegrass and Celtic guitar. It includes an evaluation of every tune, a skill tree, week-by-week and day-by-day plans, practice templates, assessments and plain-language notes. Start with [the first four weeks](docs/curriculum/11-first-four-weeks.md).
 
-**Practice Stand dashboard:** https://claude.ai/artifact/RU18ZMSBcbFREjfGhYmyMp
+## Practice Stand (version 2)
 
-Open it at the start of every practice session. It shows today's plan and notes, and logs your sessions and Sunday tests. It's private: it only opens when you're signed in to claude.ai as its owner.
+**Practice app:** https://claude.ai/artifact/RU18ZMSBcbFREjfGhYmyMp
+
+Version 2 is one private app for the whole practice loop: a daily session built from what you can actually play, the full play-along player, a map of all 52 lessons, mastery checks with optional recordings, streaks and progress, a metronome with a speed trainer, and tuning notes. It only opens when you're signed in to claude.ai as its owner. The design is in [docs/proposal-v2-learner-centric.md](docs/proposal-v2-learner-centric.md) and the source is in [app/](app/).
+
+After changing `index.html` or the curriculum, rebuild it with `node app/build.mjs`. That writes `app/dist/practice.html`, and `node app/serve.mjs` previews it at http://localhost:8765.
+
+### Version 1
+
+Version 1 is still available, unchanged:
+
+- **Play-along page:** https://olv02.github.io/Bronson-Book/ (this repo's `index.html`).
+- **Practice Stand v1 dashboard:** https://claude.ai/artifact/AtcsXmg6SsBzZQXQR3YR3q, with its source in [docs/practice-stand-v1.html](docs/practice-stand-v1.html). It shows the plan and notes and logs sessions, in its own log, separate from version 2.
+- The git tag `v1` marks this repo as it was before version 2.
 
 ## Files
 
 - `index.html`: the page, including all song data.
+- `app/`: the version 2 practice app (source, build script and local preview server).
 - `sheets/`: sheet music images from the songbook, plus the circle of fifths chart.
 - `tabs/`: original tab files, such as Fei Ho's PowerTab arrangement of Wild Mountain Thyme (#58). Open `.ptb` files in Power Tab Editor or TuxGuitar.
 - `vendor/abcjs-basic-6.6.4.min.js`: [abcjs](https://abcjs.net) (MIT license), which draws the melody notation. It loads only when you open Learn melody.

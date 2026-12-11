@@ -1,0 +1,789 @@
+<title>Practice Stand v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: a music stand. One header band (where you are in the year), then two columns:
+   left = what to do now (start here + today's five slots), right = the gate, signals, log, recent. */
+:root{
+  --bg:#f2f4f1; --surface:#ffffff; --sunk:#e8ece7; --line:#d3dad3;
+  --fg:#1b2420; --muted:#5a665f;
+  --accent:#2f6b57; --accent-ink:#ffffff; --accent-soft:#cfe2d8;
+  --brass:#a87a22; --brass-soft:#f2e6c8;
+  --good:#2e7d4f; --warn:#a86a12; --bad:#b3412f;
+  --dp:#2f6b57; --int:#3d5f8a; --joy:#a87a22;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --surface:#18201c; --sunk:#202a25; --line:#2f3b35;
+  --fg:#e3eae6; --muted:#9aa8a0;
+  --accent:#6fb89a; --accent-ink:#0d1512; --accent-soft:#25453a;
+  --brass:#d4a64a; --brass-soft:#3a3020;
+  --good:#6cc38f; --warn:#e0a54a; --bad:#e57a66;
+  --dp:#6fb89a; --int:#86a8d8; --joy:#d4a64a; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#18201c; --sunk:#202a25; --line:#2f3b35;
+  --fg:#e3eae6; --muted:#9aa8a0;
+  --accent:#6fb89a; --accent-ink:#0d1512; --accent-soft:#25453a;
+  --brass:#d4a64a; --brass-soft:#3a3020;
+  --good:#6cc38f; --warn:#e0a54a; --bad:#e57a66;
+  --dp:#6fb89a; --int:#86a8d8; --joy:#d4a64a; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:18px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700;line-height:1.1}
+h2{font-size:1.15rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:0}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+/* header */
+.head{display:grid;gap:14px}
+.headtop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.headtop>div{min-width:0}
+.meta{color:var(--muted);margin-top:4px}
+.days{display:flex;gap:4px;flex-wrap:wrap}
+.days button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 9px;font-family:var(--display);font-weight:600;min-width:44px}
+.days button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.days button.today{box-shadow:inset 0 -3px 0 var(--brass)}
+.dayfn{font-family:var(--display);font-size:1.05rem;font-weight:600}
+
+/* year strip: 4 quarters x 13 weeks */
+.strip{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.strip .q{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--muted)}
+.row13{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.wk{height:18px;border-radius:3px;border:1px solid var(--line);background:var(--surface);padding:0;position:relative}
+.wk.past{background:var(--accent-soft);border-color:var(--accent-soft)}
+.wk.cur{background:var(--accent);border-color:var(--accent)}
+.wk.view{outline:2px solid var(--brass);outline-offset:1px}
+.wk.assess::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:3px;border-radius:2px;background:var(--brass)}
+.wk.consol::before{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--muted)}
+.wk.cur.consol::before{background:var(--accent-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;border:1px solid var(--line)}
+
+.banner{border-radius:var(--r);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.banner.brass{background:var(--brass-soft)}
+.banner.view{background:var(--sunk)}
+.banner .btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* columns */
+.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:18px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.card.start{border:2px solid var(--accent)}
+.start .big{font-family:var(--display);font-size:1.35rem;font-weight:600;line-height:1.25}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+
+/* session plan */
+.planhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 11px;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}
+.bar i{display:block;height:100%}
+.k-DP{background:var(--dp)}.k-INT{background:var(--int)}.k-JOY{background:var(--joy)}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.slot:first-child{border-top:0;padding-top:4px}
+.slot.active{background:var(--sunk);border-radius:8px;padding:12px;margin:0 -12px;border-top-color:transparent}
+.slot .t{display:grid;gap:6px;align-content:start;justify-items:start}
+.mins{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1}
+.kind{font-size:.7rem;font-weight:600;letter-spacing:.08em;padding:1px 6px;border-radius:4px;color:var(--bg)}
+.slot h3{font-size:1.05rem;font-weight:600}
+.slot .body{display:grid;gap:6px;min-width:0}
+.slot .done{color:var(--good);font-weight:600;font-size:.85rem}
+.timer{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 8px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.timer.run{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.875rem;background:var(--surface)}
+.chip.tune{border-color:var(--accent);color:var(--fg);text-decoration:none;font-weight:600}
+a.chip.tune:hover{background:var(--accent-soft)}
+.note{font-size:.875rem;color:var(--muted)}
+.review{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* gate */
+.gate ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:6px}
+
+/* plain-language prep note */
+.prep{background:var(--sunk);border-color:transparent}
+.prephead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prep .lines{display:grid;gap:8px}
+.prep .line{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:10px}
+@media (max-width:480px){.prep .line{grid-template-columns:minmax(0,1fr);gap:0}}
+.prep .lab{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--muted);padding-top:2px}
+.terms{display:grid;gap:6px;margin:0}
+.terms div{display:grid;gap:0}
+.terms dt{font-weight:600}
+.terms dd{margin:0;color:var(--fg)}
+.linkish{border:0;background:none;color:var(--accent);font-weight:600;padding:2px 0}
+
+/* signals */
+.sig{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:start}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:7px}
+.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}.dot.info{background:var(--muted)}
+.ratio{display:block;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:4px}
+.ratio i{display:block;height:100%;background:var(--accent)}
+
+/* form */
+form{display:grid;gap:10px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:420px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-size:.875rem;font-weight:600}
+input[type=text],input[type=number],select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px;width:100%;font-weight:400;font-size:1rem}
+.codes{display:flex;flex-wrap:wrap;gap:6px}
+.codes button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 10px;font-weight:600;min-width:40px}
+.codes button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.check{display:flex;gap:8px;align-items:center;font-weight:500}
+.status{font-size:.875rem;color:var(--muted)}
+.status.ok{color:var(--good)}.status.err{color:var(--bad)}
+
+/* recent */
+.recent{list-style:none;margin:0;padding:0;display:grid}
+.recent li{padding:8px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.recent li:first-child{border-top:0}
+.recent .r1{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.875rem;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.875rem;color:var(--muted)}
+.place{display:grid;gap:8px}
+.placebtns{display:flex;flex-wrap:wrap;gap:8px}
+.choices{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.choice{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;display:grid;gap:2px;font-weight:600}
+.choice:hover{border-color:var(--accent)}
+.choice span{font-weight:400;font-size:.875rem;color:var(--muted)}
+.altrow{display:flex;gap:8px;flex-wrap:wrap}
+.altrow input{flex:1 1 200px;width:auto}
+.slot .t .linkish{font-size:.85rem}
+.tag{font-weight:600;color:var(--fg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="head" id="head"></header>
+  <div id="banners" class="col" style="gap:10px"></div>
+  <div class="cols">
+    <main class="col" id="left"></main>
+    <aside class="col" id="right"></aside>
+  </div>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script id="plan" type="application/json">{"weeks": [{"n": 1, "title": "Pulse, G and C, first notes", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1A: First sounds (weeks 1–4)", "anchor": "week-1-pulse-g-and-c-first-notes", "objective": "Hold a steady pulse while changing between G and C; play single notes with even tone.", "primary": "#53 Blooming Heather (R: G–C; M: bars 1–4).", "supporting": "None (diagnostic week).", "focus": "R1, R2 (G, C, Em), R3, L1, E1.", "dp": "60-s muted pulse with the page click at 60/70; G and C place–strum–lift ×10; one-minute G–C change count; open-string downstrokes for even volume.", "review": "Diagnostic battery (file 9).", "application": "Lilt #53, then play bars 1–4 over the page backing at 60 with the melody volume up.", "mastery": "G–C ≥ 20 clean changes/min; 60 s at 70 with no lost beat; #53 bars 1–4 from memory.", "adaptation": "Faster: add Em and Am and the whole melody. Slower: strum only on beat 1 (three beats to prepare each change); melody bars 1–2.", "primaryIds": [53], "supportIds": []}, {"n": 2, "title": "D and D7; boom-chuck begins", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1A: First sounds (weeks 1–4)", "anchor": "week-2-d-and-d7-boom-chuck-begins", "objective": "Change G–C–D on the beat; separate bass from strum.", "primary": "#4 Redwing (R); #53 (M, full).", "supporting": "—", "focus": "R2 (D, D7, A5), R3, R4 intro, E2.", "dp": "One-minute G–D and C–D; boom-chuck on G alone, then G–C; E2: with the page melody on and guitar off, call \"1 / 4 / 5\" each bar.", "review": "#53 rhythm.", "application": "Back the Redwing verse with downstrums at 70, then boom-chuck.", "mastery": "G–D ≥ 25/min; Redwing verse at 70 with no stop; #53 full melody from memory.", "adaptation": "Faster: alternating bass on G. Slower: strum on beats 1 and 3 only.", "primaryIds": [4, 53], "supportIds": []}, {"n": 3, "title": "A real reel backing", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1A: First sounds (weeks 1–4)", "anchor": "week-3-a-real-reel-backing", "objective": "Boom-chuck through a full AABB reel without losing the form.", "primary": "#19 Big John McNeil (R, capo 2).", "supporting": "#4 Redwing (M, verse).", "focus": "R4, R3, E3.", "dp": "Bass-string targeting with eyes closed (G = 6th, C = 5th, D7 = 4th); bars 7–8 cadence loop (G–C | D7–G); count parts aloud.", "review": "#53, #4 (R).", "application": "Full AABB with the page at 80; say \"A\", \"B\" on each section's first downbeat.", "mastery": "Big John at 80 with no lost beat and correct bass string ≥ 90%; Redwing verse melody from memory at 70.", "adaptation": "Faster: 90–100 bpm with alternating bass. Slower: one chord per bar (G G G D7 | G G C D7).", "primaryIds": [19], "supportIds": [4]}, {"n": 4, "title": "Eighth notes and the polka (Monthly check #1)", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1A: First sounds (weeks 1–4)", "anchor": "week-4-eighth-notes-and-the-polka-monthly-check-1", "objective": "Strict alternate picking in eighths; polka backing.", "primary": "#28 I'll Tell Me Ma (R + M).", "supporting": "#4 Redwing (M, chorus).", "focus": "L2, R9, R2 (D7).", "dp": "16 eighths on the open G string at 60→80; loop the B-part bar \"dd dB\"; polka off-beat accent.", "review": "#53, #4, #19.", "application": "Sing and strum I'll Tell Me Ma; then play the melody over the page backing.", "mastery": "#28 melody A part at 80 with strict alternate picking; #28 backing at 100. Monthly check #1 completed.", "adaptation": "Faster: #28 B part, and Redwing in full. Slower: melody in quarter notes (first note of each pair).", "primaryIds": [28], "supportIds": [4]}, {"n": 5, "title": "Alternating bass", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1B: Boom-chuck repertoire and open D (weeks 5–9)", "anchor": "week-5-alternating-bass", "objective": "Root–fifth alternating bass on G, C and D in a 12-bar loop; recover after an error.", "primary": "#36 Country Bluegrass Jam in G, Level 1 (bass–strum with alternating bass).", "supporting": "#28 (M, B part).", "focus": "R5, E8.", "dp": "Alternation per chord (G 6→4, C 5→4, D 4→5) for 8 bars each; stop-and-re-enter drill: stop deliberately, re-enter on the next downbeat.", "review": "#19, #4.", "application": "#36 with the page (alternating-bass toggle on) at 80, then with the YouTube reference.", "mastery": "Two #36 loops at 80 with alternating bass matching the page's orange ring; re-entry within 1 beat 4 times out of 5.", "adaptation": "Faster: the first walk-up (bar 4, 0-1-2) early. Slower: alternate on G only.", "primaryIds": [36], "supportIds": [28]}, {"n": 6, "title": "Minor key; sing and strum", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1B: Boom-chuck repertoire and open D (weeks 5–9)", "anchor": "week-6-minor-key-sing-and-strum", "objective": "Am in context (C–Am–G); a minor-key melody; accompany your own voice.", "primary": "#51 Farewell to Nova Scotia (R + M).", "supporting": "#38 Kettle Valley Line (Dm; recreational).", "focus": "R2 (Am, Dm), R12 intro, L5, R17 intro.", "dp": "C–Am and Am–G one-minute changes; melody pickup into bar 1 (G → c); count the tied A across bars 4–5.", "review": "#28, #36 L1.", "application": "Sing a verse while strumming; then the melody with the page.", "mastery": "#51 melody from memory at 80; a strummed and sung verse without stopping.", "adaptation": "Faster: fingerstyle thumb-bass variant (F1 preview). Slower: strum on 1 and 3 while singing.", "primaryIds": [51], "supportIds": [38]}, {"n": 7, "title": "The open-D family", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1B: Boom-chuck repertoire and open D (weeks 5–9)", "anchor": "week-7-the-open-d-family", "objective": "D, A, A7 and G in open position; the same Nashville line in two shape families.", "primary": "#56 Fiddle Fingers (R) and #49 The Spey in Spate (R), Regular chords mode, no capo.", "supporting": "#19 Big John in D-family shapes (transposition).", "focus": "R10, R3, R5.", "dp": "D–A and D–G one-minute changes; A7 vs A; play Big John's 1–4–5 in G shapes, then D shapes.", "review": "#51, #4.", "application": "Back Fiddle Fingers with alternating bass at 80 (D: 4th→5th string; A: 5th→4th).", "mastery": "D–A ≥ 25/min; Spey and Fiddle Fingers loops at 80 with no lost beat.", "adaptation": "Faster: Bm substitute (x2443x triad) for later tunes. Slower: A7 instead of A everywhere.", "primaryIds": [56, 49], "supportIds": [19]}, {"n": 8, "title": "Consolidation (Monthly check #2)", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1B: Boom-chuck repertoire and open D (weeks 5–9)", "anchor": "week-8-consolidation-monthly-check-2", "objective": "Close the biggest gap in the log; build stamina and form tracking.", "primary": "#2 The Mason's Apron (R): ten parts over one loop.", "supporting": "The weakest item from your log.", "focus": "E3, R4 endurance.", "dp": "The month's worst change pair (from the log), 3 × 1 minute daily.", "review": "All Q1 repertoire, cold.", "application": "Dancer test: record Big John or Mason's Apron and judge whether you could dance to it.", "mastery": "Mason's Apron, all 10 parts at 90 without losing your place. Monthly check #2 completed.", "adaptation": "Faster: start week 9 early. Slower: repeat week 7 material.", "primaryIds": [2], "supportIds": []}, {"n": 9, "title": "Waltz time; tempo and key changes", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1B: Boom-chuck repertoire and open D (weeks 5–9)", "anchor": "week-9-waltz-time-tempo-and-key-changes", "objective": "3/4 boom-chuck-chuck; boom-chuck at a faster tempo; follow a key change.", "primary": "#30 My Cape Breton Home (R).", "supporting": "#24 Rubber Dolly (R, capo 5, tempo ladder) and #14 Reel de Montréal / Sherbrooke (R, key change).", "focus": "R7, R4 at tempo.", "dp": "Count \"BOOM chuck chuck\"; alternate the bass bar by bar; Rubber Dolly tempo ladder 90 → 100 → 110 (move up only after 2 clean passes).", "review": "#56/#49 (R), #51.", "application": "Cape Breton Home along with its recording; switch to the page with the harmony line.", "mastery": "#30 full ABAB at 100; Rubber Dolly at 110 with no lost beat; Montréal → Sherbrooke shape change on time.", "adaptation": "Faster: the #30 melody in the enjoyment slot. Slower: drop #14.", "primaryIds": [30], "supportIds": [24, 14]}, {"n": 10, "title": "The jig", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1C: 6/8 and continuous eighths (weeks 10–13)", "anchor": "week-10-the-jig", "objective": "6/8 backing feel; jig picking direction D-U-D D-U-D.", "primary": "#26 Cock of the North (M, A part) and #20 Shady Nook (R).", "supporting": "#26 (R; capo 7 or open D).", "focus": "R8, L7, E6.", "dp": "Say \"ONE-two-three FOUR-five-six\" with the page; open-string jig picking 2 min; #26 bars 1–2 groups \"F2F FED\".", "review": "#30, #36 L1.", "application": "Back Shady Nook at 70 (dotted quarter); #26 A part over the page.", "mastery": "Shady Nook AABB at 80; #26 A part at 60 keeping D-U-D.", "adaptation": "Faster: #26 B part. Slower: jig picking on open strings only, plus Shady Nook rhythm.", "primaryIds": [26, 20], "supportIds": [26]}, {"n": 11, "title": "A full jig", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1C: 6/8 and continuous eighths (weeks 10–13)", "anchor": "week-11-a-full-jig", "objective": "First complete jig melody; 4-chord jig backing.", "primary": "#26 (M, full) and #3 The Irish Washerwoman (R).", "supporting": "—", "focus": "L7, R8, R6 (Am–D in one bar).", "dp": "#26 bar 7 turn \"FGF EFE\"; #3 bar 7 \"Am–D\" change on beat 4.", "review": "#20, #28.", "application": "Alternate melody and backing on page loop: melody for AA, rhythm for BB.", "mastery": "#26 from memory at 70; #3 backing at 85.", "adaptation": "Faster: #3 melody A part early. Slower: stay on #26.", "primaryIds": [26, 3], "supportIds": []}, {"n": 12, "title": "The reel engine", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1C: 6/8 and continuous eighths (weeks 10–13)", "anchor": "week-12-the-reel-engine", "objective": "Continuous alternate-picked eighths in G first position.", "primary": "#46 Spootiskerry (M, A part; R full).", "supporting": "—", "focus": "L6, L3, L4 (G scale, two octaves).", "dp": "G scale in eighths at 70; A-part bars 4 and 8 leap to high g (3rd fret, high E); play along with the TrailJams 45 bpm track.", "review": "#26, #3 (R), #53.", "application": "The 45 bpm play-along, then the page at matching speed.", "mastery": "A part with the 45 track, 2 clean passes in a row.", "adaptation": "Faster: B part. Slower: A part bars 1–4 only.", "primaryIds": [46], "supportIds": []}, {"n": 13, "title": "Q1 consolidation (Quarterly assessment #1)", "quarter": "Quarter 1: Foundations (weeks 1–13)", "phase": "Phase 1C: 6/8 and continuous eighths (weeks 10–13)", "anchor": "week-13-q1-consolidation-quarterly-assessment-1", "objective": "Prove retention; recalibrate Q2.", "primary": "None new.", "supporting": "#46 B part (optional).", "focus": "The weakest items from the log.", "dp": "Two targeted fixes chosen from the monthly results.", "review": "All Q1 core, cold.", "application": "Record a 10-minute Q1 set: #53 and #4 (melody), #19 and #36 (rhythm), #51 (sung), #26 (melody), #30 (rhythm).", "mastery": "Quarterly assessment (file 9); 80% of Q1 core passes the one-week test.", "adaptation": "Apply the progression rules: below 60% passes → repeat phase 1C before Q2.", "primaryIds": [], "supportIds": [46]}, {"n": 14, "title": "First complete reel; walk-ups", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2A: Reels in G and D (weeks 14–17)", "anchor": "week-14-first-complete-reel-walk-ups", "objective": "A full reel from memory; bass walk-ups landing on beat 1.", "primary": "#46 Spootiskerry (M, full) and #36 Level 2 (walk-ups).", "supporting": "—", "focus": "L6, E3 (AAB form, 16-bar B), R11.", "dp": "Chunk the B part in 4-bar units (memorize 1–4, 5–8, then join); walk-up 0-1-2 into C, timed so C lands on 1.", "review": "#26, #30, #19.", "application": "#46 with the 65 bpm track; #36 L2 at 80.", "mastery": "#46 from memory with the 65 track; walk-ups 5 of 5 on beat.", "adaptation": "Faster: the 85 bpm track. Slower: B part bars 1–8 only.", "primaryIds": [46, 36], "supportIds": []}, {"n": 15, "title": "Adjacent crossings in D", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2A: Reels in G and D (weeks 14–17)", "anchor": "week-15-adjacent-crossings-in-d", "objective": "Cross between the D and G strings on every note without hitting the wrong string.", "primary": "#33 The Soldier's Joy (M, A part; R: bluegrass D–G–A chart, open D).", "supporting": "D scale, first position (D3–A4).", "focus": "L3, L4 (D), R10.", "dp": "\"AFDF\" crossing loop (8 × 4 reps per day); outside vs inside picking check; D scale in eighths at 80.", "review": "#46, #56 (R).", "application": "#33 A part with the page at 70.", "mastery": "A part at 70, 2 clean passes; ≤ 1 X-code error per pass.", "adaptation": "Faster: B part. Slower: bar 1 and bar 5 only, at 60.", "primaryIds": [33], "supportIds": []}, {"n": 16, "title": "Full Soldier's Joy; swap roles", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2A: Reels in G and D (weeks 14–17)", "anchor": "week-16-full-soldiers-joy-swap-roles", "objective": "Full tune; switch between melody and rhythm in real time.", "primary": "#33 (M, B part + full; R full harmony with Em/A7 and two-chord bars).", "supporting": "—", "focus": "L3 (high E/B), R6.", "dp": "B part \"fdfd fagf\" high-string alternation; bar 7 \"fafd egec\".", "review": "#46, #3 (R).", "application": "Role swap: on page loop, play melody for AA and rhythm for BB, then reverse.", "mastery": "#33 full from memory at 80; role swap without stopping.", "adaptation": "Faster: 90. Slower: keep the bluegrass chart for rhythm.", "primaryIds": [33], "supportIds": []}, {"n": 17, "title": "The polka in the session (Monthly check #4)", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2A: Reels in G and D (weeks 14–17)", "anchor": "week-17-the-polka-in-the-session-monthly-check-4", "objective": "Two changes per bar at polka speed; your first Irish session tune.", "primary": "#29 John Ryan's Polka (R + M; open D).", "supporting": "—", "focus": "R6, R9, L2 (sixteenth turn).", "dp": "D–G half-bar change drill at 100; \"B/c/d/B/\" turn as an isolated loop.", "review": "#28, #33.", "application": "#29 played AABB (the session way) with the page on loop.", "mastery": "#29 rhythm at 110 and melody at 90 from memory. Monthly check #4 completed.", "adaptation": "Faster: rhythm at 120. Slower: capo 7 G-shape version.", "primaryIds": [29], "supportIds": []}, {"n": 18, "title": "Jig with skips", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2B: Jigs and G reels (weeks 18–21)", "anchor": "week-18-jig-with-skips", "objective": "Jig picking with string skips.", "primary": "#3 The Irish Washerwoman (M, A part).", "supporting": "#21 Irishman's Heart (R).", "focus": "L7, L8 (skips).", "dp": "\"BGG DGG\" rocking drill across the open B, G and D strings with D-U-D on every group, then the B-part skip \"CGG B,GG\" (A string → G string), 4 × 2 min.", "review": "#26, #29.", "application": "A part with page backing at 60.", "mastery": "A part at 65 with D-U-D directions kept.", "adaptation": "Faster: B part. Slower: first-note-of-group skeleton.", "primaryIds": [3], "supportIds": [21]}, {"n": 19, "title": "Full jig", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2B: Jigs and G reels (weeks 18–21)", "anchor": "week-19-full-jig", "objective": "Full Irish Washerwoman; low-register B part.", "primary": "#3 (M, B part + full).", "supporting": "#20 Shady Nook (M, reinforcement).", "focus": "L7, L4 (G low octave).", "dp": "B part bar 6 \"CGG B,GG\" (A string); bar 7 direction reversal \"cBc Adc\".", "review": "#26, #46.", "application": "Jig set: #26 → #3 back to back with the page.", "mastery": "#3 from memory at 70; the set without stopping.", "adaptation": "Faster: the #20 melody fully. Slower: A part again.", "primaryIds": [3], "supportIds": [20]}, {"n": 20, "title": "Second reel; triplet pickup", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2B: Jigs and G reels (weeks 18–21)", "anchor": "week-20-second-reel-triplet-pickup", "objective": "Reel melody with a triplet pickup and a relative-minor B part.", "primary": "#55 Temperance Reel (R + M).", "supporting": "—", "focus": "L6, L11 (triplet), R12 (Em B part).", "dp": "\"(3DEF\" pickup as D-U-D into a downbeat G; A-part \"dgge\" leap; B-part \"Add^c\" (C♯).", "review": "#46, #33.", "application": "Reel set: #46 → #55.", "mastery": "#55 from memory at 80.", "adaptation": "Faster: 90. Slower: pickup as a single quarter note.", "primaryIds": [55], "supportIds": []}, {"n": 21, "title": "Consolidation (Monthly check #5)", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2B: Jigs and G reels (weeks 18–21)", "anchor": "week-21-consolidation-monthly-check-5", "objective": "Retention cycle; two-chord bars in G.", "primary": "None new.", "supporting": "#13 Father Kelly's (R) with the Slow 64 recording.", "focus": "Weakest log items; R6.", "dp": "Targeted fixes from the monthly check.", "review": "All Q2 to date, cold.", "application": "Back Father Kelly's with the Melody 90 recording.", "mastery": "Monthly check #5.", "adaptation": "By progression rules.", "primaryIds": [], "supportIds": [13]}, {"n": 22, "title": "Country waltz and dominant 7ths", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2C: Country, D reels, minor (weeks 22–26)", "anchor": "week-22-country-waltz-and-dominant-7ths", "objective": "Chain of dominant 7ths; country bass walks in 3/4.", "primary": "#5 The Tennessee Waltz (R, capo 7).", "supporting": "#5 melody (recreational).", "focus": "R15, R7, R11.", "dp": "E7 → A7 → D7 → G chain, one bar each, 2 min; walk G→C in 3/4 (bass G-A-B → C).", "review": "#30, #36 L2.", "application": "Back the recording; sing if you like.", "mastery": "#5 verse and bridge at 100 with no gaps at the 7th chords.", "adaptation": "Faster: open-D version with F♯7 as a partial. Slower: one-finger E7/A7 cheats.", "primaryIds": [5], "supportIds": [5]}, {"n": 23, "title": "Saint Anne's (A part)", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2C: Country, D reels, minor (weeks 22–26)", "anchor": "week-23-saint-annes-a-part", "objective": "Three-string arpeggio crossings in a D reel; the full A chord.", "primary": "#7 Saint Anne's Reel (M, A part; R with D, G, Em, A).", "supporting": "—", "focus": "L8, R10.", "dp": "\"A2FA DAFA\" and \"B2GB EBGB\" loops (bar 2/3/4); play each as a held chord shape first.", "review": "#33, #55.", "application": "A part with the page at 75.", "mastery": "A part at 75, 2 clean passes.", "adaptation": "Faster: B part. Slower: bars 2–4 as chord arpeggios only.", "primaryIds": [7], "supportIds": []}, {"n": 24, "title": "Saint Anne's (B part); minor jig backing", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2C: Country, D reels, minor (weeks 22–26)", "anchor": "week-24-saint-annes-b-part-minor-jig-backing", "objective": "High-string B part; i–♭VII–v backing.", "primary": "#7 (M, B part + full).", "supporting": "#32 Rakes of Kildare (R) and #25 The Ale Is Dear (R, capo 2).", "focus": "L3 (high strings), R12.", "dp": "B-part bar 2 \"Bggf\" leap; bar 4 \"baa^g abag\", played an octave lower if needed.", "review": "#33, #3.", "application": "Back Rakes of Kildare with its recording.", "mastery": "#7 from memory at 80; Rakes backing at 85.", "adaptation": "Faster: #7 bar 4 in 4th position. Slower: drop #25.", "primaryIds": [7], "supportIds": [32, 25]}, {"n": 25, "title": "Fills and trading", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2C: Country, D reels, minor (weeks 22–26)", "anchor": "week-25-fills-and-trading", "objective": "Hammer-ons, pull-offs and slides inside rhythm; jam-style trading.", "primary": "#36 Level 3 (full TAB).", "supporting": "#31 Orange Blossom Special (R, recreational: the train vamp on D7).", "focus": "R14, L9.", "dp": "Bar 1 pull-off, bar 5 hammer-on, bar 7 slide; one fill per 4 bars, landing on the downbeat.", "review": "#33, #7.", "application": "Jam simulation: page loops #33; you play melody once, then rhythm with fills.", "mastery": "#36 L3 at 80 with no delayed downbeats.", "adaptation": "Faster: fills in #4 Redwing. Slower: walk-ups only.", "primaryIds": [36], "supportIds": [31]}, {"n": 26, "title": "Q2 consolidation (Quarterly assessment #2)", "quarter": "Quarter 2: Flatpicking fundamentals and jam backing (weeks 14–26)", "phase": "Phase 2C: Country, D reels, minor (weeks 22–26)", "anchor": "week-26-q2-consolidation-quarterly-assessment-2", "objective": "Retention; first external feedback.", "primary": "None new.", "supporting": "—", "focus": "Weakest log items.", "dp": "Two targeted fixes.", "review": "All core through week 25, cold.", "application": "Record a Q2 set. Get external feedback: one lesson, a slow jam, or an online video review (see file 9).", "mastery": "Quarterly assessment #2.", "adaptation": "By progression rules.", "primaryIds": [], "supportIds": []}, {"n": 27, "title": "Swallowtail (A part); Irish jig strum", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3A: Minor, modal, ear-first (weeks 27–30)", "anchor": "week-27-swallowtail-a-part-irish-jig-strum", "objective": "E Dorian jig melody with skips; Irish jig strum (D-U-D D-U-D) as an alternative to boom-chick.", "primary": "#6 Swallowtail Jig (R + M, A part).", "supporting": "E Dorian scale (page warm-up).", "focus": "L7, L8, R19, R12.", "dp": "\"GEE BEE\" skip; muted jig strum at 80, then on Em–D.", "review": "#3, #32 (R).", "application": "Back Swallowtail with the Irish strum, then with boom-chick, and compare the recordings.", "mastery": "A part at 70; jig strum for a full AABB at 85.", "adaptation": "Faster: B part. Slower: pedal version (E on beats 1 and 4).", "primaryIds": [6], "supportIds": []}, {"n": 28, "title": "Swallowtail (B part); phrase imitation", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3A: Minor, modal, ear-first (weeks 27–30)", "anchor": "week-28-swallowtail-b-part-phrase-imitation", "objective": "Full jig; 2-bar phrases by ear.", "primary": "#6 (M, full).", "supporting": "#21 Irishman's Heart (M, reinforcement).", "focus": "L7, E4.", "dp": "B-part \"Bcd e2f\" climb; E4 drill: page loops 2 bars, you copy them without TAB.", "review": "#26, #29.", "application": "Jig set: #3 → #6 (key change G → Em).", "mastery": "#6 from memory at 75; 2-bar phrases copied in ≤ 3 tries.", "adaptation": "Faster: full #21. Slower: stay on the A part.", "primaryIds": [6], "supportIds": [21]}, {"n": 29, "title": "Tarbolton by ear", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3A: Minor, modal, ear-first (weeks 27–30)", "anchor": "week-29-tarbolton-by-ear", "objective": "Learn a reel primarily by ear; Irish reel strum on modal chords.", "primary": "#41 The Tarbolton (M by ear from the 65 bpm track; R Em/D).", "supporting": "—", "focus": "E5, E7, R19, L6.", "dp": "2-bar chunks from audio at 0.75×; sing each before finding it; open the sheet only to check, at the end of each day.", "review": "#33, #7.", "application": "Reel strum (D-U eighths, accent the off-beats) under the track.", "mastery": "A part from ear alone; full tune at the 65 track speed by Sunday.", "adaptation": "Faster: learn Longford Collector (Tarbolton set) from a recording. Slower: A part only.", "primaryIds": [41], "supportIds": []}, {"n": 30, "title": "Frost Is All Over (A part) (Monthly check #7)", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3A: Minor, modal, ear-first (weeks 27–30)", "anchor": "week-30-frost-is-all-over-a-part-monthly-check-7", "objective": "D jig with arpeggio crossings; jig backing in open D.", "primary": "#23 The Frost Is All Over (R + M, A part).", "supporting": "#18 Bert Ferguson (R; verify the stretched chart by ear against The Session).", "focus": "L7, L8, R8, R10.", "dp": "Bar 3 \"DFA dFA\" arpeggio; long notes \"~d3\" as plain dotted quarters for now.", "review": "#6, #41.", "application": "A part with the page.", "mastery": "A part at 70. Monthly check #7 completed.", "adaptation": "Faster: B part. Slower: backing only this week.", "primaryIds": [23], "supportIds": [18]}, {"n": 31, "title": "Ornament substitutes", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3B: Ornaments and hornpipes (weeks 31–35)", "anchor": "week-31-ornament-substitutes", "objective": "Guitar substitutes for rolls and cuts on long notes.", "primary": "#23 (M, B part + full, with ornaments).", "supporting": "#27 The High Road to Linton (R; check the suggested chords by ear).", "focus": "L9, L11.", "dp": "\"Roll\" = d–(hammer e)–(pull d)–c♯–d pattern at 50, then 60; slides into long notes; one ornament per 4 bars only.", "review": "#6, #3.", "application": "Play #23 twice: plain, then ornamented. Record both and compare.", "mastery": "#23 at 75 with 2 ornaments that don't delay the beat.", "adaptation": "Faster: ornaments in #6. Slower: plain melody only.", "primaryIds": [23], "supportIds": [27]}, {"n": 32, "title": "Hornpipe swing and ♭VII", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3B: Ornaments and hornpipes (weeks 31–35)", "anchor": "week-32-hornpipe-swing-and-vii", "objective": "Swung long-short eighths in both hands; the Mixolydian C chord.", "primary": "#54 Cuckoo's Nest (R + M).", "supporting": "#34 The Wind That Shakes the Barley (R; half-bar changes in the B part).", "focus": "L12, R13, E7.", "dp": "Scale straight, then swung; C♮ vs C♯ (bar 3 \"=c2 cB\"); B part \"GE=CE GECE\" crossings.", "review": "#33, #23.", "application": "Back Cuckoo's Nest with a swung chuck.", "mastery": "#54 at 80; a listener identifies it as a hornpipe.", "adaptation": "Faster: 90. Slower: straight eighths first.", "primaryIds": [54], "supportIds": [34]}, {"n": 33, "title": "Fisher's Hornpipe", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3B: Ornaments and hornpipes (weeks 31–35)", "anchor": "week-33-fishers-hornpipe", "objective": "Half-bar D–G changes; triplet pickups.", "primary": "#43 Fisher's Hornpipe (R + M).", "supporting": "#42 Rambler's Hornpipe (R).", "focus": "R6, L11, L12.", "dp": "\"(3ABc\" pickup into a downbeat d; D–G half-bar changes at 90.", "review": "#54, #55.", "application": "Hornpipe set: #54 → #43.", "mastery": "#43 at 80; set without stopping.", "adaptation": "Faster: #42 melody. Slower: triplets as two eighths.", "primaryIds": [43], "supportIds": [42]}, {"n": 34, "title": "Drones and modes (Monthly check #8)", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3B: Ornaments and hornpipes (weeks 31–35)", "anchor": "week-34-drones-and-modes-monthly-check-8", "objective": "Repeated open-string figure; hear Dorian vs Mixolydian.", "primary": "#40 Growling Old Man… (M, A part; R).", "supporting": "—", "focus": "L3, L6, E7, R12.", "dp": "A-part figure (C–A–E–A on the A and D strings, open A as the drone) with accents; Am vs A switch in the B-part backing.", "review": "Consolidation of Q3 so far.", "application": "Back the reference recording.", "mastery": "A part at 110 on the page (the sheet's half = 80 is 160 on the page, a year-2 target); mode identification 4/5. Monthly check #8 completed.", "adaptation": "Faster: B part melody. Slower: A part at 90.", "primaryIds": [40], "supportIds": []}, {"n": 35, "title": "Melody from chord shapes", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3B: Ornaments and hornpipes (weeks 31–35)", "anchor": "week-35-melody-from-chord-shapes", "objective": "Arpeggio melody from D, G and A shapes; pinches; thumb-bass preview.", "primary": "#56 Fiddle Fingers (M).", "supporting": "#51 Farewell to Nova Scotia (fingerstyle thumb-bass variant, F1).", "focus": "L8, L15, F1.", "dp": "A-part bars 3–4 descent to low G (6th string, 3rd fret); bar 5 \"A,2CE\"; double-stop endings as pinches.", "review": "#7, #33.", "application": "#56 with the page, then back it while the page plays melody.", "mastery": "#56 A part at 80; full by Sunday at 75.", "adaptation": "Faster: B part at 80. Slower: A part only.", "primaryIds": [56], "supportIds": [51]}, {"n": 36, "title": "First position shift", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3C: Positions, dropped D, songs (weeks 36–39)", "anchor": "week-36-first-position-shift", "objective": "Planned shift to 4th/5th position on a stepwise melody.", "primary": "#47 Bonnie Kate (R + M).", "supporting": "#32 Rakes of Kildare (M, position practice).", "focus": "L10, R6.", "dp": "Shift drill: slide on one string from 2nd to 5th position, then the B-part phrase with the shift marked.", "review": "#7, #43.", "application": "Reel set: #7 → #47.", "mastery": "#47 B part with shifts at 80, no gap at the shift.", "adaptation": "Faster: #7 bar 4 in position. Slower: B part an octave lower.", "primaryIds": [47], "supportIds": [32]}, {"n": 37, "title": "Dropped D module", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3C: Positions, dropped D, songs (weeks 36–39)", "anchor": "week-37-dropped-d-module", "objective": "Irish-style accompaniment in dropped D.", "primary": "Dropped D exercises (external; see file 10), applied to #23, #47 and #33.", "supporting": "#8 and #11 (R), verifying the estimated charts by ear.", "focus": "R18, E2.", "dp": "D drone on the 6th string with moving top voice; D, G and A shapes in dropped D.", "review": "#6, #41.", "application": "Back #23 in dropped D.", "mastery": "One jig and one reel at 2/3 of target tempo in dropped D.", "adaptation": "Faster: DADGAD preview. Slower: skip to week 38 and revisit in year 2.", "primaryIds": [23, 47, 33], "supportIds": [8, 11]}, {"n": 38, "title": "Following a singer", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3C: Positions, dropped D, songs (weeks 36–39)", "anchor": "week-38-following-a-singer", "objective": "The F chord; accompany a mixed-meter vocal line.", "primary": "#52 The Parting Glass (R, capo 2).", "supporting": "#9 Ashokan Farewell (recreational, phrasing).", "focus": "R16, R17, E10.", "dp": "Fmaj7 → mini F (xx3211); 1-minute C–F and Am–F changes; mark the 6/4 bars on the chart.", "review": "#51, #5.", "application": "Accompany a recording or your own singing.", "mastery": "Full #52 without losing the singer; F changes on time at 80.", "adaptation": "Faster: full F barre. Slower: Fmaj7 throughout.", "primaryIds": [52], "supportIds": [9]}, {"n": 39, "title": "Q3 consolidation (Quarterly assessment #3)", "quarter": "Quarter 3: Celtic deepening (weeks 27–39)", "phase": "Phase 3C: Positions, dropped D, songs (weeks 36–39)", "anchor": "week-39-q3-consolidation-quarterly-assessment-3", "objective": "Retention; a session visit.", "primary": "None new.", "supporting": "—", "focus": "Weakest log items.", "dp": "Two targeted fixes.", "review": "All core, cold.", "application": "Attend a slow session or jam and back at least 3 tunes; record a Q3 set.", "mastery": "Quarterly assessment #3.", "adaptation": "By progression rules.", "primaryIds": [], "supportIds": []}, {"n": 40, "title": "Maple Sugar (A part)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4A: Canadian and bossa (weeks 40–43)", "anchor": "week-40-maple-sugar-a-part", "objective": "Dotted long-short melody; road-map form.", "primary": "#17 Maple Sugar (R + M, A part).", "supporting": "—", "focus": "L12, E3.", "dp": "\"e2e>f\" dotted pairs (D then U); straight-then-dotted comparison.", "review": "#54, #43.", "application": "Back the full road map AABBAACC with the page.", "mastery": "A part at 80; backing for the whole road map without losing your place.", "adaptation": "Faster: B part. Slower: straight eighths.", "primaryIds": [17], "supportIds": []}, {"n": 41, "title": "Maple Sugar (B and C parts)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4A: Canadian and bossa (weeks 40–43)", "anchor": "week-41-maple-sugar-b-and-c-parts", "objective": "Modulation A → E; chromatic notes.", "primary": "#17 (M, B + C parts).", "supporting": "#45 Reel Béatrice (R, optional stretch: major V in a minor key).", "focus": "L12, E7 (hear the key change), R10.", "dp": "C part \"^g2g>f\" and \"f^dcd\" (G♯, D♯).", "review": "#7, #56.", "application": "Full road map with the recording.", "mastery": "#17 full at 80.", "adaptation": "Faster: 90. Slower: A and B only.", "primaryIds": [17], "supportIds": [45]}, {"n": 42, "title": "Bossa nova (1)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4A: Canadian and bossa (weeks 40–43)", "anchor": "week-42-bossa-nova-1", "objective": "Thumb on 1 and 3, syncopated chord hits; 7th chords.", "primary": "#37 Água de Beber (R comp, intro, bars 1–5).", "supporting": "—", "focus": "F3, F4, F1.", "dp": "Thumb-only bass at 60; fingers-only chord rhythm; combine on Am7 alone; then Am7–B7–E7.", "review": "#51 (fingerstyle), #33.", "application": "Intro comp under the melody line (record yourself playing the melody first, then comp along).", "mastery": "Intro at 70 with the thumb never displaced.", "adaptation": "Faster: A section. Slower: Am7–E7 only.", "primaryIds": [37], "supportIds": []}, {"n": 43, "title": "Bossa nova (2) (Monthly check #10)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4A: Canadian and bossa (weeks 40–43)", "anchor": "week-43-bossa-nova-2-monthly-check-10", "objective": "A-section comp with Fmaj7 and the altered E chords.", "primary": "#37 (R, A section).", "supporting": "#38 Kettle Valley Line (fingerstyle, recreational).", "focus": "F3, F4.", "dp": "Fmaj7 → Am7; E+♯9 → E+7 voice leading.", "review": "#52, #5.", "application": "Comp a bossa recording of the tune (at 0.75× if needed).", "mastery": "Intro + A section at 70. Monthly check #10 completed.", "adaptation": "Faster: the melody staff. Slower: stay on the intro.", "primaryIds": [37], "supportIds": [38]}, {"n": 44, "title": "Your first break", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4B: Breaks, crosspicking, crossing etude (weeks 44–47)", "anchor": "week-44-your-first-break", "objective": "Make a variation: a personal bluegrass break.", "primary": "#33 Soldier's Joy (M, Level 2: variation).", "supporting": "#35 ideas (pinch, slide).", "focus": "L14, L9, L15.", "dp": "One change per 4 bars: slide into a note, add a pinch at a phrase end, replace a run with a chord arpeggio. Write it down.", "review": "#7, #46.", "application": "Jam simulation: rhythm → your break → rhythm.", "mastery": "Two A-part versions back to back at 85.", "adaptation": "Faster: a break for #7. Slower: one variation only.", "primaryIds": [33], "supportIds": [35]}, {"n": 45, "title": "Crosspicking introduction", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4B: Breaks, crosspicking, crossing etude (weeks 44–47)", "anchor": "week-45-crosspicking-introduction", "objective": "3-string crosspicking rolls over chord shapes.", "primary": "Crosspicking etude (external; see file 10) applied to #4 Redwing and #5 Tennessee Waltz backing.", "supporting": "—", "focus": "L13.", "dp": "D-U-U and D-D-U patterns on G, C and D at 60 → 80.", "review": "#4, #5.", "application": "Crosspicked backing for Redwing's chorus.", "mastery": "8 bars crosspicked at 80, even.", "adaptation": "Faster: crosspick the #5 verse. Slower: one shape only.", "primaryIds": [4, 5], "supportIds": []}, {"n": 46, "title": "Devil's Dream as a crossing etude", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4B: Breaks, crosspicking, crossing etude (weeks 44–47)", "anchor": "week-46-devils-dream-as-a-crossing-etude", "objective": "Open-string pedal patterns at speed.", "primary": "#12 The Devil's Dream (M, B part as etude; R full).", "supporting": "#19 Big John McNeil B part (same mechanics); #44 Fiddler's Despair B part (optional stretch).", "focus": "L8, L3.", "dp": "\"ceAe ceAe\" and \"dfBf\" 1-bar loops at 60 → 80; pick-direction check.", "review": "#56, #7.", "application": "Back the recording; play the B part over the page.", "mastery": "B part at 70.", "adaptation": "Faster: A part \"eaga\". Slower: one bar only.", "primaryIds": [12], "supportIds": [19, 44]}, {"n": 47, "title": "Session simulation (Monthly check #11)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4B: Breaks, crosspicking, crossing etude (weeks 44–47)", "anchor": "week-47-session-simulation-monthly-check-11", "objective": "Play sets as at a session or jam.", "primary": "Sets — Irish jigs: #26 → #3 → #6; Irish reels: #41 → #55; hornpipes: #54 → #43; bluegrass: #33 → #4 → #36.", "supporting": "—", "focus": "E8, E9, R19.", "dp": "The transitions between tunes (last 2 bars of one into the first 2 of the next).", "review": "All core.", "application": "Play sets with someone or along with recordings.", "mastery": "Two sets without stopping. Monthly check #11 completed.", "adaptation": "By progression rules.", "primaryIds": [26, 3, 6, 41, 55, 54, 43, 33, 4, 36], "supportIds": []}, {"n": 48, "title": "An air with expression (stretch)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4C: Expression, stretch, capstone (weeks 48–52)", "anchor": "week-48-an-air-with-expression-stretch", "objective": "Expressive control; rich harmony simplified.", "primary": "#57 Danny Boy (M; R simplified).", "supporting": "#9 Ashokan Farewell.", "focus": "E10, R15, L10.", "dp": "Phrase-peak crescendo; sustain long notes; chord set G, C, D7, Em, Am, A7.", "review": "#52, #5.", "application": "Record the air at musical level.", "mastery": "Melody from memory at 70 with audible phrasing.", "adaptation": "Faster: Bm and Cm. Slower: A section only.", "primaryIds": [57], "supportIds": [9]}, {"n": 49, "title": "A real guitar arrangement (stretch)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4C: Expression, stretch, capstone (weeks 48–52)", "anchor": "week-49-a-real-guitar-arrangement-stretch", "objective": "Bluegrass flatpicking vocabulary from a printed arrangement.", "primary": "#35 St. Anne's (Hayes Griffith), A part.", "supporting": "#22 Memories of Father Angus MacDonnell (R, optional stretch: up to 4 changes per bar).", "focus": "L9, L10, L15.", "dp": "Pickup pinch; bar 1 string skip; one 2-bar fragment per day.", "review": "#7, #33 break.", "application": "Alternate fiddle-version A and Hayes Griffith A.", "mastery": "A part at the survival level at 70.", "adaptation": "Faster: B part. Slower: the 4 bars you like best.", "primaryIds": [35], "supportIds": [22]}, {"n": 50, "title": "Ear-learning capstone", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4C: Expression, stretch, capstone (weeks 48–52)", "anchor": "week-50-ear-learning-capstone", "objective": "Learn a complete new tune by ear in one week.", "primary": "#14 Reel de Montréal / Sherbrooke (from the Slow recording), or #25 The Ale Is Dear.", "supporting": "—", "focus": "E5, E2, E3.", "dp": "2-bar chunks at 0.75×; sing before playing; work out chords by ear before opening the chart.", "review": "#41.", "application": "Play it with the original recording on Sunday.", "mastery": "Full tune by ear; ≥ 6/8 chords right per part before checking.", "adaptation": "Faster: both tunes. Slower: the A part.", "primaryIds": [14, 25], "supportIds": []}, {"n": 51, "title": "Performance preparation", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4C: Expression, stretch, capstone (weeks 48–52)", "anchor": "week-51-performance-preparation", "objective": "Perform under realistic conditions.", "primary": "A 15-minute set list chosen from the year.", "supporting": "—", "focus": "E8, E9.", "dp": "Cold starts (begin each tune without warming up on it); start from random bars.", "review": "All core.", "application": "Play for or with other people; record it.", "mastery": "The set with no stops.", "adaptation": "—", "primaryIds": [], "supportIds": []}, {"n": 52, "title": "Final assessment and year-2 plan (Quarterly assessment #4)", "quarter": "Quarter 4: Integration (weeks 40–52)", "phase": "Phase 4C: Expression, stretch, capstone (weeks 48–52)", "anchor": "week-52-final-assessment-and-year-2-plan-quarterly-assessment-4", "objective": "Measure the year; recalibrate.", "primary": "None new.", "application": "Final recorded set; seek external feedback.", "review": "All core, cold, without first rehearsing.", "mastery": "Final assessment (file 9).", "adaptation": "Write the Version 2.0 plan using the questions in file 12.", "primaryIds": [], "supportIds": []}], "daily": {"1": {"goal": "60 s of pulse at 70 with no lost beat; G–C ≥ 20 clean changes per minute; #53 bars 1–4 from memory.", "days": {"Mon": ["Diagnostic (file 9, section 9.1), about 45 min instead of a normal session. Record everything; write the scores in the log"], "Tue": ["Muted downstrums with the page click at 60, 2 × 60 s. Count \"1 2 3 4\" aloud", "G shape: place – strum – lift – replace × 10. Then pluck each string: fix any buzz. Same for C", "Lilt #53 bars 1–4 along with the page melody (tempo 60) × 3. Find the first 4 notes (G, E, D, D) slowly", "Open-string downstrokes, 8 per string, even volume. Listen for one string being louder", "Strum G and C in any rhythm you like"], "Wed": ["Pulse 60 s at 65", "One-minute G→C changes: count clean changes in 60 s, 3 rounds; log the best. Use the 2-3-4 G fingering so the ring finger slides 6th → 5th string", "#53 bar 1–2 melody with the page at 60, melody volume 100%", "Lilt bars 5–8", "Free"], "Thu": ["Pulse 60 s at 70", "One-minute G→C × 2; then change on the beat: strum G on beat 1, change during beats 2–4, strum C on the next beat 1", "#53 bars 1–4 melody with the page; then chords with one strum per bar (G C, G, C, G…; hold C where the chart says Em/Am)", "E2: page melody on, guitar off: say \"G\" or \"C\" each bar before you hear it", "Free"], "Fri": ["Pulse 60 s at 70", "Em shape (two fingers) × 10; G→Em changes × 1 min", "#53 with the page, guitar volume 0: you play chords, strumming on beats 1 and 3", "Record yourself playing bars 1–4 melody. Listen once for timing only", "Free"], "Sat": ["Pulse 60 s at 70", "The worst item from Fri's recording (probably the C change or a late note), 10-min block (file 8, section 8.3)", "#53 melody bars 1–4 from memory, page melody volume 50% → 0", "Lilt the whole of #53; try finding bars 5–6 by ear", "Longer free play"], "Sun": ["Cold test, no warm-up: (1) 60-s pulse at 70, recorded; (2) G–C changes in 60 s; (3) #53 bars 1–4 from memory with backing at 60. Log pass/fail and the tempo ratio (60/90)"]}}, "2": {"goal": "G–D ≥ 25/min; Redwing verse rhythm at 70 without stopping; #53 full melody from memory.", "days": {"Mon": ["Pulse at 70; G–C changes count", "Baseline: record Redwing verse chords at 60 with one strum per bar. Code errors (mostly C, probably). Learn D and D7: place × 10 each", "#53 bars 5–8 melody: Em bar \"A<G-G4\" and Am bar \"c3B A3G\"", "E2 on Redwing: page melody on, guitar off, call \"1 / 4 / 5\" each bar", "Free"], "Tue": ["Pulse; G–D changes × 1 min", "One-minute G→D and C→D, 3 rounds each; anchor: the D shape's ring finger sits on the 2nd string, 3rd fret; if your G also covers that note (the 320033 G), leave that finger down", "Redwing verse with the page at 60, strums on beats 1 and 3", "#53 full melody, page 100%", "Free"], "Wed": ["Pulse", "Boom-chuck on G alone: bass = 6th string on beats 1 and 3, chuck = strings 1–4 on beats 2 and 4. 2 min. Then G–C with boom-chuck (C bass = 5th string)", "Redwing verse boom-chuck at 60 (D bass = 4th string)", "Lilt Redwing chorus", "Free"], "Thu": ["Pulse", "D→A5 and A5→D loop (verse bars 6–8), page loop on bar 7", "Redwing verse + chorus boom-chuck at 65", "#53 melody, page melody 0", "Free"], "Fri": ["Pulse", "Worst coded error from Thu, 10-min block", "Simulated ensemble: page plays Redwing melody; you boom-chuck the whole form at 70. Stop deliberately once and re-enter", "Record #53 melody; listen for notes only", "Free"], "Sat": ["Pulse", "Redwing melody, verse bars 1–4 (\"G3D G2 B2 | d6 B2\"): G = open G, D = open D, B = open B, d = 2nd string 3rd fret. Count the 3-beat d (\"d6\" = six eighths)", "Review #53 rhythm + melody", "Lilt Redwing verse", "Long free play"], "Sun": ["Cold test: (1) G–D changes per minute; (2) Redwing verse rhythm at 70 with the page; (3) #53 full melody from memory with backing at 70. Record; log"]}}, "3": {"goal": "#19 Big John McNeil AABB at 80, no lost beat, bass on the right string ≥ 90%; Redwing verse melody from memory at 70.", "days": {"Mon": ["Pulse at 75", "Baseline: record Big John at 70, one chord per bar (G G G D7 | G G C D7). Code the errors", "Redwing verse melody bars 1–8 slowly", "Listen to the Big John recording (page, 1×) and call \"A\" / \"B\" at each part", "Free"], "Tue": ["G–C, C–D7 changes × 1 min", "Bass targeting, eyes closed: say a chord name, hit its bass string, 20 reps. Then boom-chuck on each chord for 4 bars", "Big John written chart at 70 (two changes in bars 4, 7, 8)", "Redwing melody bars 9–16", "Free"], "Wed": ["Pulse", "Cadence loop: tap bar 7, loop on, at 70: \"G–C | D7–G\", 3 min. Then bar 4 \"C–D7\" the same way", "Big John AABB at 75; say \"A\" and \"B\" aloud on each part's first beat", "Lilt Big John's A part with the recording", "Free"], "Thu": ["Pulse", "Worst coded error (expect C on bar 7 or a wrong bass string X)", "Big John AABB at 80 with the page", "Redwing melody full verse", "Free"], "Fri": ["Pulse", "Stop-and-re-enter: play Big John, stop at a random point, re-enter on the next downbeat × 5", "Play along with the Big John MP3 (page recordings, 0.75× then 1× if possible). It's faster: follow, don't chase it", "Record Redwing verse melody", "Free"], "Sat": ["Pulse", "Dancer test: record Big John at 80. Would you dance to it? Write one sentence on what would make it more danceable (often: a crisper chuck, a stronger bass)", "Review #53 and Redwing rhythm", "E2: call the chord numbers of #19 without the chart", "Long free play"], "Sun": ["Cold test: (1) Big John AABB at 80, recorded; count wrong-string bass notes; (2) Redwing verse melody from memory at 70. Log"]}}, "4": {"goal": "#28 I'll Tell Me Ma melody A part at 80 with strict alternate picking; #28 backing at 100; Monthly check #1.", "days": {"Mon": ["Pulse at 80", "Alternate picking on one string: open G string, 16 eighths (D-U-D-U…) at 60, then 70, 80. Even volume; small motion", "#28 backing at 90 (polka: accent the chuck)", "Lilt #28 (you may know the song: sing it)", "Free"], "Tue": ["One-minute G–D7", "#28 A part bars 1–2 \"DG B>B | cB B>c\": D on the dotted note, U on the short note. Loop × 5 clean", "#28 A part with the page at 60, melody 100%", "Big John cold (review)", "Free"], "Wed": ["Pulse", "#28 bars 3–4 \"BA A>B | AG G2\" and the pickup D", "#28 A part at 70, melody volume 50%", "E4: loop one bar of #28's B part on the page; copy it without looking at the TAB", "Free"], "Thu": ["Pulse", "Worst coded error (P is likely on the dotted pairs)", "#28: sing and strum the song; then melody A part at 75", "Redwing chorus melody (optional)", "Free"], "Fri": ["Pulse", "#28 B part \"dd dB | cc cA\": D-U-D-U on repeated notes", "#28 A + B with the page at 70", "Record #28 melody", "Free"], "Sat": ["Monthly check #1 (file 9, section 9.3), about 40 min: score the 10 dimensions on #19 (rhythm) and #28 (melody); retention draw from #53, #4; compare with the week-1 diagnostic recordings"], "Sun": ["Cold test: #28 melody A part at 80; #28 backing at 100; #53 and Redwing cold. Decide: go to week 5, or repeat the weakest week's material (progression rules, file 9, section 9.5)"]}}}, "tunes": {"2": {"t": "The Mason's Apron", "ty": "Reel", "cls": "Reinforcement"}, "3": {"t": "The Irish Washerwoman", "ty": "Jig", "cls": "Core"}, "4": {"t": "Redwing", "ty": "Reel", "cls": "Core"}, "5": {"t": "The Tennessee Waltz", "ty": "Waltz", "cls": "Core"}, "6": {"t": "Swallowtail Jig", "ty": "Jig", "cls": "Core"}, "7": {"t": "Saint Anne's Reel", "ty": "Reel", "cls": "Core"}, "8": {"t": "The Maid Behind The Bar", "ty": "Reel", "cls": "Reinforcement"}, "9": {"t": "Ashokan Farewell", "ty": "Waltz", "cls": "Recreational"}, "10": {"t": "Mason's Apron (The Session #74)", "ty": "Reel", "cls": "Deferred"}, "11": {"t": "The Silver Spear", "ty": "Reel", "cls": "Reinforcement"}, "12": {"t": "The Devil's Dream", "ty": "Reel", "cls": "Stretch"}, "13": {"t": "Father Kelly's", "ty": "Reel", "cls": "Reinforcement"}, "14": {"t": "Reel de Montréal / Reel de Sherbrooke", "ty": "Reel", "cls": "Reinforcement"}, "15": {"t": "The Road to Errogie", "ty": "Reel", "cls": "Deferred"}, "16": {"t": "Rannie MacLellan", "ty": "Reel", "cls": "Deferred"}, "17": {"t": "Maple Sugar", "ty": "March", "cls": "Core"}, "18": {"t": "Bert Ferguson", "ty": "Jig", "cls": "Reinforcement"}, "19": {"t": "Big John McNeil", "ty": "Reel", "cls": "Core"}, "20": {"t": "Shady Nook", "ty": "Jig", "cls": "Core"}, "21": {"t": "Irishman's Heart to the Ladies", "ty": "Jig", "cls": "Reinforcement"}, "22": {"t": "Memories of Father Angus MacDonnell", "ty": "March", "cls": "Stretch"}, "23": {"t": "The Frost Is All Over / Done", "ty": "Jig", "cls": "Core"}, "24": {"t": "Rubber Dolly (Back Up and Push)", "ty": "Breakdown", "cls": "Reinforcement"}, "25": {"t": "The Ale Is Dear", "ty": "Reel", "cls": "Reinforcement"}, "26": {"t": "Cock of the North", "ty": "Jig", "cls": "Core"}, "27": {"t": "The High Road to Linton", "ty": "Reel", "cls": "Reinforcement"}, "28": {"t": "I'll Tell Me Ma", "ty": "Polka", "cls": "Core"}, "29": {"t": "John Ryan's Polka", "ty": "Polka", "cls": "Core"}, "30": {"t": "My Cape Breton Home", "ty": "Waltz", "cls": "Core"}, "31": {"t": "Orange Blossom Special", "ty": "Breakdown", "cls": "Recreational"}, "32": {"t": "The Rakes of Kildare", "ty": "Jig", "cls": "Reinforcement"}, "33": {"t": "The Soldier's Joy", "ty": "Reel", "cls": "Core"}, "34": {"t": "The Wind That Shakes the Barley", "ty": "Reel", "cls": "Reinforcement"}, "35": {"t": "St. Anne's Reel (Hayes Griffith Guitar Arrangement)", "ty": "Reel", "cls": "Stretch"}, "36": {"t": "Country Bluegrass Jam in G", "ty": "Jam", "cls": "Core"}, "37": {"t": "Água de Beber", "ty": "Bossa", "cls": "Core"}, "38": {"t": "Kettle Valley Line", "ty": "Song", "cls": "Recreational"}, "39": {"t": "How Insensitive", "ty": "Bossa", "cls": "Deferred"}, "40": {"t": "Growling Old Man and Grumbling Old Woman", "ty": "Reel", "cls": "Core"}, "41": {"t": "The Tarbolton", "ty": "Reel", "cls": "Core"}, "42": {"t": "Rambler's Hornpipe / Old French", "ty": "Hornpipe", "cls": "Reinforcement"}, "43": {"t": "Fisher's Hornpipe", "ty": "Hornpipe", "cls": "Core"}, "44": {"t": "Fiddler's Despair", "ty": "Reel", "cls": "Stretch"}, "45": {"t": "Reel Béatrice", "ty": "Reel", "cls": "Stretch"}, "46": {"t": "Spootiskerry", "ty": "Reel", "cls": "Core"}, "47": {"t": "Bonnie Kate", "ty": "Reel", "cls": "Core"}, "48": {"t": "The Irish Rover", "ty": "Song", "cls": "Recreational"}, "49": {"t": "The Spey in Spate", "ty": "Reel", "cls": "Core"}, "50": {"t": "Paddy on the Turnpike", "ty": "Reel", "cls": "Deferred"}, "51": {"t": "Farewell to Nova Scotia", "ty": "Song", "cls": "Core"}, "52": {"t": "The Parting Glass", "ty": "Song", "cls": "Core"}, "53": {"t": "Blooming Heather / Go Lassie Go (Wild Mountain Thyme)", "ty": "Song", "cls": "Core"}, "54": {"t": "Cuckoo's Nest", "ty": "Hornpipe", "cls": "Core"}, "55": {"t": "Temperance Reel", "ty": "Reel", "cls": "Core"}, "56": {"t": "Fiddle Fingers", "ty": "Reel", "cls": "Core"}, "57": {"t": "Danny Boy (Londonderry Air)", "ty": "Song", "cls": "Stretch"}}, "notes": {"weeks": {"1": {"holds": "Two chords (G and C), a steady pulse, and the first single notes of Blooming Heather.", "why": "Everything in traditional music sits on a steady beat. Dancers and other players notice a wobbly beat before a wrong note.", "builds": "Backing a whole tune without stopping."}, "2": {"holds": "Adds D and D7, the third chord behind most of the songbook, and starts the boom-chuck.", "why": "Boom-chuck is the core sound of bluegrass and Ottawa Valley backing.", "builds": "Backing a real reel next week."}, "3": {"holds": "Boom-chuck through Big John McNeil with a capo, keeping track of the A and B parts.", "why": "It's your first real dance tune, and as a dancer you can judge whether it feels danceable.", "builds": "Steady backing for any 3-chord reel."}, "4": {"holds": "Two notes per beat with strict down-up picking, on I'll Tell Me Ma. Monthly check on Saturday.", "why": "Down-up picking is the engine of every fiddle-tune melody.", "builds": "Your first reel melodies in weeks 12–16."}, "5": {"holds": "Alternating bass: the bass note switches strings each time. Country Bluegrass Jam in G.", "why": "It makes backing sound fuller and moving. You also practise keeping going after a mistake.", "builds": "Walk-ups (week 14) and fills (week 25)."}, "6": {"holds": "A minor chord (Am) and Farewell to Nova Scotia, sung while you strum.", "why": "Minor keys give the darker sound of many Celtic tunes. Singing shows your hands can run on autopilot.", "builds": "Backing singers and minor-key tunes."}, "7": {"holds": "D, A and A7 chords without a capo. Playing the same tune in two chord families.", "why": "Most fiddle tunes are in D, and open D chords sound fuller than capo shapes.", "builds": "Soldier's Joy and Saint Anne's in the next quarter."}, "8": {"holds": "No new tune. Fix your weakest spot, build stamina on the ten-part Mason's Apron, and run monthly check #2.", "why": "Skills stick when you come back to them after a gap.", "builds": "The end-of-quarter check in week 13."}, "9": {"holds": "Waltz time (bass–strum–strum), a faster backing on Rubber Dolly, and a key change.", "why": "Waltzes are in every dance. Speed comes from relaxed control, not effort.", "builds": "The country waltz in week 22."}, "10": {"holds": "Jig time: two beats per bar, each split in three. Jig picking (down-up-down).", "why": "Jigs are about half of Irish session music, and they need their own picking pattern.", "builds": "Complete jig melodies in weeks 11 and 19."}, "11": {"holds": "The whole Cock of the North melody, plus backing for The Irish Washerwoman.", "why": "This is your first complete fiddle-tune melody.", "builds": "The Irish Washerwoman melody in week 18."}, "12": {"holds": "Non-stop down-up picking on Spootiskerry, with a slow play-along track.", "why": "Reels are the most common tune type in the book, and this is their basic motion.", "builds": "Full reels through the next quarter."}, "13": {"holds": "Nothing new. Record a short set and do the end-of-quarter check.", "why": "It shows what has really stuck, so the next quarter fits you.", "builds": "Flatpicking and jam backing in Q2."}, "14": {"holds": "All of Spootiskerry, and walk-ups: single bass notes that climb into the next chord.", "why": "Walk-ups are the classic bluegrass way to join chords.", "builds": "Fills and solo breaks later in the year."}, "15": {"holds": "Soldier's Joy, first part: the pick crosses between neighbouring strings on almost every note.", "why": "String crossing is the main technical hurdle in fiddle tunes.", "builds": "Saint Anne's Reel and faster reels."}, "16": {"holds": "All of Soldier's Joy, switching between melody and rhythm.", "why": "In a jam you change roles on the spot.", "builds": "Your own solo break in week 44."}, "17": {"holds": "John Ryan's Polka: two chord changes per bar. Monthly check.", "why": "It's the most common first tune at Irish sessions.", "builds": "Joining a slow session."}, "18": {"holds": "The Irish Washerwoman melody: rocking across strings and one string skip.", "why": "Jigs move across strings constantly. Clean crossings make them sound smooth.", "builds": "The full jig next week."}, "19": {"holds": "All of The Irish Washerwoman, then two jigs back to back as a set.", "why": "Sessions play tunes in sets of two or three.", "builds": "Session sets in week 47."}, "20": {"holds": "Temperance Reel, which starts with a triplet: three quick notes leading in.", "why": "Triplets are a common Celtic decoration.", "builds": "Ornaments in Q3."}, "21": {"holds": "No new tune. Fix weak spots and back Father Kelly's with its slow recording. Monthly check.", "why": "Spaced review keeps older tunes from fading.", "builds": "The end-of-quarter check in week 26."}, "22": {"holds": "Tennessee Waltz: a chain of seventh chords, each pulling into the next.", "why": "That pull is the core sound of country music.", "builds": "Richer harmony in Danny Boy."}, "23": {"holds": "Saint Anne's Reel, first part: chord notes picked one at a time across three strings (arpeggios).", "why": "It's a standard in bluegrass, Celtic and French-Canadian sessions alike.", "builds": "The full guitar arrangement in week 49."}, "24": {"holds": "Saint Anne's Reel on the high strings, plus backing minor jigs.", "why": "This finishes your first big session standard.", "builds": "Celtic minor-key backing in Q3."}, "25": {"holds": "Hammer-ons, pull-offs and slides inside your rhythm, and a practice jam.", "why": "Fills make rhythm guitar sound like bluegrass.", "builds": "Your first break."}, "26": {"holds": "Nothing new. End-of-quarter check and your first outside feedback.", "why": "Another ear catches what you can't hear yourself.", "builds": "Celtic work in Q3."}, "27": {"holds": "Swallowtail Jig in E Dorian, and Irish-style strumming instead of boom-chuck.", "why": "Irish sessions use a different backing style from bluegrass.", "builds": "Session-ready Irish backing."}, "28": {"holds": "All of Swallowtail, plus copying 2-bar phrases by ear.", "why": "Traditional music is passed on by ear, not paper.", "builds": "Learning a whole tune by ear next week."}, "29": {"holds": "The Tarbolton, learned mainly from a recording.", "why": "You already hear these tunes as a dancer. Now your hands follow your ears.", "builds": "Picking up new session tunes on your own."}, "30": {"holds": "The Frost Is All Over, a D jig. Monthly check.", "why": "It's a classic session jig with long notes ready for decoration.", "builds": "Ornaments next week."}, "31": {"holds": "Guitar versions of fiddle ornaments: hammer-ons and slides on long notes.", "why": "They give the Celtic character, but they're seasoning, so the beat comes first.", "builds": "Ornamented jigs and reels."}, "32": {"holds": "Cuckoo's Nest: hornpipe swing (long-short) and the C chord in a D tune.", "why": "Hornpipes have their own lilt, which your feet know.", "builds": "Fisher's Hornpipe next week."}, "33": {"holds": "Fisher's Hornpipe: chord changes every two beats, and triplet lead-ins.", "why": "It's a bluegrass and old-time staple.", "builds": "A hornpipe set."}, "34": {"holds": "Growling Old Man: a repeated figure around an open string, and hearing two modes. Monthly check.", "why": "Modes explain why Celtic tunes sound between major and minor.", "builds": "Choosing chords by ear."}, "35": {"holds": "Fiddle Fingers melody, built from chord shapes. A first try at fingerstyle.", "why": "If you see melodies inside chord shapes, solos get much easier.", "builds": "Breaks and the bossa module."}, "36": {"holds": "Bonnie Kate: moving your hand up the neck for the high notes.", "why": "Many tunes go higher than the first frets reach.", "builds": "Upper-register tunes and arrangements."}, "37": {"holds": "Dropped D: tune the low string down to D and back D tunes with a drone.", "why": "It's the classic Celtic guitar sound.", "builds": "DADGAD tuning in year 2."}, "38": {"holds": "The Parting Glass: the F chord and bars of uneven length.", "why": "Singers stretch phrases, and the guitar has to follow.", "builds": "Accompanying songs anywhere."}, "39": {"holds": "Nothing new. End-of-quarter check and a visit to a real session.", "why": "Playing with people is the goal of the whole year.", "builds": "Putting it all together in Q4."}, "40": {"holds": "Maple Sugar: dotted long-short rhythm and a part order to follow.", "why": "It's a Canadian dance staple you probably know from the floor.", "builds": "Dance sets."}, "41": {"holds": "Maple Sugar's last parts, including a key change.", "why": "This finishes a three-part dance tune.", "builds": "Longer tunes and medleys."}, "42": {"holds": "Bossa nova: your thumb keeps a steady bass while your fingers play off the beat.", "why": "Keeping the hands independent sharpens every style.", "builds": "A full bossa section next week."}, "43": {"holds": "More bossa (Água de Beber), plus a monthly check.", "why": "It completes your secondary-interest strand for year 1.", "builds": "More Latin in year 2 if you want it."}, "44": {"holds": "Your own variation of Soldier's Joy: your first break.", "why": "In bluegrass jams everyone takes a solo turn.", "builds": "Improvising."}, "45": {"holds": "Crosspicking: a rolling pick pattern across three strings.", "why": "It's a signature bluegrass guitar sound.", "builds": "Fuller backing and breaks."}, "46": {"holds": "Devil's Dream as a fast string-crossing workout.", "why": "It's the hardest crossing pattern in the book, in small doses.", "builds": "Faster, cleaner fiddle tunes."}, "47": {"holds": "Playing whole sets as at a session. Monthly check.", "why": "Real sessions run tune into tune without stopping.", "builds": "Live playing."}, "48": {"holds": "Danny Boy: a slow air played with feeling.", "why": "Expression, not speed, makes people listen.", "builds": "Musical-level playing."}, "49": {"holds": "The first part of a real bluegrass guitar arrangement of Saint Anne's Reel.", "why": "It shows where your fiddle-tune skills lead.", "builds": "Year-2 arrangements."}, "50": {"holds": "Learn a whole new tune by ear in one week.", "why": "This is the skill that keeps your repertoire growing without a teacher.", "builds": "Independence."}, "51": {"holds": "Prepare and perform a short set for, or with, other people.", "why": "Playing under a little pressure shows what you really own.", "builds": "The final check."}, "52": {"holds": "Final check, then plan year 2 from your own data.", "why": "The plan should fit how you actually learn.", "builds": "Version 2.0 of the curriculum."}}, "days": {"Mon": "Play this week's tune once, cold, and record it. It isn't a test you can fail: it shows exactly what to work on, so you don't have to guess.", "Tue": "Loop the one weak spot from Monday, slowly, until it's clean five times running. Fixing a small piece is faster than replaying the whole tune.", "Wed": "Same fix, then try it somewhere else (another bar, tempo or tune). That proves you learned the movement, not just one spot.", "Thu": "Put the fixed piece back into the whole tune, with the backing playing.", "Fri": "Play as if with other people: backing track on, swap roles, keep going through mistakes. Real music doesn't stop.", "Sat": "Revisit older tunes and train your ear. Old tunes fade unless you play them; ear skills let you learn without TAB.", "Sun": "Play this week's targets once, with no warm-up. If it works cold, you've really learned it. Then decide: move on, stay, or step back."}, "special": {"diagnostic": "Today is a one-off check of where you're starting: a few short tasks, recorded. Nothing to pass or fail. It sets your starting point.", "monthly": "Today is a monthly check: cold run-throughs, a quick score in ten areas, and three older tunes. It shows what to focus on next month."}, "glossary": [{"m": ["pulse"], "t": "Pulse", "d": "The steady beat you'd tap your foot or step to. A pulse check means strumming (or strumming muted strings) along with the click and staying exactly with it."}, {"m": ["click", "metronome"], "t": "Click", "d": "The Backing Guitar page's tick on every beat. Switch it on with the Metronome toggle."}, {"m": ["muted"], "t": "Muted strum", "d": "Rest your fretting hand lightly on the strings so a strum makes a 'chk' instead of a chord. You hear only the rhythm."}, {"m": ["boom-chuck", "boom-chick"], "t": "Boom-chuck", "d": "A bass note on the beat ('boom'), then a strum of the higher strings ('chuck'). The basic bluegrass and old-time backing."}, {"m": ["alternating bass", "alternate bass", "alternation"], "t": "Alternating bass", "d": "The 'boom' switches between two strings each time, so the bass moves instead of repeating."}, {"m": ["walk-up", "walk "], "t": "Walk-up", "d": "A few single bass notes that climb into the next chord."}, {"m": ["capo"], "t": "Capo", "d": "A clamp across the strings at one fret. Easy chord shapes then sound in a higher key."}, {"m": ["one-minute", "changes/min", "per minute"], "t": "One-minute changes", "d": "Switch between two chords as many times as you cleanly can in 60 seconds, and count. The number is your progress."}, {"m": ["anchor"], "t": "Anchor finger", "d": "A finger that stays on the same string or fret while you change chords, guiding the others."}, {"m": ["alternate picking", "d-u", "down-up"], "t": "Alternate picking", "d": "Pick down, then up, strictly in turn. Even when notes repeat."}, {"m": ["eighth"], "t": "Eighth notes", "d": "Two notes per beat."}, {"m": ["jig picking", "d-u-d"], "t": "Jig picking", "d": "A jig beat splits in three. Pick down-up-down for each group of three."}, {"m": ["6/8", "dotted quarter", "dotted-quarter"], "t": "6/8 (jig time)", "d": "Two beats per bar, each split in three: ONE-two-three FOUR-five-six. Jig tempos count the big beats."}, {"m": ["3/4", "waltz"], "t": "3/4 (waltz time)", "d": "Three beats per bar: BOOM-chuck-chuck."}, {"m": ["polka", "2/4"], "t": "Polka (2/4)", "d": "Two quick beats per bar, with a punchy off-beat."}, {"m": ["aabb", " a part", "b part", "a and b", "form "], "t": "Parts and form", "d": "Fiddle tunes come in parts, usually 8 bars each. AABB means the A part twice, then the B part twice."}, {"m": ["pickup"], "t": "Pickup", "d": "Notes before the first full bar that lead into the tune."}, {"m": ["lilt"], "t": "Lilting", "d": "Singing a tune to nonsense syllables ('diddly-dee'), the way dancers carry tunes in their heads."}, {"m": ["crossing", "cross "], "t": "String crossing", "d": "Moving the pick from one string to another in the middle of a melody."}, {"m": ["skip"], "t": "String skip", "d": "Jumping the pick over a string to reach the next one."}, {"m": ["arpeggio"], "t": "Arpeggio", "d": "The notes of a chord played one at a time."}, {"m": ["reliable tempo"], "t": "Reliable tempo", "d": "The fastest speed at which you can play it cleanly twice in a row. Not your best-ever single attempt."}, {"m": ["tempo ratio"], "t": "Tempo ratio", "d": "Your reliable tempo divided by real session speed. 0.5 means half session speed."}, {"m": ["cold"], "t": "Cold", "d": "Without warming up on that tune first. It shows what you really remember."}, {"m": ["baseline"], "t": "Baseline", "d": "A first recording you compare against later."}, {"m": ["bottleneck"], "t": "Bottleneck", "d": "The one spot that's holding the whole tune back. You fix that first."}, {"m": ["code the errors", "error code", "coded error"], "t": "Error codes", "d": "Label each mistake: L left hand, P pick direction, X wrong string, T timing, M memory, C late chord change."}, {"m": ["first position"], "t": "First position", "d": "Your fretting hand near the end of the neck, covering frets 1–4."}, {"m": ["position", "shift"], "t": "Position shift", "d": "Moving your whole hand up or down the neck to reach other notes."}, {"m": ["hammer"], "t": "Hammer-on", "d": "Sound a second note by tapping a fretting finger down, with no pick stroke."}, {"m": ["pull-off", "pull "], "t": "Pull-off", "d": "Sound a lower note by flicking a fretting finger off the string."}, {"m": ["slide"], "t": "Slide", "d": "Move a fretted finger along the string to the next note while it rings."}, {"m": ["triplet"], "t": "Triplet", "d": "Three quick notes in the time of two."}, {"m": ["roll", "ornament", "cut "], "t": "Ornament", "d": "A quick decoration around a note (rolls and cuts on fiddle). On guitar: hammer-ons, pull-offs and slides."}, {"m": ["swing", "swung", "hornpipe"], "t": "Swing", "d": "Playing pairs of notes long-short instead of even. That lilt is what makes a hornpipe."}, {"m": ["dorian", "mixolydian", "modal", "modes"], "t": "Mode", "d": "A scale flavour between major and minor. Dorian sounds minor but brighter; Mixolydian sounds major with a lowered 7th note."}, {"m": ["drone"], "t": "Drone", "d": "A note left ringing under the melody, like bagpipes."}, {"m": ["dropped d", "drop d"], "t": "Dropped D", "d": "Tune the lowest string down from E to D for a deep D drone."}, {"m": ["a5", "power chord"], "t": "Power chord (A5)", "d": "A two-note chord (root and fifth). An easy stand-in for a full chord."}, {"m": ["d7", "a7", "e7", "b7", "g7", "seventh", "7th"], "t": "Seventh chord", "d": "A chord with one extra note that pulls toward the next chord. Written D7, A7 and so on."}, {"m": ["1 / 4 / 5", "1, 4, 5", "1–4–5", "nashville", "chord number"], "t": "Chord numbers", "d": "Chords named by their place in the key: 1 is home, and 4 and 5 are the other main chords. In G, 1 = G, 4 = C, 5 = D."}, {"m": ["tab ", "tab.", "tab,"], "t": "TAB", "d": "Guitar notation: six lines for the strings, with numbers for frets."}, {"m": ["survival", "solid", "musical"], "t": "Survival, solid, musical", "d": "Survival: you get through it. Solid: reliable and in time. Musical: it also sounds good."}, {"m": ["dancer test", "danceable"], "t": "Dancer test", "d": "Would you happily dance to your recording? As a dancer, you're the expert judge."}, {"m": ["road map"], "t": "Road map", "d": "The order the parts are played in, e.g. AABBAACC."}, {"m": ["retention"], "t": "Retention check", "d": "Playing an older tune cold to make sure it hasn't faded."}, {"m": ["set ", "sets"], "t": "Set", "d": "Two or three tunes played back to back without stopping, as at a session."}, {"m": ["break ", "break.", "breaks"], "t": "Break", "d": "Your solo turn on the melody in a jam."}, {"m": ["crosspick"], "t": "Crosspicking", "d": "A rolling pick pattern across three strings that sounds like banjo rolls."}, {"m": ["bossa", "syncopat"], "t": "Syncopation", "d": "Accents that land between the beats, as in bossa nova."}, {"m": ["fingerstyle", "thumb"], "t": "Fingerstyle", "d": "Playing with thumb and fingers instead of a pick. The thumb usually keeps the bass."}, {"m": ["gate"], "t": "Gate", "d": "This week's pass criteria. Pass them cold on Sunday to move on."}, {"m": ["blocked"], "t": "Blocked practice", "d": "Repeating one small thing in a loop until it's clean, before mixing it into the tune."}, {"m": ["chunk"], "t": "Chunking", "d": "Learning a tune in small pieces (2 bars, then 4) and joining them."}, {"m": ["backing"], "t": "Backing", "d": "Playing chords and rhythm under someone else's melody."}]}}</script>
+<script>
+(function(){
+"use strict";
+const PLAN = JSON.parse(document.getElementById("plan").textContent);
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const DAYNAME = {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
+const DAYFN = {Mon:"Baseline",Tue:"Concentrated correction",Wed:"Correction + variation",Thu:"Integrate",Fri:"Simulated ensemble",Sat:"Repertoire + ear",Sun:"Cold test and decision"};
+const LEN = {15:[2,6,4,2,1],30:[4,10,8,4,4],45:[5,14,12,7,7],60:[7,18,15,10,10]};
+const SLOTS = [{k:"Calibrate",kind:"DP"},{k:"Bottleneck",kind:"DP"},{k:"Integrate",kind:"INT"},{k:"Ear or review",kind:"DP"},{k:"Play for fun",kind:"JOY"}];
+const KINDNAME = {DP:"Deliberate",INT:"Integrate",JOY:"Enjoy"};
+const CONSOL = [8,13,21,26,34,39,47,52];
+const TARGET = {Reel:200,Breakdown:200,Hornpipe:150,Jig:110,Polka:130,Waltz:120,March:100,Jam:140};
+const CODES = {L:"Left hand",P:"Pick direction",X:"String crossing",T:"Timing",M:"Memory",C:"Chord change"};
+const FIX = {L:"a slow placement drill with anchor fingers",P:"saying the pick directions aloud, with a mirror check",X:"two-string loops with a smaller picking motion",T:"the click on beats 2 and 4 only, counting aloud",M:"chunking the passage and lilting it before playing",C:"one-minute changes, moving on the last beat of the bar"};
+const LADDER = [1,7,28,84];
+const PAGE = "https://olv02.github.io/Bronson-Book/";
+const DOCS = "https://github.com/OLv02/Bronson-Book/blob/main/docs/curriculum/";
+
+const S = { week:1, pday:null, len:30, weekStartedTs:null, viewWeek:null, day:null,
+  doneP:new Set(), doneV:new Set(), alt:null, chooser:false, browsed:false, placeMsg:"", stateLoaded:false,
+  sessions:[], tunes:{}, db:null, live:false, canWrite:false, loadNote:"", saveNote:"", saveOk:true,
+  code:"", testLevel:"", decision:"" };
+
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const lw = parseInt(lsGet("ps-week"),10); if(lw>=1&&lw<=52) S.week = lw;
+const ll = parseInt(lsGet("ps-len"),10); if(LEN[ll]) S.len = ll;
+
+const todayIdx = (new Date().getDay()+6)%7;
+const ld = lsGet("ps-day");
+S.pday = DAYS.includes(ld) ? ld : "Mon";
+S.day = S.pday;
+function isoDate(d){d=d||new Date();const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function addDays(iso,n){const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return isoDate(d)}
+function W(n){return PLAN.weeks[n-1]}
+function daysBetween(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)}
+
+/* ---------- your place ----------
+   The place is the next step in the plan (week + day). It moves only when you mark a step done
+   (or log a Sunday decision). Practising something else, or stopping early, leaves it where it is. */
+const DAYNUM={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7};
+function placeLabel(wk,d){return "Week "+wk+", "+DAYNAME[d]}
+function atPlace(){return !S.viewWeek && S.day===S.pday && !S.alt}
+function doneSet(){return atPlace()?S.doneP:S.doneV}
+function nextPlace(){const i=DAYS.indexOf(S.pday); return i<6?{week:S.week,day:DAYS[i+1]}:{week:Math.min(52,S.week+1),day:"Mon"}}
+function markSlot(i,on){const set=doneSet(); if(on) set.add(i); else set.delete(i); if(set===S.doneP) saveState();}
+function goPlace(){S.viewWeek=null;S.day=S.pday;S.alt=null;S.chooser=false;S.browsed=false;S.doneV.clear();stopTimer();}
+const ALTNAME={review:"Review older tunes",free:"Free play or jam",other:"Something else"};
+function didObj(w){return S.alt?{kind:S.alt.kind,text:S.alt.text||""}:{kind:"plan",week:w.n,day:S.day}}
+function didLabel(d){ if(!d) return ""; if(d.kind==="plan") return placeLabel(d.week,d.day); return d.kind==="other"&&d.text?d.text:(ALTNAME[d.kind]||"Something else"); }
+function tune(id){return PLAN.tunes[id]||{t:"Tune "+id,ty:""}}
+function tuneLabel(id){return "#"+id+" "+tune(id).t}
+
+function el(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(attrs) for(const k in attrs){const v=attrs[k]; if(v==null||v===false) continue;
+    if(k==="class") e.className=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else if(k==="text") e.textContent=v; else e.setAttribute(k,v===true?"":v);}
+  for(const c of kids.flat()){ if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(String(c))); }
+  return e;
+}
+function splitList(s){return (s||"").split(/;\s+/).map(x=>x.trim()).filter(Boolean)}
+
+/* ---------- derived ---------- */
+function practiceSessions(){return S.sessions.filter(s=>s.kind!=="test")}
+function lastFix(){for(const s of practiceSessions()){ if(s.nextFix) return s; } return null}
+function dueTunes(){const t=isoDate();return Object.values(S.tunes).filter(x=>x.nextDue&&x.nextDue<=t).sort((a,b)=>a.nextDue<b.nextDue?-1:1)}
+function latestTempo(id){for(const s of S.sessions){ if(s.tuneId===id&&s.tempo) return s.tempo; } return null}
+function weekTunes(w){return [...new Set([...(w.primaryIds||[]),...(w.supportIds||[])])]}
+function assessKind(w){ if(/Quarterly assessment/.test(w.title)) return "quarterly"; if(/Monthly check/.test(w.title)) return "monthly"; return null }
+
+function slotTexts(w,day){
+  const daily = PLAN.daily[w.n] && PLAN.daily[w.n].days[day];
+  if(daily){ if(daily.length===1) return {special:daily[0]}; if(daily.length>=5) return {slots:daily.slice(0,5)}; }
+  if(day==="Sun") return {special:null};
+  const dp = splitList(w.dp);
+  const prim = w.primary||"this week's review repertoire";
+  const fix = lastFix();
+  const s1 = "60 seconds of pulse with the page click, then "+(dp[0]?dp[0].charAt(0).toLowerCase()+dp[0].slice(1):"the week's chord-change or picking drill")+".";
+  let s2;
+  if(day==="Mon") s2 = "Baseline: play "+prim.replace(/\.$/,"")+" once, cold, and record it. Code the errors. The most common code becomes this week's bottleneck.";
+  else {
+    const rest = dp.length>1?dp.slice(1):dp;
+    s2 = (fix?"Carry-over fix first: "+fix.nextFix+". Then ":"")+(rest.join("; ")||"the week's drill")+".";
+    if(day==="Tue") s2 += " Blocked: loop the isolated notes until 5 clean in a row.";
+    if(day==="Wed") s2 += " Then move the same figure to another bar, tempo or tune.";
+  }
+  let s3;
+  if(day==="Fri") s3 = "Simulated ensemble: "+(w.application||prim)+" Then stop once on purpose and come back in on the next downbeat.";
+  else if(day==="Thu") s3 = "Whole tune with the backing at your reliable tempo: "+prim;
+  else if(day==="Sat") s3 = "Repertoire, cold: "+prim+" Then: "+(w.review||"older tunes");
+  else s3 = prim+" Work in 2-bar chunks, then a section, then the whole tune with the backing.";
+  const ear = (["Tue","Thu","Sat"].includes(day));
+  let s4;
+  if(ear){
+    const nxt = W(Math.min(52,w.n+1));
+    if(day==="Sat" && nxt.primaryIds && nxt.primaryIds.length) s4 = "Sound before symbol: listen to and lilt next week's tune, "+tuneLabel(nxt.primaryIds[0])+", before you ever see its TAB.";
+    else if(w.n<=13) s4 = "Hearing changes: page melody on, guitar off. Call the chord number (1, 4, 5) at each bar before it arrives.";
+    else if(w.n<=26) s4 = "Phrase copying: loop 2 bars of a tune on the page and play them back without looking at the TAB.";
+    else s4 = "Learning from recordings: take 2 bars of a recording at 0.75×. Sing them, find them, play them, then check the sheet.";
+  } else s4 = "REVIEW";
+  const sup = (w.supportIds||[]).length ? "Try "+w.supporting.replace(/\.$/,"")+", or anything you like." : "Anything you like, at any speed. No logging, no judging.";
+  return {slots:[s1,s2,s3,s4,sup], ear};
+}
+
+/* ---------- db ---------- */
+let wq = Promise.resolve();
+function queueWrite(fn){ wq = wq.then(fn).then(()=>{S.saveOk=true},e=>{S.saveOk=false;S.saveNote="Couldn't save: "+((e&&e.message)||"the log is unreachable")+". Try again in a moment."; render();}); return wq; }
+function saveState(){
+  lsSet("ps-week",String(S.week)); lsSet("ps-len",String(S.len)); lsSet("ps-day",S.pday);
+  if(!S.db||!S.canWrite) return;
+  const body={week:S.week,len:S.len,weekStartedTs:S.weekStartedTs||Date.now(),day:S.pday,doneSlots:[...S.doneP].sort(),
+    alt:S.alt?{date:isoDate(),kind:S.alt.kind,text:S.alt.text||""}:null};
+  queueWrite(()=>S.db.doc("state/current").set(body));
+}
+function setPlace(wk,day){ wk=Math.max(1,Math.min(52,wk)); if(wk!==S.week){S.week=wk;S.weekStartedTs=Date.now();} S.pday=day; S.doneP.clear(); goPlace(); saveState(); render(); }
+function setWeek(n){ setPlace(n,"Mon"); }
+
+async function initDb(){
+  const c = window.claude;
+  if(!c||typeof c.use!=="function"){ S.loadNote="Your practice log saves only when this page is opened in Claude. The plan still works here."; render(); return; }
+  let db=null,user=null;
+  try{ [db,user] = await Promise.all([c.use("db"),c.use("user")]); }catch(e){}
+  if(!db){ S.loadNote="Your practice log isn't available in this view. The plan still works."; render(); return; }
+  S.db=db;
+  let owner=null; try{ owner = user ? await user.isOwner() : null }catch(e){}
+  S.canWrite = owner!==false;
+  if(owner===false) S.loadNote="This is someone else's practice log. You can read the plan but not log sessions.";
+  const timer=setTimeout(()=>{ if(!S.live){S.loadNote="Can't reach your practice log yet. You can still practise from the plan."; render();}},10000);
+  const ok=()=>{ if(!S.live){S.live=true;clearTimeout(timer); if(S.loadNote.startsWith("Can't reach")) S.loadNote="";} };
+  const fail=e=>{clearTimeout(timer); S.loadNote="The practice log stopped responding. Reload the page to reconnect."; render();};
+  db.doc("state/current").onSnapshot(snap=>{
+    if(!snap.metadata.fromCache) ok();
+    if(snap.exists){const d=snap.data(); if(d.week>=1&&d.week<=52) S.week=d.week; if(LEN[d.len]) S.len=d.len; S.weekStartedTs=d.weekStartedTs||null;
+      S.pday=DAYS.includes(d.day)?d.day:"Mon";
+      if(!S.browsed&&!S.viewWeek) S.day=S.pday;
+      S.doneP=new Set((d.doneSlots||[]).filter(Number.isInteger));
+      if(!S.stateLoaded&&d.alt&&d.alt.date===isoDate()&&ALTNAME[d.alt.kind]) S.alt={kind:d.alt.kind,text:d.alt.text||""};
+      lsSet("ps-week",String(S.week)); lsSet("ps-day",S.pday);}
+    S.stateLoaded=true;
+    render();
+  },fail);
+  db.collection("sessions").orderBy("ts","desc").limit(60).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache) ok();
+    S.sessions = snap.docs.map(d=>Object.assign({_id:d.id},d.data())); render();
+  },fail);
+  db.collection("tunes").onSnapshot(snap=>{
+    const m={}; snap.docs.forEach(d=>{const x=d.data(); if(x&&x.id) m[x.id]=x;}); S.tunes=m; render();
+  },fail);
+}
+
+/* ---------- timer ---------- */
+const T={i:null,end:0,id:null,lock:null,ac:null};
+function beep(){ try{ const ac=T.ac; if(!ac) return; const now=ac.currentTime;
+  [0,0.22].forEach((off,i)=>{const o=ac.createOscillator(),g=ac.createGain(); o.frequency.value=i?880:660; g.gain.setValueAtTime(0.0001,now+off); g.gain.exponentialRampToValueAtTime(0.2,now+off+0.02); g.gain.exponentialRampToValueAtTime(0.0001,now+off+0.2); o.connect(g).connect(ac.destination); o.start(now+off); o.stop(now+off+0.22);}); }catch(e){} }
+function stopTimer(){ clearInterval(T.id); T.id=null; T.i=null; if(T.lock){T.lock.release().catch(()=>{});T.lock=null;} }
+function startTimer(i,min){
+  if(T.i===i){stopTimer();render();return}
+  stopTimer();
+  try{ T.ac = T.ac || new (window.AudioContext||window.webkitAudioContext)(); T.ac.resume&&T.ac.resume(); }catch(e){}
+  try{ navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>{T.lock=l}).catch(()=>{}); }catch(e){}
+  T.i=i; T.end=Date.now()+min*60000;
+  T.id=setInterval(()=>{ const left=T.end-Date.now(); const b=document.querySelector('[data-timer="'+i+'"]');
+    if(left<=0){ stopTimer(); markSlot(i,true); beep(); render(); return; }
+    if(b) b.textContent=fmt(left); },250);
+  render();
+}
+function fmt(ms){const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+/* ---------- render ---------- */
+function render(){
+  // Keep anything half-typed across re-renders (live log updates arrive while you type).
+  const keep={}; const act=document.activeElement&&document.activeElement.id;
+  if(!S.clear) document.querySelectorAll("input[id],select[id]").forEach(e=>{keep[e.id]=e.type==="checkbox"?e.checked:e.value;});
+  S.clear=false;
+  const vw = W(S.viewWeek||S.week);
+  renderHead(vw); renderBanners(vw); renderLeft(vw); renderRight(vw); renderFoot();
+  for(const id in keep){const e=document.getElementById(id); if(!e) continue; if(e.type==="checkbox") e.checked=keep[id]; else e.value=keep[id];}
+  if(act){const e=document.getElementById(act); if(e&&e.focus) e.focus();}
+}
+
+function renderHead(w){
+  const h=document.getElementById("head"); h.replaceChildren();
+  const left=el("div",null,
+    el("div",{class:"eyebrow"},"Bronson Book · Practice stand"),
+    el("h1",null,"Week "+w.n+" · "+w.title),
+    el("p",{class:"meta"},(w.quarter||"")+" · "+(w.phase||"")));
+  const right=el("div",{style:"display:grid;gap:6px;justify-items:start"},
+    el("div",{class:"dayfn"},DAYNAME[S.day]+": "+DAYFN[S.day]),
+    el("div",{class:"days",role:"group","aria-label":"Choose the practice day"},
+      DAYS.map((d,i)=>{const mine=d===S.pday&&(!S.viewWeek||S.viewWeek===S.week);
+        return el("button",{type:"button","aria-pressed":String(d===S.day),class:mine?"today":null,title:mine?"Your place":DAYNAME[d],
+        onclick:()=>{S.day=d;S.browsed=(d!==S.pday);if(S.alt&&S.browsed)S.alt=null;S.doneV.clear();stopTimer();render();}},d)})));
+  h.append(el("div",{class:"headtop"},left,right));
+  // year strip
+  const strip=el("div",{class:"strip","aria-label":"The 52-week year"});
+  for(let q=0;q<4;q++){
+    const row=el("div",{class:"row13"});
+    for(let k=1;k<=13;k++){
+      const n=q*13+k, wk=W(n);
+      const cls=["wk", n<S.week?"past":"", n===S.week?"cur":"", (S.viewWeek===n)?"view":"", assessKind(wk)?"assess":"", CONSOL.includes(n)?"consol":""].filter(Boolean).join(" ");
+      row.append(el("button",{type:"button",class:cls,title:"Week "+n+": "+wk.title,"aria-label":"Week "+n+": "+wk.title+(n===S.week?" (current)":""),
+        onclick:()=>{S.viewWeek=(n===S.week?null:n);if(S.viewWeek)S.alt=null;S.doneV.clear();stopTimer();render();}}));
+    }
+    strip.append(el("span",{class:"q"},"Q"+(q+1)),row);
+  }
+  h.append(strip, el("div",{class:"legend"},
+    el("span",null,el("i",{class:"sw",style:"background:var(--accent);border-color:var(--accent)"}),"Your place"),
+    el("span",null,el("i",{class:"sw",style:"background:var(--accent-soft);border-color:var(--accent-soft)"}),"Behind you"),
+    el("span",null,el("i",{class:"sw",style:"box-shadow:inset 0 -3px 0 var(--brass)"}),"Monthly or quarterly check"),
+    el("span",null,"• Consolidation week"),
+    el("span",null,"Tap a week to look ahead or back")));
+}
+
+function renderBanners(w){
+  const b=document.getElementById("banners"); b.replaceChildren();
+  if(S.viewWeek){
+    b.append(el("div",{class:"banner view"},el("span",null,"You're looking at week "+w.n+", "+DAYNAME[S.day]+". Your place is "+placeLabel(S.week,S.pday)+"."),
+      el("div",{class:"btns"},
+        el("button",{type:"button",class:"btn",onclick:()=>{goPlace();render();}},"Back to my place"),
+        S.canWrite||!S.db?el("button",{type:"button",class:"btn",onclick:()=>setPlace(w.n,S.day)},"Move my place here"):null)));
+  } else if(S.day!==S.pday){
+    b.append(el("div",{class:"banner view"},el("span",null,"You're looking at "+DAYNAME[S.day]+". Your place is "+DAYNAME[S.pday]+"."),
+      el("div",{class:"btns"},
+        el("button",{type:"button",class:"btn",onclick:()=>{goPlace();render();}},"Back to my place"),
+        S.canWrite||!S.db?el("button",{type:"button",class:"btn",onclick:()=>setPlace(S.week,S.day)},"Move my place here"):null)));
+  }
+  const a=assessKind(w);
+  if(a==="monthly") b.append(el("div",{class:"banner brass"},el("span",null,"Monthly check this week. Set aside about 40 minutes, usually on Saturday: cold runs, the 10 scored dimensions, 3 random older tunes.")));
+  if(a==="quarterly") b.append(el("div",{class:"banner brass"},el("span",null,"Quarterly assessment this week: about 90 minutes over 1–2 days. Record a full set, test every core tune cold, then plan the next quarter.")));
+  else if(CONSOL.includes(w.n)) b.append(el("div",{class:"banner brass"},el("span",null,"Consolidation week. No new tunes: spend the bottleneck time on the weakest items in your log.")));
+  if(S.loadNote) b.append(el("div",{class:"banner view"},el("span",{class:"small"},S.loadNote)));
+}
+
+function renderLeft(w){
+  const L=document.getElementById("left"); L.replaceChildren();
+  const plan=slotTexts(w,S.day);
+  const fix=lastFix();
+  L.append(renderPrep(w,plan));
+  // Start here
+  const start=el("section",{class:"card start","aria-labelledby":"start-h"},el("h2",{id:"start-h"},atPlace()?"Today's suggestion":"Today"),
+    el("p",{class:"eyebrow"},"Your place · "+placeLabel(S.week,S.pday)+" · session "+DAYNUM[S.pday]+" of 7"));
+  if(S.day==="Sun"){
+    start.append(el("p",{class:"big"},"Cold test: no warm-up on this week's targets."),
+      el("p",null,"Play each target once, record it, and score it against the gate on the right. Then log the result and decide: advance, stay, or step back."));
+  } else if(plan.special){
+    start.append(el("p",{class:"big"},plan.special));
+  } else if(S.day==="Mon"){
+    start.append(el("p",{class:"big"},"Record a cold baseline of this week's tune before you practise it."),
+      el("p",{class:"muted"},"Code the errors you hear (L, P, X, T, M, C). The most common one is this week's bottleneck."));
+  } else if(fix){
+    start.append(el("p",{class:"eyebrow"},"Carried over from "+fix.date+(fix.code?" · "+fix.code+" "+(CODES[fix.code]||""):"")),
+      el("p",{class:"big"},fix.nextFix));
+  } else {
+    const d=splitList(w.dp)[0]||w.objective;
+    start.append(el("p",{class:"big"},d),el("p",{class:"muted small"},"When you log today's session, write one next fix. It will appear here tomorrow."));
+  }
+  start.append(renderPlaceActions());
+  L.append(start);
+
+  if(S.alt){ L.append(renderAlt(w)); return; }
+  // Today's session
+  if(S.day==="Sun"){ L.append(renderSunday(w)); return; }
+  if(plan.special){ return; }
+  const mins=LEN[S.len];
+  const sec=el("section",{class:"card","aria-labelledby":"plan-h"});
+  sec.append(el("div",{class:"planhead"},el("h2",{id:"plan-h"},"Today's session"),
+    el("div",{class:"seg",role:"group","aria-label":"Session length in minutes"},
+      [15,30,45,60].map(n=>el("button",{type:"button","aria-pressed":String(n===S.len),onclick:()=>{S.len=n;stopTimer();saveState();render();}},n+" min")))));
+  sec.append(el("div",{class:"bar","aria-hidden":"true"},mins.map((m,i)=>el("i",{class:"k-"+SLOTS[i].kind,style:"flex:"+m}))));
+  if(S.len===15) sec.append(el("p",{class:"note"},"At 15 minutes, slots 1–3 matter most. Take two calendar weeks for each curriculum week."));
+  const ul=el("ol",{class:"slots"});
+  plan.slots.forEach((txt,i)=>{
+    const run=T.i===i;
+    const body=el("div",{class:"body"},el("h3",null,SLOTS[i].k));
+    if(txt==="REVIEW") body.append(renderReview(w)); else body.append(el("p",null,txt));
+    if(i===2){
+      const ids=w.primaryIds||[];
+      if(ids.length) body.append(el("div",{class:"chips"},ids.map(id=>el("a",{class:"chip tune",href:PAGE+"#tune-"+id,target:"_blank",rel:"noopener",
+          title:"Open "+tuneLabel(id)+" on the Backing Guitar page"},tuneLabel(id)+" ↗"))),
+        el("p",{class:"note"},"Each tune opens on the Backing Guitar page, ready to play."));
+      body.append(el("p",{class:"note"},"Keep a rhythm part in every session, even on melody weeks."));
+    }
+    const isDone=doneSet().has(i);
+    const t=el("div",{class:"t"},el("span",{class:"mins num"},mins[i]+"′"),el("span",{class:"kind k-"+SLOTS[i].kind},KINDNAME[SLOTS[i].kind]),
+      isDone?el("button",{type:"button",class:"linkish done",title:"Tap to mark not done","aria-label":SLOTS[i].k+" done. Tap to mark not done.",onclick:()=>{markSlot(i,false);render();}},"Done ✓"):
+      el("button",{type:"button",class:"timer"+(run?" run":""),"data-timer":String(i),"aria-label":(run?"Stop":"Start")+" the "+mins[i]+"-minute timer for "+SLOTS[i].k,
+        onclick:()=>startTimer(i,mins[i])},run?fmt(T.end-Date.now()):"▶ Start"),
+      isDone?null:el("button",{type:"button",class:"linkish","aria-label":"Mark "+SLOTS[i].k+" done",onclick:()=>{if(T.i===i)stopTimer();markSlot(i,true);render();}},"Mark done"));
+    ul.append(el("li",{class:"slot"+(run?" active":"")},t,body));
+  });
+  sec.append(ul);
+  L.append(sec);
+}
+
+function firstUndone(){const pl=slotTexts(W(S.week),S.pday); if(!pl.slots) return -1; for(let i=0;i<5;i++) if(!S.doneP.has(i)) return i; return -1;}
+function renderPlaceActions(){
+  const box=el("div",{class:"place"});
+  const here=atPlace();
+  const pl=slotTexts(W(S.week),S.pday);
+  const last=S.sessions[0];
+  if(last&&last.date){const gap=daysBetween(last.date,isoDate());
+    if(gap>=2) box.append(el("p",{class:"small"},"Your last session was "+gap+" days ago. Your place waited for you: carry on from here, there's nothing to catch up."));}
+  if(pl.slots&&S.doneP.size&&S.doneP.size<5){const k=firstUndone();
+    if(k>=0) box.append(el("p",{class:"small"},"You stopped partway: "+S.doneP.size+" of 5 parts done. Pick up at "+SLOTS[k].k+"."));}
+  if(S.alt) box.append(el("p",{class:"small"},el("span",{class:"tag"},"Today instead: "+didLabel(S.alt)+". "),"Your place stays at "+placeLabel(S.week,S.pday)+" and comes back next time."));
+  else if(!here) box.append(el("p",{class:"small"},el("span",{class:"tag"},"Something different today: "+placeLabel(w0().n,S.day)+". "),"Your place stays at "+placeLabel(S.week,S.pday)+"."));
+  const btns=el("div",{class:"placebtns"});
+  if(here){
+    btns.append(el("button",{type:"button",class:"btn primary",onclick:doThis},pl.slots&&S.doneP.size&&S.doneP.size<5?"Carry on":"Do this"),
+      el("button",{type:"button",class:"btn","aria-expanded":String(S.chooser),onclick:()=>{S.chooser=!S.chooser;render();}},"Something different today"));
+  } else btns.append(el("button",{type:"button",class:"btn primary",onclick:()=>{goPlace();S.placeMsg="";saveState();render();}},"Back to my suggestion"));
+  btns.append(el("button",{type:"button",class:"btn",onclick:comeBackLater},"Come back later"));
+  box.append(btns);
+  if(S.chooser&&here){
+    const c=el("div",{class:"choices"},el("p",{class:"small muted"},"Pick what you'll do instead. It's logged as today's session, and this suggestion comes back next time."),
+      el("button",{type:"button",class:"choice",onclick:()=>chooseAlt("review")},"Review older tunes",el("span",null,"Retention checks and cold run-throughs of tunes you already know.")),
+      el("button",{type:"button",class:"choice",onclick:()=>chooseAlt("free")},"Free play or jam",el("span",null,"A favourite tune, a jam track, something by ear. No plan.")),
+      el("button",{type:"button",class:"choice",onclick:()=>{S.chooser=false;S.placeMsg="Tap a day or a week at the top to open that part of the plan.";render();window.scrollTo({top:0,behavior:"smooth"});}},"A different day or week of the plan",el("span",null,"Look ahead, go back, or repeat a day you liked.")),
+      el("div",{class:"altrow"},el("input",{type:"text",id:"alt-text",maxlength:"120",placeholder:"Something else, e.g. learning a song for Friday","aria-label":"Something else"}),
+        el("button",{type:"button",class:"btn",onclick:()=>{const v=(document.getElementById("alt-text").value||"").trim(); chooseAlt("other",v);}},"Do that")));
+    box.append(c);
+  }
+  if(S.placeMsg) box.append(el("p",{class:"status ok",role:"status"},S.placeMsg));
+  return box;
+}
+function w0(){return W(S.viewWeek||S.week)}
+function doThis(){
+  goPlace(); S.placeMsg=""; saveState(); render();
+  const k=firstUndone(); const tgt=document.querySelectorAll(".slot")[k>=0?k:0]||document.getElementById("plan-h")||document.getElementById("sun-h");
+  if(tgt) tgt.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function chooseAlt(kind,text){ S.alt={kind,text:text||""}; S.chooser=false; S.viewWeek=null; S.day=S.pday; S.browsed=false; S.doneV.clear(); stopTimer(); S.placeMsg=""; saveState(); render(); }
+function comeBackLater(){
+  stopTimer();
+  const n=S.doneP.size, k=firstUndone();
+  goPlace();
+  S.placeMsg = n&&k>=0 ? "Saved where you stopped: "+n+" of 5 parts done. Next time you'll pick up at "+SLOTS[k].k+"." : "Your place is kept: "+placeLabel(S.week,S.pday)+". It'll be here when you come back.";
+  saveState(); render();
+}
+function renderAlt(w){
+  const sec=el("section",{class:"card","aria-labelledby":"alt-h"},el("h2",{id:"alt-h"},"Today instead"));
+  if(S.alt.kind==="review") sec.append(el("p",null,"Play older tunes cold: once each, no warm-up on them. Then spend the rest of the time on the weakest spot you heard."),renderReview(w));
+  else if(S.alt.kind==="free") sec.append(el("p",null,"Play whatever you like: a favourite tune, a jam track, something new by ear. Keep a rhythm part in it somewhere."),
+    el("a",{class:"linkbtn",href:PAGE,target:"_blank",rel:"noopener"},"Open the Backing Guitar page ↗"));
+  else sec.append(el("p",{class:"big",style:"font-family:var(--display);font-size:1.2rem;font-weight:600"},S.alt.text||"Something else"));
+  sec.append(el("p",{class:"note"},"When you finish, log it under Finish this session. "+placeLabel(S.week,S.pday)+" comes back next time."),
+    el("button",{type:"button",class:"btn",onclick:()=>{goPlace();saveState();render();}},"Back to the suggestion"));
+  return sec;
+}
+
+/* Plain-language note: this week (holds / why / builds), today's job, and the words used today. */
+const NOTES=PLAN.notes;
+const GLOSS=NOTES.glossary.map(g=>({t:g.t,d:g.d,res:g.m.map(w=>{
+  const esc=w.trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  return new RegExp("(^|[^a-z0-9])"+esc+(w.endsWith(" ")?"(?![a-z0-9])":""),"i");})}));
+function termsIn(text){
+  const hits=[];
+  GLOSS.forEach(g=>{let best=-1; g.res.forEach(r=>{const m=r.exec(text); if(m&&(best<0||m.index<best)) best=m.index;}); if(best>=0) hits.push([best,g]);});
+  return hits.sort((a,b)=>a[0]-b[0]).map(h=>h[1]);
+}
+function renderPrep(w,plan){
+  const open=lsGet("ps-notes")!=="0";
+  const sec=el("section",{class:"card prep","aria-labelledby":"prep-h"});
+  sec.append(el("div",{class:"prephead"},el("h2",{id:"prep-h"},"Before you play"),
+    el("button",{type:"button",class:"linkish","aria-expanded":String(open),onclick:()=>{lsSet("ps-notes",open?"0":"1");render();}},open?"Hide notes":"Show notes")));
+  if(!open) return sec;
+  const wn=NOTES.weeks[String(w.n)]||{};
+  let today;
+  if(plan.special&&/diagnostic/i.test(plan.special)) today=NOTES.special.diagnostic;
+  else if(plan.special&&/monthly check/i.test(plan.special)) today=NOTES.special.monthly;
+  else today=NOTES.days[S.day];
+  const line=(lab,txt)=>el("div",{class:"line"},el("span",{class:"lab"},lab),el("p",null,txt));
+  sec.append(el("div",{class:"lines"},
+    line("This week",wn.holds||w.objective||""),
+    line("Why",wn.why||""),
+    line("Building to",wn.builds||""),
+    line(DAYNAME[S.day],today)));
+  const txt=[plan.special||"",(plan.slots||[]).filter(x=>x!=="REVIEW").join(" "),S.day==="Sun"?w.mastery:"",wn.holds||""].join(" ");
+  const terms=termsIn(txt);
+  if(terms.length){
+    const shown=terms.slice(0,6), more=terms.slice(6);
+    const dl=t=>el("dl",{class:"terms"},t.map(g=>el("div",null,el("dt",null,g.t),el("dd",null,g.d))));
+    sec.append(el("div",{style:"display:grid;gap:6px"},el("span",{class:"lab",style:"font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--muted)"},"Words in today's plan"),dl(shown),
+      more.length?el("details",null,el("summary",null,more.length+" more word"+(more.length>1?"s":"")),dl(more)):null));
+  }
+  return sec;
+}
+
+function renderReview(w){
+  const due=dueTunes();
+  const box=el("div",{style:"display:grid;gap:6px"});
+  if(due.length){
+    const x=due[0];
+    box.append(el("p",null,"Retention check, cold: play ",el("a",{href:PAGE+"#tune-"+x.id,target:"_blank",rel:"noopener"},tuneLabel(x.id))," once without warming up on it."+(due.length>1?" ("+(due.length-1)+" more due.)":"")));
+    if(S.canWrite) box.append(el("div",{class:"review"},
+      el("button",{type:"button",class:"btn",onclick:()=>reviewResult(x,true)},"Held up"),
+      el("button",{type:"button",class:"btn",onclick:()=>reviewResult(x,false)},"Shaky")));
+  } else {
+    box.append(el("p",null,"Play an older tune from memory, cold. "+(w.review?"This week's review list: "+w.review:"")));
+    box.append(el("p",{class:"note"},"Tunes you pass at solid level on a Sunday get scheduled here automatically: next day, one week, four weeks, twelve weeks."));
+  }
+  return box;
+}
+function reviewResult(x,held){
+  const t=isoDate(); let iv;
+  if(held){ const k=LADDER.indexOf(x.interval); iv=LADDER[Math.min(LADDER.length-1,(k<0?0:k+1))]; }
+  else iv=1;
+  const body=Object.assign({},x,{lastCold:t,interval:iv,nextDue:addDays(t,iv),status:held?(x.status==="shaky"?"solid":x.status||"solid"):"shaky"});
+  S.tunes[x.id]=body; render();
+  if(S.db) queueWrite(()=>S.db.doc("tunes/t"+x.id).set(body));
+}
+
+function renderSunday(w){
+  const sec=el("section",{class:"card","aria-labelledby":"sun-h"},el("h2",{id:"sun-h"},"Sunday cold test"));
+  const daily=PLAN.daily[w.n]&&PLAN.daily[w.n].days.Sun;
+  if(daily) sec.append(el("p",null,daily[0]));
+  sec.append(el("p",{class:"muted small"},"Tick each part of the gate you passed cold. These ticks aren't saved: they're for scoring before you log."),
+    el("div",{style:"display:grid;gap:6px"},splitList(w.mastery).map((m,i)=>el("label",{class:"check"},el("input",{type:"checkbox",id:"gate-"+w.n+"-"+i}),m))));
+  return sec;
+}
+
+function renderRight(w){
+  const R=document.getElementById("right"); R.replaceChildren();
+  // gate
+  const g=el("section",{class:"card gate","aria-labelledby":"gate-h"},el("h2",{id:"gate-h"},"This week's gate"),
+    el("p",null,w.objective||""),
+    el("ul",null,splitList(w.mastery).map(m=>el("li",null,m))));
+  const ad=(w.adaptation||"").match(/Faster:\s*(.*?)\s*Slower:\s*(.*)$/);
+  if(ad) g.append(el("details",null,el("summary",null,"If it's going faster or slower"),el("p",null,el("strong",null,"Faster: "),ad[1]),el("p",null,el("strong",null,"Slower: "),ad[2])));
+  else if(w.adaptation) g.append(el("details",null,el("summary",null,"Adjusting the pace"),el("p",null,w.adaptation)));
+  g.append(el("a",{class:"linkbtn small",href:DOCS+"06-curriculum-52-weeks.md#"+w.anchor,target:"_blank",rel:"noopener"},"Full plan for week "+w.n+" ↗"));
+  R.append(g);
+  R.append(renderSignals(w));
+  R.append(S.day==="Sun"?renderTestForm(w):renderLogForm(w));
+  R.append(renderRecent());
+}
+
+function renderSignals(w){
+  const sec=el("section",{class:"card","aria-labelledby":"sig-h"},el("h2",{id:"sig-h"},"Signals"));
+  const items=[];
+  const due=dueTunes();
+  if(due.length) items.push(["warn",due.length+" tune"+(due.length>1?"s":"")+" due for a retention check: "+due.slice(0,3).map(x=>tuneLabel(x.id)).join(", ")+(due.length>3?"…":"")+"."]);
+  const ps=practiceSessions().filter(s=>s.code);
+  if(ps.length>=3&&ps[0].code===ps[1].code&&ps[1].code===ps[2].code){
+    const c=ps[0].code;
+    items.push(["bad","Three sessions in a row came back "+c+" ("+CODES[c]+"). Step back to the prerequisite: try "+FIX[c]+", or the earlier skill in the skill tree."]);
+  }
+  if(S.weekStartedTs && !S.viewWeek){
+    const days=Math.floor((Date.now()-S.weekStartedTs)/86400000);
+    if(days>=21) items.push(["bad",days+" days on week "+S.week+". Time to get outside feedback: a lesson, a jam, or a player you trust."]);
+    else if(days>=10) items.push(["info",days+" days on week "+S.week+". Normal. Repeat it, or use the slower adaptation."]);
+  }
+  const ids=(w.primaryIds||[]).filter(id=>TARGET[tune(id).ty]);
+  ids.forEach(id=>{
+    const tp=latestTempo(id); if(!tp) return; const tg=TARGET[tune(id).ty]; const r=tp/tg;
+    items.push(["good",el("span",null,"Tempo ratio for "+tuneLabel(id)+": "+r.toFixed(2)+" ("+tp+" of about "+tg+" bpm session tempo)",
+      el("span",{class:"ratio"},el("i",{style:"width:"+Math.min(100,Math.round(r*100))+"%"})))]);
+  });
+  if(!items.length) items.push(["info",S.sessions.length?"Nothing flagged. Follow today's plan.":"Nothing to flag yet. Signals appear as you log sessions: retention checks due, a repeating error, a week that's stalled, and your tempo ratio."]);
+  items.forEach(([lvl,txt])=>sec.append(el("div",{class:"sig"},el("span",{class:"dot "+lvl}),typeof txt==="string"?el("p",null,txt):txt)));
+  return sec;
+}
+
+function tuneSelect(w,id){
+  const ids=weekTunes(w);
+  const all=Object.keys(PLAN.tunes).map(Number).sort((a,b)=>a-b);
+  return el("select",{id:id},
+    el("option",{value:""},"Choose a tune"),
+    ids.length?el("optgroup",{label:"This week"},ids.map(i=>el("option",{value:String(i)},tuneLabel(i)))):null,
+    el("optgroup",{label:"All songbook tunes"},all.filter(i=>!ids.includes(i)).map(i=>el("option",{value:String(i)},tuneLabel(i)))),
+    el("option",{value:"0"},"Exercises only"));
+}
+function codeButtons(){
+  return el("div",{class:"codes",role:"group","aria-label":"Most common error"},
+    Object.keys(CODES).map(c=>el("button",{type:"button","aria-pressed":String(S.code===c),title:CODES[c],
+      onclick:()=>{S.code=(S.code===c?"":c);document.querySelectorAll(".codes button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===S.code)));}},c)));
+}
+function statusLine(){ return el("p",{class:"status"+(S.saveNote?(S.saveOk?" ok":" err"):""),role:"status"},S.saveNote||(S.db&&S.canWrite?"Saves to your practice log.":"")); }
+
+function renderLogForm(w){
+  const here=atPlace();
+  const sec=el("section",{class:"card","aria-labelledby":"log-h"},el("h2",{id:"log-h"},"Finish this session"),
+    el("p",{class:"small"},el("span",{class:"tag"},"Suggested: "),placeLabel(S.week,S.pday)+". ",el("span",{class:"tag"},"You did: "),here?"the suggestion.":didLabel(didObj(w))+"."));
+  if(!S.db||!S.canWrite){ sec.append(el("p",{class:"muted small"},S.db?"Only the owner can log sessions here.":"Logging works when this page is open in Claude. Your place is still kept on this device."));
+    if(here&&!S.db) sec.append(el("button",{type:"button",class:"btn primary",onclick:()=>{const np=nextPlace();setPlace(np.week,np.day);S.placeMsg="Done. Next: "+placeLabel(np.week,np.day)+".";render();}},"Done: next step"));
+    return sec; }
+  const f=el("form",{onsubmit:e=>{e.preventDefault();saveSession(w,here?"done":"alternative");}},
+    el("div",{class:"fgrid"},
+      el("label",null,"Tune",tuneSelect(w,"lg-tune")),
+      el("label",null,"Bars or passage",el("input",{type:"text",id:"lg-bars",placeholder:"e.g. B part, bars 3–4"})),
+      el("label",null,"Reliable tempo (bpm)",el("input",{type:"number",id:"lg-tempo",min:"20",max:"300",inputmode:"numeric",placeholder:"2 clean passes"})),
+      el("label",null,"Minutes",el("input",{type:"number",id:"lg-min",min:"1",max:"240",value:String(S.len)}))),
+    el("div",{style:"display:grid;gap:4px"},el("span",{style:"font-size:.875rem;font-weight:600"},"Most common error"),codeButtons(),
+      el("p",{class:"note"},"L left hand · P pick direction · X string crossing · T timing · M memory · C chord change")),
+    el("label",null,"Next fix (opens tomorrow's session)",el("input",{type:"text",id:"lg-fix",placeholder:"e.g. G→D strings in bar 1, slower motion",maxlength:"200"})),
+    el("label",{class:"check"},el("input",{type:"checkbox",id:"lg-joy"}),"I played something just for fun"),
+    el("div",{style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"},
+      el("button",{type:"submit",class:"btn primary"},here?"Done: next step":"Save what I did"),
+      here?el("button",{type:"button",class:"btn",onclick:()=>saveSession(w,"later")},"Stopped early: keep my place"):null,
+      statusLine()),
+    el("p",{class:"note"},here?"Done moves you to "+placeLabel(nextPlace().week,nextPlace().day)+". Stopped early keeps today's suggestion, and the parts you've finished, for next time.":"Your place stays at "+placeLabel(S.week,S.pday)+"."));
+  sec.append(f); return sec;
+}
+function saveSession(w,outcome){
+  const v=id=>document.getElementById(id);
+  const slots=[...doneSet()].sort();
+  const tid=parseInt(v("lg-tune").value,10);
+  const body={kind:"practice",ts:Date.now(),date:isoDate(),day:S.day,week:w.n,
+    tuneId:isNaN(tid)||tid===0?null:tid, bars:v("lg-bars").value.trim().slice(0,120),
+    tempo:parseInt(v("lg-tempo").value,10)||null, minutes:parseInt(v("lg-min").value,10)||S.len,
+    code:S.code||null, nextFix:v("lg-fix").value.trim().slice(0,200), joy:v("lg-joy").checked,
+    outcome:outcome, place:{week:S.week,day:S.pday}, did:didObj(w), slotsDone:slots};
+  S.saveNote="Saving…"; S.saveOk=true; render();
+  queueWrite(()=>S.db.collection("sessions").add(body)).then(()=>{ if(!S.saveOk) return;
+    S.saveNote=body.nextFix?"Saved. Next session starts with: "+body.nextFix:"Saved."; S.code=""; S.clear=true;
+    if(outcome==="done"){ const np=nextPlace(); S.placeMsg="Done. Next step: "+placeLabel(np.week,np.day)+" ("+DAYFN[np.day].toLowerCase()+")."; setPlace(np.week,np.day); window.scrollTo({top:0,behavior:"smooth"}); }
+    else if(outcome==="later"){ goPlace(); const k=firstUndone(); S.placeMsg="Saved. Your place stays at "+placeLabel(S.week,S.pday)+(k>=0&&S.doneP.size?", picking up at "+SLOTS[k].k:"")+"."; saveState(); render(); }
+    else { goPlace(); S.placeMsg="Saved what you did. Next time: "+placeLabel(S.week,S.pday)+", as suggested."; saveState(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+  });
+}
+
+function renderTestForm(w){
+  const sec=el("section",{class:"card","aria-labelledby":"test-h"},el("h2",{id:"test-h"},"Log the cold test"));
+  if(!S.db||!S.canWrite){ sec.append(el("p",{class:"muted small"},S.db?"Only the owner can log tests here.":"Logging works when this page is open in Claude.")); return sec; }
+  const levels=[["fail","Didn't pass"],["survival","Survival"],["solid","Solid"],["musical","Musical"]];
+  const here=atPlace();
+  if(!here) S.decision="";
+  const decs=[["advance","Advance to week "+Math.min(52,w.n+1)],["stay","Stay on week "+w.n],["back","Step back to week "+Math.max(1,w.n-1)]];
+  const seg=(name,opts,key)=>el("div",{class:"codes",role:"group","aria-label":name},opts.map(([val,lab])=>el("button",{type:"button","aria-pressed":String(S[key]===val),
+    onclick:e=>{S[key]=val;e.target.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===e.target)));}},lab)));
+  const f=el("form",{onsubmit:e=>{e.preventDefault();saveTest(w);}},
+    el("div",{class:"fgrid"},
+      el("label",null,"Tune tested",tuneSelect(w,"ts-tune")),
+      el("label",null,"Reliable tempo (bpm)",el("input",{type:"number",id:"ts-tempo",min:"20",max:"300",inputmode:"numeric"}))),
+    el("div",{style:"display:grid;gap:4px"},el("span",{style:"font-size:.875rem;font-weight:600"},"Result"),seg("Result",levels,"testLevel"),
+      el("p",{class:"note"},"Solid or better schedules the tune for retention checks.")),
+    el("div",{style:"display:grid;gap:4px"},el("span",{style:"font-size:.875rem;font-weight:600"},"Most common error"),codeButtons()),
+    here?el("div",{style:"display:grid;gap:4px"},el("span",{style:"font-size:.875rem;font-weight:600"},"Decision (finishes the week)"),seg("Decision",decs,"decision"),
+      el("p",{class:"note"},"Testing several tunes? Save each one without a decision, and choose the decision with the last. Advance only if it also holds up tomorrow; passing only after warming up means stay. Every choice starts the chosen week at Monday.")):
+      el("p",{class:"note"},"This isn't your place in the plan, so this test is logged without moving your place ("+placeLabel(S.week,S.pday)+")."),
+    el("label",null,"Next fix",el("input",{type:"text",id:"ts-fix",maxlength:"200"})),
+    el("div",{style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"},el("button",{type:"submit",class:"btn primary"},"Save test"),statusLine()));
+  sec.append(f); return sec;
+}
+function saveTest(w){
+  const v=id=>document.getElementById(id);
+  const tid=parseInt(v("ts-tune").value,10)||null;
+  if(!S.testLevel){S.saveNote="Choose a result first.";S.saveOk=false;render();return}
+  const t=isoDate();
+  const body={kind:"test",ts:Date.now(),date:t,day:"Sun",week:w.n,tuneId:tid&&tid>0?tid:null,
+    tempo:parseInt(v("ts-tempo").value,10)||null,level:S.testLevel,code:S.code||null,decision:S.decision||null,nextFix:v("ts-fix").value.trim().slice(0,200),
+    outcome:S.decision?"done":"test",place:{week:S.week,day:S.pday},did:didObj(w)};
+  S.saveNote="Saving…"; S.saveOk=true; render();
+  queueWrite(()=>S.db.collection("sessions").add(body));
+  if(body.tuneId&&(body.level==="solid"||body.level==="musical")){
+    const prev=S.tunes[body.tuneId]; const iv=prev?LADDER[Math.min(LADDER.length-1,Math.max(0,LADDER.indexOf(prev.interval))+1)]:1;
+    const tb={id:body.tuneId,status:body.level,lastCold:t,interval:iv,nextDue:addDays(t,iv)};
+    S.tunes[body.tuneId]=tb; queueWrite(()=>S.db.doc("tunes/t"+body.tuneId).set(tb));
+  }
+  const dec=S.decision;
+  wq.then(()=>{ if(!S.saveOk) return;
+    S.saveNote="Test saved."+(dec==="advance"?" On to week "+Math.min(52,w.n+1)+".":dec==="back"?" Back to week "+Math.max(1,w.n-1)+".":"");
+    S.testLevel="";S.decision="";S.code="";S.clear=true;
+    if(dec){ const nw=dec==="advance"?w.n+1:dec==="back"?w.n-1:w.n; S.placeMsg="Week finished. Next step: "+placeLabel(Math.max(1,Math.min(52,nw)),"Mon")+" (baseline)."; setWeek(nw); window.scrollTo({top:0,behavior:"smooth"}); }
+    else render(); });
+}
+
+function renderRecent(){
+  const sec=el("section",{class:"card","aria-labelledby":"rec-h"},el("h2",{id:"rec-h"},"Recent"));
+  const list=S.sessions.slice(0,6);
+  if(!list.length){ sec.append(el("p",{class:"muted small"},"Your last six sessions will appear here: what was suggested, what you did, tempo, error code and next fix.")); return sec; }
+  const outc=s=>{ const p=s.place?placeLabel(s.place.week,s.place.day):"";
+    if(s.outcome==="done") return "Done: "+(s.did&&s.did.kind==="plan"?placeLabel(s.did.week,s.did.day):p);
+    if(s.outcome==="later") return "Stopped early: "+p+(s.slotsDone&&s.slotsDone.length?" ("+s.slotsDone.length+"/5)":"");
+    if(s.outcome==="alternative") return "Instead of "+p+": "+didLabel(s.did);
+    return null; };
+  const ul=el("ul",{class:"recent"});
+  list.forEach(s=>ul.append(el("li",null,
+    outc(s)?el("span",{class:"tag small"},outc(s)):null,
+    el("div",{class:"r1 num"},el("span",null,s.date||""),el("span",null,"Wk "+s.week),s.kind==="test"?el("span",null,"Test: "+(s.level||"")):null,
+      s.tuneId?el("span",null,"#"+s.tuneId):null,s.tempo?el("span",null,s.tempo+" bpm"):null,s.code?el("span",null,"Error "+s.code):null),
+    s.nextFix?el("span",null,"Next: "+s.nextFix):el("span",{class:"muted small"},s.tuneId?tune(s.tuneId).t:"—"))));
+  sec.append(ul); return sec;
+}
+
+function renderFoot(){
+  const f=document.getElementById("foot"); f.replaceChildren(
+    el("a",{href:PAGE,target:"_blank",rel:"noopener"},"Backing Guitar page ↗"),
+    el("a",{href:DOCS+"README.md",target:"_blank",rel:"noopener"},"Curriculum v1.0 ↗"),
+    el("a",{href:DOCS+"08-practice-templates.md",target:"_blank",rel:"noopener"},"Practice templates ↗"),
+    el("a",{href:DOCS+"09-assessment.md",target:"_blank",rel:"noopener"},"Assessment and progression rules ↗"));
+}
+
+render();
+initDb();
+})();
+</script>
+
+
