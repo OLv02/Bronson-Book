@@ -17,6 +17,7 @@ Part of the [Bronson Book guitar curriculum v1.0](README.md).
 | A9 | Bossa is wanted at about 10–15% of the time and only after the core strands are stable | Q4 placement | Weeks 42–43 |
 | A10 | Singing is welcome (songs are used as accompaniment practice) | #51, #52, #38 | Weeks 6, 38 |
 | A11 | Tempo targets (session reels about 180–220, jigs 100–120 on the page's scale) | Tempo ratios | File 6, file 9 |
+| A12 | You have *The Bluegrass Rhythm Guitar Manual* (Hatfield) as a PDF. The practice app's book links need it: it's published privately with the app, or added once from the app's Book screen. Without it, the links fall back to a Google Drive link | Every "(Hatfield p. N)" reference and the capo quiz's source page | Weeks 1–3, 5, 7–9, 12, 14, 15, 22, 25, 38, 44, 48 |
 
 ## 12.2 Limitations
 

@@ -5,7 +5,7 @@
    "track": "R",
    "name": "Pulse and steady strumming",
    "pre": [],
-   "intro": "Muted-string downstrokes with the player's metronome click, 60 s; count aloud \"1 2 3 4\"",
+   "intro": "Muted-string downstrokes with the metronome click, 60 s; count aloud \"1 2 3 4\"",
    "mastery": "60 s at 70 bpm with no lost beat, recorded and checked against the click",
    "transfer": "Everything",
    "tunes": [
@@ -68,7 +68,8 @@
     2,
     14,
     24,
-    49
+    49,
+    101
    ],
    "by": "#19, #36 L1, #4"
   },
@@ -201,7 +202,9 @@
     36,
     5,
     4,
-    30
+    30,
+    102,
+    103
    ],
    "by": "#36 L2"
   },
@@ -261,7 +264,8 @@
    "tunes": [
     36,
     31,
-    4
+    4,
+    103
    ],
    "by": "#36 L3"
   },
@@ -357,6 +361,39 @@
     29
    ],
    "by": "#41, #6"
+  },
+  {
+   "id": "R20",
+   "track": "R",
+   "name": "Kick-offs and endings (make beat 1 unmistakable at the start; finish on a full strum on a strong beat)",
+   "pre": [
+    "R4",
+    "E8"
+   ],
+   "intro": "Start with a double strum on beat 1, or crash beat 1 and wait until beat 4 to come in; end with a double strum on a strong beat, or backbeat strums with no bass (Hatfield pp. 20–21)",
+   "mastery": "Start and end three different tunes with the player at 90, the backing coming in clearly on beat 1, 5 of 5 times",
+   "transfer": "Every jam, band and singer tune",
+   "tunes": [
+    36,
+    101
+   ],
+   "by": "Week 5; #36"
+  },
+  {
+   "id": "R21",
+   "track": "R",
+   "name": "Rolling rhythm (two bass notes, then two strums)",
+   "pre": [
+    "R5"
+   ],
+   "intro": "Bass–bass–strum–strum held on each basic chord, slowly; then swap between it and standard bass–strum every 4 bars (Hatfield pp. 24–26)",
+   "mastery": "#105 Poor Wayfaring Stranger mixing standard and rolling rhythm at 80 with no lost beat",
+   "transfer": "Slow songs, waltzes, backing a singer",
+   "tunes": [
+    105,
+    104
+   ],
+   "by": "Week 22"
   },
   {
    "id": "L1",
@@ -1017,7 +1054,7 @@
     "L1",
     "E1"
    ],
-   "dp": "60-s muted pulse with the player click at 60/70; G and C place–strum–lift ×10; one-minute G–C change count; open-string downstrokes for even volume.",
+   "dp": "60-s muted pulse with the click at 60/70; G and C place–strum–lift ×10; one-minute G–C change count; open-string downstrokes for even volume.",
    "review": "Diagnostic battery (file 9).",
    "application": "Lilt #53, then play bars 1–4 over the player backing at 60 with the melody volume up.",
    "adaptation": "Faster: add Em and Am and the whole melody. Slower: strum only on beat 1 (three beats to prepare each change); melody bars 1–2.",
@@ -1074,7 +1111,27 @@
    "checkpoint": false,
    "holds": "Two chords (G and C), a steady pulse, and the first single notes of Blooming Heather.",
    "why": "Everything in traditional music sits on a steady beat. Dancers and other players notice a wobbly beat before a wrong note.",
-   "builds": "Backing a whole tune without stopping."
+   "builds": "Backing a whole tune without stopping.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 5,
+     "label": "How to read TAB"
+    },
+    {
+     "book": "hatfield",
+     "page": 7,
+     "label": "How to read chord charts"
+    },
+    {
+     "book": "hatfield",
+     "page": 8,
+     "label": "Chord list"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 2,
@@ -1089,7 +1146,7 @@
     "R4",
     "E2"
    ],
-   "dp": "One-minute G–D and C–D; boom-chuck on G alone, then G–C; E2: with the player melody on and guitar off, call \"1 / 4 / 5\" each bar.",
+   "dp": "One-minute G–D and C–D; boom-chuck on G alone, then G–C; E2: with the player melody on and guitar off, call \"1 / 4 / 5\" each bar; keep the bass out of the strum (Hatfield p. 12); E2 prediction: guess where the chords change from the four lines of a verse, then check by ear (Hatfield p. 9)",
    "review": "#53 rhythm.",
    "application": "Back the Redwing verse with downstrums at 70, then boom-chuck.",
    "adaptation": "Faster: alternating bass on G. Slower: strum on beats 1 and 3 only.",
@@ -1152,7 +1209,24 @@
    "checkpoint": false,
    "holds": "Adds D and D7, the third chord behind most of the songbook, and starts the boom-chuck.",
    "why": "Boom-chuck is the core sound of bluegrass and Ottawa Valley backing.",
-   "builds": "Backing a real reel next week."
+   "builds": "Backing a real reel next week.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 9,
+     "label": "Poetry and chords"
+    },
+    {
+     "book": "hatfield",
+     "page": 12,
+     "label": "Standard 4/4 rhythm, alternating bass"
+    }
+   ],
+   "think": {
+    "12": "Play the version with the bass re-hit in the strum. What happens to the bass line?"
+   },
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 3,
@@ -1166,10 +1240,10 @@
     "R3",
     "E3"
    ],
-   "dp": "Bass-string targeting with eyes closed (G = 6th, C = 5th, D7 = 4th); bars 7–8 cadence loop (G–C | D7–G); count parts aloud.",
+   "dp": "Bass-string targeting with eyes closed (G = 6th, C = 5th, D7 = 4th); bars 7–8 cadence loop (G–C | D7–G); count parts aloud; root bass per chord, two options on G and D (Hatfield p. 12)",
    "review": "#53, #4 (R).",
    "application": "Full AABB with the player at 80; say \"A\", \"B\" on each section's first downbeat.",
-   "adaptation": "Faster: 90–100 bpm with alternating bass. Slower: one chord per bar (G G G D7 | G G C D7).",
+   "adaptation": "Faster: 90–100 bpm with alternating bass, or swap between the three 4/4 patterns every 4 bars (Hatfield p. 13). Slower: one chord per bar (G G G D7 | G G C D7).",
    "primaryIds": [
     19
    ],
@@ -1217,7 +1291,22 @@
    "checkpoint": false,
    "holds": "Boom-chuck through Big John McNeil with a capo, keeping track of the A and B parts.",
    "why": "It's your first real dance tune, and as a dancer you can judge whether it feels danceable.",
-   "builds": "Steady backing for any 3-chord reel."
+   "builds": "Steady backing for any 3-chord reel.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 12,
+     "label": "Standard 4/4 rhythm, alternating bass"
+    },
+    {
+     "book": "hatfield",
+     "page": 13,
+     "label": "Three 4/4 patterns; Wabash Cannonball"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": true
   },
   {
    "n": 4,
@@ -1280,7 +1369,11 @@
    "checkpoint": false,
    "holds": "Two notes per beat with strict down-up picking, on I'll Tell Me Ma. Monthly check on Saturday.",
    "why": "Down-up picking is the engine of every fiddle-tune melody.",
-   "builds": "Your first reel melodies in weeks 12–16."
+   "builds": "Your first reel melodies in weeks 12–16.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 5,
@@ -1291,9 +1384,10 @@
    "supporting": "#28 (M, B part).",
    "focus": [
     "R5",
-    "E8"
+    "E8",
+    "R20"
    ],
-   "dp": "Alternation per chord (G 6→4, C 5→4, D 4→5) for 8 bars each; stop-and-re-enter drill: stop deliberately, re-enter on the next downbeat.",
+   "dp": "Alternation per chord (G 6→4, C 5→4, D 4→5; on C, B7 and F lift a finger and move it to reach the second bass note, Hatfield p. 12) for 8 bars each; stop-and-re-enter drill: stop deliberately, re-enter on the next downbeat; kick-off: a double strum on beat 1, or crash beat 1 and come in on beat 4; ending: a double strum on a strong beat (Hatfield pp. 20–21)",
    "review": "#19, #4.",
    "application": "#36 with the player (alternating-bass toggle on) at 80, then with the YouTube reference.",
    "adaptation": "Faster: the first walk-up (bar 4, 0-1-2) early. Slower: alternate on G only.",
@@ -1333,13 +1427,53 @@
      "metric": {
       "kind": "pass"
      }
+    },
+    {
+     "id": "w5c3",
+     "text": "Kick off and end #36 with the player at 90, the backing in clearly on beat 1, 5 of 5",
+     "role": "R",
+     "tunes": [
+      36
+     ],
+     "skills": [
+      "R5",
+      "E8",
+      "R20"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 90,
+      "unit": "bpm"
+     }
     }
    ],
    "assess": null,
    "checkpoint": false,
    "holds": "Alternating bass: the bass note switches strings each time. Country Bluegrass Jam in G.",
    "why": "It makes backing sound fuller and moving. You also practise keeping going after a mistake.",
-   "builds": "Walk-ups (week 14) and fills (week 25)."
+   "builds": "Walk-ups (week 14) and fills (week 25).",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 12,
+     "label": "Standard 4/4 rhythm, alternating bass"
+    },
+    {
+     "book": "hatfield",
+     "page": 20,
+     "label": "Kick-offs"
+    },
+    {
+     "book": "hatfield",
+     "page": 21,
+     "label": "Endings"
+    }
+   ],
+   "think": {
+    "20": "The standard pattern strums on beat 2. How will the band know where beat 1 is?"
+   },
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 6,
@@ -1402,7 +1536,11 @@
    "checkpoint": false,
    "holds": "A minor chord (Am) and Farewell to Nova Scotia, sung while you strum.",
    "why": "Minor keys give the darker sound of many Celtic tunes. Singing shows your hands can run on autopilot.",
-   "builds": "Backing singers and minor-key tunes."
+   "builds": "Backing singers and minor-key tunes.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 7,
@@ -1416,7 +1554,7 @@
     "R3",
     "R5"
    ],
-   "dp": "D–A and D–G one-minute changes; A7 vs A; play Big John's 1–4–5 in G shapes, then D shapes.",
+   "dp": "D–A and D–G one-minute changes; A7 vs A; play Big John's 1–4–5 in G shapes, then D shapes; capo chart: say which key a G, C or D shape sounds in with the capo at frets 1–5, then the capo quiz (Hatfield pp. 10–11)",
    "review": "#51, #4.",
    "application": "Back Fiddle Fingers with alternating bass at 80 (D: 4th→5th string; A: 5th→4th).",
    "adaptation": "Faster: Bm substitute (x2443x triad) for later tunes. Slower: A7 instead of A everywhere.",
@@ -1461,13 +1599,45 @@
       "target": 80,
       "unit": "bpm"
      }
+    },
+    {
+     "id": "w7c3",
+     "text": "Capo quiz: 3 of 3 correct, cold",
+     "role": "B",
+     "tunes": [],
+     "skills": [
+      "R10"
+     ],
+     "metric": {
+      "kind": "quiz",
+      "quiz": "capo",
+      "target": 3,
+      "unit": "correct"
+     }
     }
    ],
    "assess": null,
    "checkpoint": false,
    "holds": "D, A and A7 chords without a capo. Playing the same tune in two chord families.",
    "why": "Most fiddle tunes are in D, and open D chords sound fuller than capo shapes.",
-   "builds": "Soldier's Joy and Saint Anne's in the next quarter."
+   "builds": "Soldier's Joy and Saint Anne's in the next quarter.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 10,
+     "label": "Roman numerals and progressions"
+    },
+    {
+     "book": "hatfield",
+     "page": 11,
+     "label": "Using a capo, and the capo quiz"
+    }
+   ],
+   "think": {
+    "11": "Why might a second guitarist capo at 2 in the key of D?"
+   },
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 8,
@@ -1475,19 +1645,21 @@
    "title": "Consolidation",
    "objective": "Close the biggest gap in the log; build stamina and form tracking.",
    "primary": "#2 The Mason's Apron (R): ten parts over one loop.",
-   "supporting": "The weakest item from your log.",
+   "supporting": "The weakest item from your log; #101 Wabash Cannonball (R, from the Hatfield manual).",
    "focus": [
     "E3",
     "R4"
    ],
    "dp": "The month's worst change pair (from the log), 3 × 1 minute daily.",
-   "review": "All Q1 repertoire, cold.",
-   "application": "Dancer test: record Big John or Mason's Apron and judge whether you could dance to it.",
+   "review": "All Q1 repertoire, cold; #101.",
+   "application": "Dancer test: record Big John or Mason's Apron and judge whether you could dance to it. Then #101 Wabash Cannonball at 85, swapping between the three 4/4 patterns (Hatfield p. 13)",
    "adaptation": "Faster: start week 9 early. Slower: repeat week 7 material.",
    "primaryIds": [
     2
    ],
-   "supportIds": [],
+   "supportIds": [
+    101
+   ],
    "checks": [
     {
      "id": "w8c1",
@@ -1505,13 +1677,40 @@
       "target": 90,
       "unit": "bpm"
      }
+    },
+    {
+     "id": "w8c2",
+     "text": "Wabash Cannonball at 85 with no lost beat",
+     "role": "R",
+     "tunes": [
+      101
+     ],
+     "skills": [
+      "E3",
+      "R4"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 85,
+      "unit": "bpm"
+     }
     }
    ],
    "assess": "unit",
    "checkpoint": false,
    "holds": "No new tune. Fix your weakest spot, build stamina on the ten-part Mason's Apron, and run monthly check #2.",
    "why": "Skills stick when you come back to them after a gap.",
-   "builds": "The end-of-quarter check in week 13."
+   "builds": "The end-of-quarter check in week 13.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 13,
+     "label": "Three 4/4 patterns; Wabash Cannonball"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 9,
@@ -1524,9 +1723,9 @@
     "R7",
     "R4"
    ],
-   "dp": "Count \"BOOM chuck chuck\"; alternate the bass bar by bar; Rubber Dolly tempo ladder 90 → 100 → 110 (move up only after 2 clean passes).",
+   "dp": "Count \"BOOM chuck chuck\"; alternate the bass bar by bar; Rubber Dolly tempo ladder 90 → 100 → 110 (move up only after 2 clean passes); waltz patterns 1–3: bass then two strums, alternating the bass every two bars (Hatfield p. 28)",
    "review": "#56/#49 (R), #51.",
-   "application": "Cape Breton Home along with its recording; switch to the player with the harmony line.",
+   "application": "Cape Breton Home along with its recording; switch to the player with the harmony line. Then Blue Moon of Kentucky from the book at 90 with the click (Hatfield p. 29)",
    "adaptation": "Faster: the #30 melody in the enjoyment slot. Slower: drop #14.",
    "primaryIds": [
     30
@@ -1590,7 +1789,22 @@
    "checkpoint": false,
    "holds": "Waltz time (bass–strum–strum), a faster backing on Rubber Dolly, and a key change.",
    "why": "Waltzes are in every dance. Speed comes from relaxed control, not effort.",
-   "builds": "The country waltz in week 22."
+   "builds": "The country waltz in week 22.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 28,
+     "label": "Waltz time, patterns 1–5"
+    },
+    {
+     "book": "hatfield",
+     "page": 29,
+     "label": "Blue Moon of Kentucky"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 10,
@@ -1655,7 +1869,11 @@
    "checkpoint": false,
    "holds": "Jig time: two beats per bar, each split in three. Jig picking (down-up-down).",
    "why": "Jigs are about half of Irish session music, and they need their own picking pattern.",
-   "builds": "Complete jig melodies in weeks 11 and 19."
+   "builds": "Complete jig melodies in weeks 11 and 19.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 11,
@@ -1717,7 +1935,11 @@
    "checkpoint": false,
    "holds": "The whole Cock of the North melody, plus backing for The Irish Washerwoman.",
    "why": "This is your first complete fiddle-tune melody.",
-   "builds": "The Irish Washerwoman melody in week 18."
+   "builds": "The Irish Washerwoman melody in week 18.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 12,
@@ -1761,7 +1983,17 @@
    "checkpoint": false,
    "holds": "Non-stop down-up picking on Spootiskerry, with a slow play-along track.",
    "why": "Reels are the most common tune type in the book, and this is their basic motion.",
-   "builds": "Full reels through the next quarter."
+   "builds": "Full reels through the next quarter.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 32,
+     "label": "C and G major scales, with relative minors"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 13,
@@ -1784,7 +2016,11 @@
    "checkpoint": true,
    "holds": "Nothing new. Record a short set and do the end-of-quarter check.",
    "why": "It shows what has really stuck, so the next quarter fits you.",
-   "builds": "Flatpicking and jam backing in Q2."
+   "builds": "Flatpicking and jam backing in Q2.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 14,
@@ -1792,21 +2028,23 @@
    "title": "First complete reel; walk-ups",
    "objective": "A full reel from memory; bass walk-ups landing on beat 1.",
    "primary": "#46 Spootiskerry (M, full) and #36 Level 2 (walk-ups).",
-   "supporting": "—",
+   "supporting": "#102 Will the Circle Be Unbroken (R, from the Hatfield manual).",
    "focus": [
     "L6",
     "E3",
     "R11"
    ],
-   "dp": "Chunk the B part in 4-bar units (memorize 1–4, 5–8, then join); walk-up 0-1-2 into C, timed so C lands on 1.",
+   "dp": "Chunk the B part in 4-bar units (memorize 1–4, 5–8, then join); walk-up 0-1-2 into C, timed so C lands on 1 (Hatfield p. 16); then walk into G and D the same way, by scale or chromatically (Hatfield pp. 18–19).",
    "review": "#26, #30, #19.",
-   "application": "#46 with the 65 bpm track; #36 L2 at 80.",
+   "application": "#46 with the 65 bpm track; #36 L2 at 80; #102 Will the Circle Be Unbroken at 85 with walks into C and G (Hatfield p. 17)",
    "adaptation": "Faster: the 85 bpm track. Slower: B part bars 1–8 only.",
    "primaryIds": [
     46,
     36
    ],
-   "supportIds": [],
+   "supportIds": [
+    102
+   ],
    "checks": [
     {
      "id": "w14c1",
@@ -1835,13 +2073,78 @@
      "metric": {
       "kind": "pass"
      }
+    },
+    {
+     "id": "w14c3",
+     "text": "G run returns to the D bass, 5 of 5 at 90",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "E3",
+      "R11"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 90,
+      "unit": "bpm"
+     }
+    },
+    {
+     "id": "w14c4",
+     "text": "Walk into C, G and D landing on beat 1, 5 of 5 at 90",
+     "role": "R",
+     "tunes": [],
+     "skills": [
+      "E3",
+      "R11"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 90,
+      "unit": "bpm"
+     }
     }
    ],
    "assess": null,
    "checkpoint": false,
    "holds": "All of Spootiskerry, and walk-ups: single bass notes that climb into the next chord.",
    "why": "Walk-ups are the classic bluegrass way to join chords.",
-   "builds": "Fills and solo breaks later in the year."
+   "builds": "Fills and solo breaks later in the year.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 16,
+     "label": "Walking to the next chord"
+    },
+    {
+     "book": "hatfield",
+     "page": 17,
+     "label": "Will the Circle Be Unbroken"
+    },
+    {
+     "book": "hatfield",
+     "page": 18,
+     "label": "Chromatic and scale walks"
+    },
+    {
+     "book": "hatfield",
+     "page": 19,
+     "label": "Walking inside the chord"
+    },
+    {
+     "book": "hatfield",
+     "page": 22,
+     "label": "G runs in five keys"
+    }
+   ],
+   "think": {
+    "16": "You've walked into C. How would you walk into Em?",
+    "22": "The run ends on a high G. Which bass note comes next?"
+   },
+   "dayText": {
+    "2": "G run day: the G run in the key of G, slowly, then straight back into boom-chuck. The run ends on a high G, so the next bass note is the D, not a low G (Hatfield p. 22). Loop it into 2 bars of rhythm, 10 times"
+   },
+   "listen": true
   },
   {
    "n": 15,
@@ -1902,7 +2205,22 @@
    "checkpoint": false,
    "holds": "Soldier's Joy, first part: the pick crosses between neighbouring strings on almost every note.",
    "why": "String crossing is the main technical hurdle in fiddle tunes.",
-   "builds": "Saint Anne's Reel and faster reels."
+   "builds": "Saint Anne's Reel and faster reels.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 33,
+     "label": "D and A major scales, with relative minors"
+    },
+    {
+     "book": "hatfield",
+     "page": 34,
+     "label": "E major scale; the chromatic scale"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 16,
@@ -1960,7 +2278,11 @@
    "checkpoint": false,
    "holds": "All of Soldier's Joy, switching between melody and rhythm.",
    "why": "In a jam you change roles on the spot.",
-   "builds": "Your own solo break in week 44."
+   "builds": "Your own solo break in week 44.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 17,
@@ -2006,7 +2328,11 @@
    "checkpoint": false,
    "holds": "John Ryan's Polka: two chord changes per bar. Monthly check.",
    "why": "It's the most common first tune at Irish sessions.",
-   "builds": "Joining a slow session."
+   "builds": "Joining a slow session.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 18,
@@ -2052,7 +2378,11 @@
    "checkpoint": false,
    "holds": "The Irish Washerwoman melody: rocking across strings and one string skip.",
    "why": "Jigs move across strings constantly. Clean crossings make them sound smooth.",
-   "builds": "The full jig next week."
+   "builds": "The full jig next week.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 19,
@@ -2113,7 +2443,11 @@
    "checkpoint": false,
    "holds": "All of The Irish Washerwoman, then two jigs back to back as a set.",
    "why": "Sessions play tunes in sets of two or three.",
-   "builds": "Session sets in week 47."
+   "builds": "Session sets in week 47.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 20,
@@ -2158,7 +2492,11 @@
    "checkpoint": false,
    "holds": "Temperance Reel, which starts with a triplet: three quick notes leading in.",
    "why": "Triplets are a common Celtic decoration.",
-   "builds": "Ornaments in Q3."
+   "builds": "Ornaments in Q3.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 21,
@@ -2183,7 +2521,11 @@
    "checkpoint": true,
    "holds": "No new tune. Fix weak spots and back Father Kelly's with its slow recording. Monthly check.",
    "why": "Spaced review keeps older tunes from fading.",
-   "builds": "The end-of-quarter check in week 26."
+   "builds": "The end-of-quarter check in week 26.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 22,
@@ -2195,9 +2537,10 @@
    "focus": [
     "R15",
     "R7",
-    "R11"
+    "R11",
+    "R21"
    ],
-   "dp": "E7 → A7 → D7 → G chain, one bar each, 2 min; walk G→C in 3/4 (bass G-A-B → C).",
+   "dp": "E7 → A7 → D7 → G chain, one bar each, 2 min; walk G→C in 3/4 (bass G-A-B → C; Hatfield pp. 16–19); rolling waltz, waltz patterns 4–5 (Hatfield p. 28); first look at rolling rhythm in 4/4: bass, bass, strum, strum on G, C and D (Hatfield p. 24)",
    "review": "#30, #36 L2.",
    "application": "Back the recording; sing if you like.",
    "adaptation": "Faster: open-D version with F♯7 as a partial. Slower: one-finger E7/A7 cheats.",
@@ -2231,7 +2574,42 @@
    "checkpoint": false,
    "holds": "Tennessee Waltz: a chain of seventh chords, each pulling into the next.",
    "why": "That pull is the core sound of country music.",
-   "builds": "Richer harmony in Danny Boy."
+   "builds": "Richer harmony in Danny Boy.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 16,
+     "label": "Walking to the next chord"
+    },
+    {
+     "book": "hatfield",
+     "page": 17,
+     "label": "Will the Circle Be Unbroken"
+    },
+    {
+     "book": "hatfield",
+     "page": 18,
+     "label": "Chromatic and scale walks"
+    },
+    {
+     "book": "hatfield",
+     "page": 19,
+     "label": "Walking inside the chord"
+    },
+    {
+     "book": "hatfield",
+     "page": 24,
+     "label": "Rolling rhythm"
+    },
+    {
+     "book": "hatfield",
+     "page": 28,
+     "label": "Waltz time, patterns 1–5"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 23,
@@ -2274,7 +2652,11 @@
    "checkpoint": false,
    "holds": "Saint Anne's Reel, first part: chord notes picked one at a time across three strings (arpeggios).",
    "why": "It's a standard in bluegrass, Celtic and French-Canadian sessions alike.",
-   "builds": "The full guitar arrangement in week 49."
+   "builds": "The full guitar arrangement in week 49.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 24,
@@ -2336,7 +2718,11 @@
    "checkpoint": false,
    "holds": "Saint Anne's Reel on the high strings, plus backing minor jigs.",
    "why": "This finishes your first big session standard.",
-   "builds": "Celtic minor-key backing in Q3."
+   "builds": "Celtic minor-key backing in Q3.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 25,
@@ -2344,20 +2730,21 @@
    "title": "Fills and trading",
    "objective": "Hammer-ons, pull-offs and slides inside rhythm; jam-style trading.",
    "primary": "#36 Level 3 (full TAB).",
-   "supporting": "#31 Orange Blossom Special (R, recreational: the train vamp on D7).",
+   "supporting": "#31 Orange Blossom Special (R, recreational: the train vamp on D7); #103 Bury Me Beneath the Willow (R, from the Hatfield manual).",
    "focus": [
     "R14",
     "L9"
    ],
-   "dp": "Bar 1 pull-off, bar 5 hammer-on, bar 7 slide; one fill per 4 bars, landing on the downbeat.",
-   "review": "#33, #7.",
-   "application": "Jam simulation: player loops #33; you play melody once, then rhythm with fills.",
-   "adaptation": "Faster: fills in #4 Redwing. Slower: walk-ups only.",
+   "dp": "Bar 1 pull-off, bar 5 hammer-on, bar 7 slide; one fill per 4 bars, landing on the downbeat; G runs in G, C, D, A and E, landing back on the right bass note (Hatfield p. 22); hammer-strumma: hammer onto the chord as part of the strum (Hatfield p. 23)",
+   "review": "#33, #7; #101, #102.",
+   "application": "Jam simulation: player loops #33; you play melody once, then rhythm with fills. Then #103 Bury Me Beneath the Willow at 85, combining walks, runs and hammer-strumma (Hatfield p. 23)",
+   "adaptation": "Faster: fills in #4 Redwing; or the modern sound: muted-A G, Cadd9 for C and a double strum on chord changes (Hatfield pp. 30–31). It's also the style to aim for when you rate a rhythm check Solid and musical. Slower: walk-ups only.",
    "primaryIds": [
     36
    ],
    "supportIds": [
-    31
+    31,
+    103
    ],
    "checks": [
     {
@@ -2376,13 +2763,54 @@
       "target": 80,
       "unit": "bpm"
      }
+    },
+    {
+     "id": "w25c2",
+     "text": "Bury Me Beneath the Willow at 85 with each G run returning to the D bass",
+     "role": "R",
+     "tunes": [
+      103
+     ],
+     "skills": [
+      "R14"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 85,
+      "unit": "bpm"
+     }
     }
    ],
    "assess": null,
    "checkpoint": false,
    "holds": "Hammer-ons, pull-offs and slides inside your rhythm, and a practice jam.",
    "why": "Fills make rhythm guitar sound like bluegrass.",
-   "builds": "Your first break."
+   "builds": "Your first break.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 22,
+     "label": "G runs in five keys"
+    },
+    {
+     "book": "hatfield",
+     "page": 23,
+     "label": "Hammer-strumma; Bury Me Beneath the Willow"
+    },
+    {
+     "book": "hatfield",
+     "page": 30,
+     "label": "A modern bluegrass rhythm sound"
+    },
+    {
+     "book": "hatfield",
+     "page": 31,
+     "label": "Modern rhythm techniques"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 26,
@@ -2403,7 +2831,11 @@
    "checkpoint": true,
    "holds": "Nothing new. End-of-quarter check and your first outside feedback.",
    "why": "Another ear catches what you can't hear yourself.",
-   "builds": "Celtic work in Q3."
+   "builds": "Celtic work in Q3.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 27,
@@ -2466,7 +2898,11 @@
    "checkpoint": false,
    "holds": "Swallowtail Jig in E Dorian, and Irish-style strumming instead of boom-chuck.",
    "why": "Irish sessions use a different backing style from bluegrass.",
-   "builds": "Session-ready Irish backing."
+   "builds": "Session-ready Irish backing.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 28,
@@ -2525,7 +2961,11 @@
    "checkpoint": false,
    "holds": "All of Swallowtail, plus copying 2-bar phrases by ear.",
    "why": "Traditional music is passed on by ear, not paper.",
-   "builds": "Learning a whole tune by ear next week."
+   "builds": "Learning a whole tune by ear next week.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 29,
@@ -2587,7 +3027,11 @@
    "checkpoint": false,
    "holds": "The Tarbolton, learned mainly from a recording.",
    "why": "You already hear these tunes as a dancer. Now your hands follow your ears.",
-   "builds": "Picking up new session tunes on your own."
+   "builds": "Picking up new session tunes on your own.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 30,
@@ -2635,7 +3079,11 @@
    "checkpoint": false,
    "holds": "The Frost Is All Over, a D jig. Monthly check.",
    "why": "It's a classic session jig with long notes ready for decoration.",
-   "builds": "Ornaments next week."
+   "builds": "Ornaments next week.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 31,
@@ -2681,7 +3129,11 @@
    "checkpoint": false,
    "holds": "Guitar versions of fiddle ornaments: hammer-ons and slides on long notes.",
    "why": "They give the Celtic character, but they're seasoning, so the beat comes first.",
-   "builds": "Ornamented jigs and reels."
+   "builds": "Ornamented jigs and reels.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 32,
@@ -2744,7 +3196,11 @@
    "checkpoint": false,
    "holds": "Cuckoo's Nest: hornpipe swing (long-short) and the C chord in a D tune.",
    "why": "Hornpipes have their own lilt, which your feet know.",
-   "builds": "Fisher's Hornpipe next week."
+   "builds": "Fisher's Hornpipe next week.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 33,
@@ -2808,7 +3264,11 @@
    "checkpoint": false,
    "holds": "Fisher's Hornpipe: chord changes every two beats, and triplet lead-ins.",
    "why": "It's a bluegrass and old-time staple.",
-   "builds": "A hornpipe set."
+   "builds": "A hornpipe set.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 34,
@@ -2870,7 +3330,11 @@
    "checkpoint": false,
    "holds": "Growling Old Man: a repeated figure around an open string, and hearing two modes. Monthly check.",
    "why": "Modes explain why Celtic tunes sound between major and minor.",
-   "builds": "Choosing chords by ear."
+   "builds": "Choosing chords by ear.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 35,
@@ -2936,7 +3400,11 @@
    "checkpoint": false,
    "holds": "Fiddle Fingers melody, built from chord shapes. A first try at fingerstyle.",
    "why": "If you see melodies inside chord shapes, solos get much easier.",
-   "builds": "Breaks and the bossa module."
+   "builds": "Breaks and the bossa module.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 36,
@@ -2981,7 +3449,11 @@
    "checkpoint": false,
    "holds": "Bonnie Kate: moving your hand up the neck for the high notes.",
    "why": "Many tunes go higher than the first frets reach.",
-   "builds": "Upper-register tunes and arrangements."
+   "builds": "Upper-register tunes and arrangements.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 37,
@@ -3026,7 +3498,11 @@
    "checkpoint": false,
    "holds": "Dropped D: tune the low string down to D and back D tunes with a drone.",
    "why": "It's the classic Celtic guitar sound.",
-   "builds": "DADGAD tuning in year 2."
+   "builds": "DADGAD tuning in year 2.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 38,
@@ -3034,21 +3510,24 @@
    "title": "Following a singer",
    "objective": "The F chord; accompany a mixed-meter vocal line.",
    "primary": "#52 The Parting Glass (R, capo 2).",
-   "supporting": "#9 Ashokan Farewell (recreational, phrasing).",
+   "supporting": "#9 Ashokan Farewell (recreational, phrasing); #105 Poor Wayfaring Stranger and #104 Banks of the Ohio (R, from the Hatfield manual).",
    "focus": [
     "R16",
     "R17",
-    "E10"
+    "E10",
+    "R21"
    ],
-   "dp": "Fmaj7 → mini F (xx3211); 1-minute C–F and Am–F changes; mark the 6/4 bars on the chart.",
+   "dp": "Fmaj7 → mini F (xx3211); 1-minute C–F and Am–F changes; mark the 6/4 bars on the chart; rolling rhythm under a singer, mixed with standard rhythm (Hatfield pp. 24–26); swell the strum in the gap after a sung line (Hatfield p. 27)",
    "review": "#51, #5.",
-   "application": "Accompany a recording or your own singing.",
+   "application": "Accompany a recording or your own singing. Then #105 Poor Wayfaring Stranger and #104 Banks of the Ohio at 80, mixing standard and rolling rhythm",
    "adaptation": "Faster: full F barre. Slower: Fmaj7 throughout.",
    "primaryIds": [
     52
    ],
    "supportIds": [
-    9
+    9,
+    105,
+    104
    ],
    "checks": [
     {
@@ -3084,13 +3563,57 @@
       "target": 80,
       "unit": "bpm"
      }
+    },
+    {
+     "id": "w38c3",
+     "text": "Poor Wayfaring Stranger mixing standard and rolling rhythm at 80 with no lost beat",
+     "role": "R",
+     "tunes": [
+      105
+     ],
+     "skills": [
+      "R16",
+      "R17",
+      "E10",
+      "R21"
+     ],
+     "metric": {
+      "kind": "tempo",
+      "target": 80,
+      "unit": "bpm"
+     }
     }
    ],
    "assess": null,
    "checkpoint": false,
    "holds": "The Parting Glass: the F chord and bars of uneven length.",
    "why": "Singers stretch phrases, and the guitar has to follow.",
-   "builds": "Accompanying songs anywhere."
+   "builds": "Accompanying songs anywhere.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 24,
+     "label": "Rolling rhythm"
+    },
+    {
+     "book": "hatfield",
+     "page": 25,
+     "label": "Poor Wayfaring Stranger"
+    },
+    {
+     "book": "hatfield",
+     "page": 26,
+     "label": "Combining techniques; Banks of the Ohio"
+    },
+    {
+     "book": "hatfield",
+     "page": 27,
+     "label": "The swell; On and On"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 39,
@@ -3111,7 +3634,11 @@
    "checkpoint": true,
    "holds": "Nothing new. End-of-quarter check and a visit to a real session.",
    "why": "Playing with people is the goal of the whole year.",
-   "builds": "Putting it all together in Q4."
+   "builds": "Putting it all together in Q4.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 40,
@@ -3169,7 +3696,11 @@
    "checkpoint": false,
    "holds": "Maple Sugar: dotted long-short rhythm and a part order to follow.",
    "why": "It's a Canadian dance staple you probably know from the floor.",
-   "builds": "Dance sets."
+   "builds": "Dance sets.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 41,
@@ -3216,7 +3747,11 @@
    "checkpoint": false,
    "holds": "Maple Sugar's last parts, including a key change.",
    "why": "This finishes a three-part dance tune.",
-   "builds": "Longer tunes and medleys."
+   "builds": "Longer tunes and medleys.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 42,
@@ -3261,7 +3796,11 @@
    "checkpoint": false,
    "holds": "Bossa nova: your thumb keeps a steady bass while your fingers play off the beat.",
    "why": "Keeping the hands independent sharpens every style.",
-   "builds": "A full bossa section next week."
+   "builds": "A full bossa section next week.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 43,
@@ -3307,7 +3846,11 @@
    "checkpoint": false,
    "holds": "More bossa (Água de Beber), plus a monthly check.",
    "why": "It completes your secondary-interest strand for year 1.",
-   "builds": "More Latin in year 2 if you want it."
+   "builds": "More Latin in year 2 if you want it.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 44,
@@ -3324,7 +3867,7 @@
    "dp": "One change per 4 bars: slide into a note, add a pinch at a phrase end, replace a run with a chord arpeggio. Write it down.",
    "review": "#7, #46.",
    "application": "Jam simulation: rhythm → your break → rhythm.",
-   "adaptation": "Faster: a break for #7. Slower: one variation only.",
+   "adaptation": "Faster: a break for #7; in the rhythm passes, the modern sound: muted-A G, Cadd9 and double strums on the changes (Hatfield pp. 30–31). It's also the style to aim for when you rate a rhythm check Solid and musical. Slower: one variation only.",
    "primaryIds": [
     33
    ],
@@ -3355,7 +3898,22 @@
    "checkpoint": false,
    "holds": "Your own variation of Soldier's Joy: your first break.",
    "why": "In bluegrass jams everyone takes a solo turn.",
-   "builds": "Improvising."
+   "builds": "Improvising.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 30,
+     "label": "A modern bluegrass rhythm sound"
+    },
+    {
+     "book": "hatfield",
+     "page": 31,
+     "label": "Modern rhythm techniques"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 45,
@@ -3396,7 +3954,11 @@
    "checkpoint": false,
    "holds": "Crosspicking: a rolling pick pattern across three strings.",
    "why": "It's a signature bluegrass guitar sound.",
-   "builds": "Fuller backing and breaks."
+   "builds": "Fuller backing and breaks.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 46,
@@ -3443,7 +4005,11 @@
    "checkpoint": false,
    "holds": "Devil's Dream as a fast string-crossing workout.",
    "why": "It's the hardest crossing pattern in the book, in small doses.",
-   "builds": "Faster, cleaner fiddle tunes."
+   "builds": "Faster, cleaner fiddle tunes.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 47,
@@ -3494,7 +4060,11 @@
    "checkpoint": false,
    "holds": "Playing whole sets as at a session. Monthly check.",
    "why": "Real sessions run tune into tune without stopping.",
-   "builds": "Live playing."
+   "builds": "Live playing.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 48,
@@ -3508,7 +4078,7 @@
     "R15",
     "L10"
    ],
-   "dp": "Phrase-peak crescendo; sustain long notes; chord set G, C, D7, Em, Am, A7.",
+   "dp": "Phrase-peak crescendo; sustain long notes; chord set G, C, D7, Em, Am, A7; on the rhythm passes, swell the strum in the space after each phrase (Hatfield p. 27)",
    "review": "#52, #5.",
    "application": "Record the air at musical level.",
    "adaptation": "Faster: Bm and Cm. Slower: A section only.",
@@ -3541,7 +4111,17 @@
    "checkpoint": false,
    "holds": "Danny Boy: a slow air played with feeling.",
    "why": "Expression, not speed, makes people listen.",
-   "builds": "Musical-level playing."
+   "builds": "Musical-level playing.",
+   "refs": [
+    {
+     "book": "hatfield",
+     "page": 27,
+     "label": "The swell; On and On"
+    }
+   ],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 49,
@@ -3589,7 +4169,11 @@
    "checkpoint": false,
    "holds": "The first part of a real bluegrass guitar arrangement of Saint Anne's Reel.",
    "why": "It shows where your fiddle-tune skills lead.",
-   "builds": "Year-2 arrangements."
+   "builds": "Year-2 arrangements.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 50,
@@ -3647,7 +4231,11 @@
    "checkpoint": false,
    "holds": "Learn a whole new tune by ear in one week.",
    "why": "This is the skill that keeps your repertoire growing without a teacher.",
-   "builds": "Independence."
+   "builds": "Independence.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 51,
@@ -3685,7 +4273,11 @@
    "checkpoint": false,
    "holds": "Prepare and perform a short set for, or with, other people.",
    "why": "Playing under a little pressure shows what you really own.",
-   "builds": "The final check."
+   "builds": "The final check.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   },
   {
    "n": 52,
@@ -3704,7 +4296,11 @@
    "checkpoint": true,
    "holds": "Final check, then plan year 2 from your own data.",
    "why": "The plan should fit how you actually learn.",
-   "builds": "Version 2.0 of the curriculum."
+   "builds": "Version 2.0 of the curriculum.",
+   "refs": [],
+   "think": null,
+   "dayText": null,
+   "listen": false
   }
  ],
  "daily": {
@@ -3715,7 +4311,7 @@
      "Diagnostic (file 9, section 9.1), about 45 min instead of a normal session. Record everything; write the scores in the log"
     ],
     "Tue": [
-     "Muted downstrums with the player click at 60, 2 × 60 s. Count \"1 2 3 4\" aloud",
+     "Muted downstrums with the click at 60, 2 × 60 s. Count \"1 2 3 4\" aloud",
      "G shape: place – strum – lift – replace × 10. Then pluck each string: fix any buzz. Same for C",
      "Lilt #53 bars 1–4 along with the player melody (tempo 60) × 3. Find the first 4 notes (G, E, D, D) slowly",
      "Open-string downstrokes, 8 per string, even volume. Listen for one string being louder",
@@ -3761,7 +4357,7 @@
      "Pulse at 70; G–C changes count",
      "Baseline: record Redwing verse chords at 60 with one strum per bar. Code errors (mostly C, probably). Learn D and D7: place × 10 each",
      "#53 bars 5–8 melody: Em bar \"A<G-G4\" and Am bar \"c3B A3G\"",
-     "E2 on Redwing: player melody on, guitar off, call \"1 / 4 / 5\" each bar",
+     "E2 on Redwing: player melody on, guitar off, call \"1 / 4 / 5\" each bar. Then the four-line idea (Hatfield p. 9): before you listen to #53, guess from the shape of its four lines where the 4 and 5 chords fall, then check by ear",
      "Free"
     ],
     "Tue": [
@@ -3773,7 +4369,7 @@
     ],
     "Wed": [
      "Pulse",
-     "Boom-chuck on G alone: bass = 6th string on beats 1 and 3, chuck = strings 1–4 on beats 2 and 4. 2 min. Then G–C with boom-chuck (C bass = 5th string)",
+     "Boom-chuck on G alone: bass = 6th string on beats 1 and 3, chuck = strings 1–4 on beats 2 and 4. 2 min. Then G–C with boom-chuck (C bass = 5th string). Keep the bass out of the strum: strum the top 3–4 strings only and let the bass ring on under it (Hatfield p. 12)",
      "Redwing verse boom-chuck at 60 (D bass = 4th string)",
      "Lilt Redwing chorus",
      "Free"
@@ -3816,7 +4412,7 @@
     ],
     "Tue": [
      "G–C, C–D7 changes × 1 min",
-     "Bass targeting, eyes closed: say a chord name, hit its bass string, 20 reps. Then boom-chuck on each chord for 4 bars",
+     "Bass targeting, eyes closed: say a chord name, hit its bass string, 20 reps. Then boom-chuck on each chord for 4 bars. Each chord has two possible bass notes; use the root first (Hatfield p. 12)",
      "Big John written chart at 70 (two changes in bars 4, 7, 8)",
      "Redwing melody bars 9–16",
      "Free"
@@ -4351,6 +4947,80 @@
    ],
    "t": "Backing",
    "d": "Playing chords and rhythm under someone else's melody."
+  },
+  {
+   "m": [
+    "kick-off",
+    "kick off"
+   ],
+   "t": "Kick-off",
+   "d": "How you start a tune so the band hears beat 1. The standard pattern's strum falls on beat 2, so start with a double strum on beat 1, or crash beat 1 and wait."
+  },
+  {
+   "m": [
+    "crash"
+   ],
+   "t": "Crash and wait",
+   "d": "Strum one big chord on beat 1 of the kick-off, let it ring, and come in with the rhythm on beat 4."
+  },
+  {
+   "m": [
+    "double strum"
+   ],
+   "t": "Double strum",
+   "d": "Two strums in a row on a strong beat, in place of bass–strum. Use it to start, to end, or now and then to mark a chord change."
+  },
+  {
+   "m": [
+    "G run"
+   ],
+   "t": "G run",
+   "d": "The classic bluegrass bass run that ends a phrase in G. It finishes on a high G, so the next bass note is the D, keeping the alternating bass in order."
+  },
+  {
+   "m": [
+    "walk",
+    "walk-up"
+   ],
+   "t": "Walk",
+   "d": "Single bass notes leading into the next chord, landing on its root on beat 1. Plan the walk so the finger that lands is the one you use for the new chord."
+  },
+  {
+   "m": [
+    "chromatic"
+   ],
+   "t": "Chromatic walk",
+   "d": "A walk that moves one fret at a time, through notes outside the key, instead of following the scale."
+  },
+  {
+   "m": [
+    "rolling rhythm",
+    "rolling"
+   ],
+   "t": "Rolling rhythm",
+   "d": "Two bass notes, then two strums, in place of bass–strum–bass–strum. It fills out the middle of the sound on slower songs."
+  },
+  {
+   "m": [
+    "hammer-strumma"
+   ],
+   "t": "Hammer-strumma",
+   "d": "Strum a chord while hammering a finger onto it, so the chord seems to bloom. The Hatfield manual's name for it (p. 23)."
+  },
+  {
+   "m": [
+    "swell"
+   ],
+   "t": "Swell",
+   "d": "Getting a little louder on the rhythm in the gap after a sung line, where a fill would go, then settling back."
+  },
+  {
+   "m": [
+    "bass order",
+    "re-hit"
+   ],
+   "t": "Bass order",
+   "d": "Keeping the alternating bass in sequence: root, then the other bass note. Re-hitting the bass in the strum, or the wrong bass after a run, breaks it (error code B)."
   }
  ],
  "tunes": {
@@ -4633,6 +5303,31 @@
    "t": "Danny Boy (Londonderry Air)",
    "ty": "Song",
    "cls": "Stretch"
+  },
+  "101": {
+   "t": "Wabash Cannonball",
+   "ty": "Song",
+   "cls": "Hatfield"
+  },
+  "102": {
+   "t": "Will the Circle Be Unbroken",
+   "ty": "Song",
+   "cls": "Hatfield"
+  },
+  "103": {
+   "t": "Bury Me Beneath the Willow",
+   "ty": "Song",
+   "cls": "Hatfield"
+  },
+  "104": {
+   "t": "Banks of the Ohio",
+   "ty": "Song",
+   "cls": "Hatfield"
+  },
+  "105": {
+   "t": "Poor Wayfaring Stranger",
+   "ty": "Song",
+   "cls": "Hatfield"
   }
  },
  "TRACK": {
@@ -4640,5 +5335,206 @@
   "L": "Lead",
   "E": "Ear",
   "F": "Fingerstyle"
+ },
+ "books": {
+  "hatfield": {
+   "title": "The Bluegrass Rhythm Guitar Manual",
+   "author": "Andy Hatfield",
+   "short": "Hatfield",
+   "pages": 36,
+   "file": "books/hatfield.pdf",
+   "note": "A copyrighted book. The PDF is kept out of git (private/) and published only as a file of the private practice app.",
+   "contents": [
+    [
+     4,
+     "Introduction"
+    ],
+    [
+     5,
+     "How to read TAB"
+    ],
+    [
+     7,
+     "How to read chord charts"
+    ],
+    [
+     8,
+     "Chord list"
+    ],
+    [
+     9,
+     "Poetry and chords"
+    ],
+    [
+     10,
+     "Roman numerals and progressions"
+    ],
+    [
+     11,
+     "Using a capo, and the capo quiz"
+    ],
+    [
+     12,
+     "Standard 4/4 rhythm, alternating bass"
+    ],
+    [
+     13,
+     "Three 4/4 patterns; Wabash Cannonball"
+    ],
+    [
+     14,
+     "Long Black Veil"
+    ],
+    [
+     15,
+     "Love Come Home"
+    ],
+    [
+     16,
+     "Walking to the next chord"
+    ],
+    [
+     17,
+     "Will the Circle Be Unbroken"
+    ],
+    [
+     18,
+     "Chromatic and scale walks; Your Love Is Like a Flower"
+    ],
+    [
+     19,
+     "Walking inside the chord"
+    ],
+    [
+     20,
+     "Kick-offs"
+    ],
+    [
+     21,
+     "Endings"
+    ],
+    [
+     22,
+     "G runs in five keys"
+    ],
+    [
+     23,
+     "Hammer-strumma; Bury Me Beneath the Willow"
+    ],
+    [
+     24,
+     "Rolling rhythm"
+    ],
+    [
+     25,
+     "Poor Wayfaring Stranger"
+    ],
+    [
+     26,
+     "Combining techniques; Banks of the Ohio"
+    ],
+    [
+     27,
+     "The swell; On and On"
+    ],
+    [
+     28,
+     "Waltz time, patterns 1–5"
+    ],
+    [
+     29,
+     "Blue Moon of Kentucky"
+    ],
+    [
+     30,
+     "A modern bluegrass rhythm sound"
+    ],
+    [
+     31,
+     "Modern rhythm techniques"
+    ],
+    [
+     32,
+     "C and G major scales"
+    ],
+    [
+     33,
+     "D and A major scales"
+    ],
+    [
+     34,
+     "E major scale; the chromatic scale"
+    ]
+   ],
+   "skills": {
+    "E2": [
+     9
+    ],
+    "R4": [
+     12,
+     13,
+     30
+    ],
+    "R5": [
+     12
+    ],
+    "R7": [
+     28
+    ],
+    "R10": [
+     10,
+     11
+    ],
+    "R11": [
+     16,
+     18,
+     19,
+     22
+    ],
+    "R14": [
+     23
+    ],
+    "R17": [
+     27
+    ],
+    "E10": [
+     27
+    ],
+    "R20": [
+     20,
+     21
+    ],
+    "R21": [
+     24,
+     25,
+     26
+    ],
+    "L4": [
+     32,
+     33,
+     34
+    ]
+   },
+   "listen": {
+    "skills": [
+     "R4",
+     "R11",
+     "R20",
+     "R21"
+    ],
+    "lessons": [
+     3,
+     14
+    ],
+    "text": "Listen to: the manual's advice is to get the sound in your ears from great rhythm players. Try Lester Flatt, Jimmy Martin, Tony Rice, Del McCoury, Larry Sparks and Russell Moore, and listen for the guitar under the band: where the bass notes go, and how the runs land."
+   },
+   "songs": {
+    "101": 13,
+    "102": 17,
+    "103": 23,
+    "104": 26,
+    "105": 25
+   }
+  }
  }
 }

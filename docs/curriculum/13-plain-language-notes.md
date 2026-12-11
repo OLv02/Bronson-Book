@@ -73,6 +73,11 @@ Part of the [Bronson Book guitar curriculum v1.0](README.md). These are the begi
 
 Special days: **Diagnostic:** Today is a one-off check of where you're starting: a few short tasks, recorded. Nothing to pass or fail. It sets your starting point. **Monthly:** Today is a monthly check: cold run-throughs, a quick score in ten areas, and three older tunes. It shows what to focus on next month.
 
+## New skills from the Hatfield manual
+
+- **R20 Kick-offs and endings.** The usual pattern strums on beat 2, so a band can't hear where beat 1 is when you start. A double strum, or a crash on 1, fixes that; a full strum on a strong beat ends the tune cleanly. Introduced in week 5, then part of every play-along.
+- **R21 Rolling rhythm.** Two bass notes and two strums instead of bass–strum–bass–strum. It's for slower songs and backing a singer. Introduced in week 22 and used in week 38.
+
 ## Glossary
 
 | Word | Meaning |
@@ -85,6 +90,7 @@ Special days: **Diagnostic:** Today is a one-off check of where you're starting:
 | Arpeggio | The notes of a chord played one at a time. |
 | Backing | Playing chords and rhythm under someone else's melody. |
 | Baseline | A first recording you compare against later. |
+| Bass order | Keeping the alternating bass in sequence. Re-hitting the bass in the strum, or the wrong bass after a run, breaks it (error code B). |
 | Blocked practice | Repeating one small thing in a loop until it's clean, before mixing it into the tune. |
 | Boom-chuck | A bass note on the beat ('boom'), then a strum of the higher strings ('chuck'). The basic bluegrass and old-time backing. |
 | Bottleneck | The one spot that's holding the whole tune back. You fix that first. |
@@ -94,17 +100,22 @@ Special days: **Diagnostic:** Today is a one-off check of where you're starting:
 | Chunking | Learning a tune in small pieces (2 bars, then 4) and joining them. |
 | Click | The Backing Guitar page's tick on every beat. Switch it on with the Metronome toggle. |
 | Cold | Without warming up on that tune first. It shows what you really remember. |
+| Crash and wait | A kick-off: one big strum on beat 1, let it ring, and come in with the rhythm on beat 4. |
 | Crosspicking | A rolling pick pattern across three strings that sounds like banjo rolls. |
 | Dancer test | Would you happily dance to your recording? As a dancer, you're the expert judge. |
+| Double strum | Two strums in a row on a strong beat, in place of bass–strum. Good for starting, ending, and now and then marking a chord change. |
 | Drone | A note left ringing under the melody, like bagpipes. |
 | Dropped D | Tune the lowest string down from E to D for a deep D drone. |
 | Eighth notes | Two notes per beat. |
 | Error codes | Label each mistake: L left hand, P pick direction, X wrong string, T timing, M memory, C late chord change. |
 | Fingerstyle | Playing with thumb and fingers instead of a pick. The thumb usually keeps the bass. |
 | First position | Your fretting hand near the end of the neck, covering frets 1–4. |
+| G run | The classic bluegrass bass run that closes a phrase in G. It ends on a high G, so the next bass note is the D. |
 | Gate | This week's pass criteria. Pass them cold on Sunday to move on. |
 | Hammer-on | Sound a second note by tapping a fretting finger down, with no pick stroke. |
+| Hammer-strumma | Strumming a chord while hammering a finger onto it, so the chord seems to bloom. |
 | Jig picking | A jig beat splits in three. Pick down-up-down for each group of three. |
+| Kick-off | How you start a tune so the band hears beat 1. |
 | Lilting | Singing a tune to nonsense syllables ('diddly-dee'), the way dancers carry tunes in their heads. |
 | Mode | A scale flavour between major and minor. Dorian sounds minor but brighter; Mixolydian sounds major with a lowered 7th note. |
 | Muted strum | Rest your fretting hand lightly on the strings so a strum makes a 'chk' instead of a chord. You hear only the rhythm. |
@@ -120,12 +131,14 @@ Special days: **Diagnostic:** Today is a one-off check of where you're starting:
 | Reliable tempo | The fastest speed at which you can play it cleanly twice in a row. Not your best-ever single attempt. |
 | Retention check | Playing an older tune cold to make sure it hasn't faded. |
 | Road map | The order the parts are played in, e.g. AABBAACC. |
+| Rolling rhythm | Two bass notes, then two strums. Fills out the middle of the sound on slower songs. |
 | Set | Two or three tunes played back to back without stopping, as at a session. |
 | Seventh chord | A chord with one extra note that pulls toward the next chord. Written D7, A7 and so on. |
 | Slide | Move a fretted finger along the string to the next note while it rings. |
 | String crossing | Moving the pick from one string to another in the middle of a melody. |
 | String skip | Jumping the pick over a string to reach the next one. |
 | Survival, solid, musical | Survival: you get through it. Solid: reliable and in time. Musical: it also sounds good. |
+| Swell | Getting a little louder on the rhythm in the gap after a sung line, then settling back. |
 | Swing | Playing pairs of notes long-short instead of even. That lilt is what makes a hornpipe. |
 | Syncopation | Accents that land between the beats, as in bossa nova. |
 | TAB | Guitar notation: six lines for the strings, with numbers for frets. |

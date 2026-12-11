@@ -16,6 +16,8 @@ Or open `index.html` in any browser, on a phone or a computer. There's no build 
 
 Version 2 is one private app for the whole practice loop: a daily session built from what you can actually play, the full play-along player, a map of all 52 lessons, mastery checks with optional recordings, streaks and progress, a metronome with a speed trainer, and tuning notes. It only opens when you're signed in to claude.ai as its owner. The design is in [docs/proposal-v2-learner-centric.md](docs/proposal-v2-learner-centric.md) and the source is in [app/](app/).
 
+The app also has a book viewer: activities that cite *The Bluegrass Rhythm Guitar Manual* ("Hatfield p. 16") open the book at that page inside the app. The PDF is copyrighted, so it's kept out of this repo in the git-ignored `private/` folder and published only with the private app (see [docs/curriculum/README.md](docs/curriculum/README.md)).
+
 After changing `index.html` or the curriculum, rebuild it with `node app/build.mjs`. That writes `app/dist/practice.html`, and `node app/serve.mjs` previews it at http://localhost:8765.
 
 ### Version 1

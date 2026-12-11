@@ -28,7 +28,7 @@ Counts below come from the songbook data (the 53 backed tunes on the Backing Gui
 | Hornpipe swing (R13, L12) | 3 (+ dotted marches 2) | Thin |
 | Polka (R9) | 2 | Thin |
 | Songs/accompanying a singer (R17) | 7 songs (incl. 2 bossa) | Adequate, but mostly airs; few bluegrass vocal songs |
-| Bass runs, walk-ups, G run (R11) | 1 (#36) | **Weak** |
+| Bass runs, walk-ups, G run (R11) | 1 (#36), plus the Hatfield manual (pp. 16–22) and #101–#105 | **Covered** (was weak) |
 | Fills in rhythm (R14) | 1 (#36) | **Weak** |
 | Ornaments (L11) | Rolls/triplets in 6–8 tunes' notation, none arranged for guitar | Weak (no guitar-specific ornament model) |
 | Position playing (L10) | 10+ tunes need it | Strong (but no graded intro) |
@@ -98,7 +98,7 @@ Kept to the minimum that fills a gap the existing book can't. Public-domain trad
 |---|---|---|---|
 | M3–M4 bluegrass fiddle tunes | **Angeline the Baker** (D), **Old Joe Clark** (A, capo 2), **Boil Them Cabbage Down** (A or G) | All three are named in the research as standard beginner flatpicking tunes; simple, repetitive, jam-common | Q1 wk 12 / Q2 alternatives to Spootiskerry, Soldier's Joy |
 | M5–M6 bluegrass core | **Whiskey Before Breakfast** (D), **Salt Creek** (A) | Named in the research as must-know flatpicking repertoire | Q4 / year 2 |
-| G runs and vocal bluegrass rhythm | Two or three 3-chord public-domain gospel/bluegrass songs with G runs (for example **Will the Circle Be Unbroken**, **Wabash Cannonball**, **Down in the Valley**) | Bluegrass rhythm is mostly song accompaniment; the book has almost none | Q2 |
+| G runs and vocal bluegrass rhythm | Two or three 3-chord public-domain gospel/bluegrass songs with G runs (for example **Will the Circle Be Unbroken**, **Wabash Cannonball**, **Down in the Valley**) | Bluegrass rhythm is mostly song accompaniment; the book has almost none | Q2 **Now covered:** the Hatfield manual's walks and G runs (pp. 16–22), with Wabash Cannonball, Will the Circle Be Unbroken and three more vocal standards added to the player as chord-only backings (#101–#105, weeks 8, 14, 25 and 38). |
 | Crosspicking | One crosspicking etude on G–C–D (any method book or online lesson) | No material exists in the book | Q4 wk 45 |
 | Irish session strum and dropped D | A short exercise sheet: reel and jig strum patterns; dropped-D D/G/A voicings for #23 and #47 | The book's only accompaniment model is boom-chick | Q3 wks 27, 37 |
 | Beginner fingerstyle | Fingerstyle variants of #51 and #30 (thumb-bass; waltz p-i-m) | Bridges to bossa | Q3 wk 35 |

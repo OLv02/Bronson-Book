@@ -7,7 +7,7 @@ Part of the [Bronson Book guitar curriculum v1.0](README.md).
 - **It's a provisional roadmap, not a calendar** (Rule F1). Each week's *Mastery* line is the gate. If you pass early, use the *Adaptation: faster* line. If you don't pass, repeat or use *Adaptation: slower* and push the rest of the plan back. A 52-week plan that takes 60–70 weeks is normal and fine.
 - **Workload:** written for about **30 minutes a day, 6 days a week**. The 15, 45 and 60-minute versions in [file 8](08-practice-templates.md) say what to cut or add.
 - **Tempos** are the Backing Guitar page's numbers: quarter-note bpm for 4/4 and 2/4, dotted-quarter bpm for 6/8. Session reels run at roughly 180–220 and jigs at 100–120. Year-1 targets are deliberately far below that (Rule F3).
-- **The weekly cycle** (Mon baseline → Sun cold test) and the deliberate-practice block template are in [file 8](08-practice-templates.md). Error codes (L, P, X, T, M, C) are defined there too.
+- **The weekly cycle** (Mon baseline → Sun cold test) and the deliberate-practice block template are in [file 8](08-practice-templates.md). Error codes (L, P, X, T, M, C, and B for bass order) are defined there too.
 - **Every week contains rhythm work** (Rule F10), even when the primary tune is a melody.
 - Song numbers are songbook IDs. "R" = rhythm role, "M" = melody role. Skill codes refer to [file 4](04-skill-tree.md). Detailed song plans for core tunes are in [file 7](07-song-prescriptions.md).
 
@@ -51,28 +51,31 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Musical application:** Lilt #53, then play bars 1–4 over the page backing at 60 with the melody volume up.
 - **Mastery:** G–C ≥ 20 clean changes/min; 60 s at 70 with no lost beat; #53 bars 1–4 from memory.
 - **Adaptation:** *Faster:* add Em and Am and the whole melody. *Slower:* strum only on beat 1 (three beats to prepare each change); melody bars 1–2.
+- **Book (Hatfield):** p. 5 How to read TAB; p. 7 How to read chord charts; p. 8 Chord list.
 
 #### Week 2: D and D7; boom-chuck begins
 - **Learning objective:** Change G–C–D on the beat; separate bass from strum.
 - **Primary:** #4 Redwing (R); #53 (M, full).
 - **Supporting:** —
 - **Technical focus:** R2 (D, D7, A5), R3, R4 intro, E2.
-- **Deliberate practice:** One-minute G–D and C–D; boom-chuck on G alone, then G–C; E2: with the page melody on and guitar off, call "1 / 4 / 5" each bar.
+- **Deliberate practice:** One-minute G–D and C–D; boom-chuck on G alone, then G–C; E2: with the page melody on and guitar off, call "1 / 4 / 5" each bar; keep the bass out of the strum (Hatfield p. 12); E2 prediction: guess where the chords change from the four lines of a verse, then check by ear (Hatfield p. 9)
 - **Review:** #53 rhythm.
 - **Musical application:** Back the Redwing verse with downstrums at 70, then boom-chuck.
 - **Mastery:** G–D ≥ 25/min; Redwing verse at 70 with no stop; #53 full melody from memory.
 - **Adaptation:** *Faster:* alternating bass on G. *Slower:* strum on beats 1 and 3 only.
+- **Book (Hatfield):** p. 9 Poetry and chords; p. 12 Standard 4/4 rhythm, alternating bass. Think first: “Play the version with the bass re-hit in the strum. What happens to the bass line?”
 
 #### Week 3: A real reel backing
 - **Learning objective:** Boom-chuck through a full AABB reel without losing the form.
 - **Primary:** #19 Big John McNeil (R, capo 2).
 - **Supporting:** #4 Redwing (M, verse).
 - **Technical focus:** R4, R3, E3.
-- **Deliberate practice:** Bass-string targeting with eyes closed (G = 6th, C = 5th, D7 = 4th); bars 7–8 cadence loop (G–C | D7–G); count parts aloud.
+- **Deliberate practice:** Bass-string targeting with eyes closed (G = 6th, C = 5th, D7 = 4th); bars 7–8 cadence loop (G–C | D7–G); count parts aloud; root bass per chord, two options on G and D (Hatfield p. 12)
 - **Review:** #53, #4 (R).
 - **Musical application:** Full AABB with the page at 80; say "A", "B" on each section's first downbeat.
 - **Mastery:** Big John at 80 with no lost beat and correct bass string ≥ 90%; Redwing verse melody from memory at 70.
-- **Adaptation:** *Faster:* 90–100 bpm with alternating bass. *Slower:* one chord per bar (G G G D7 | G G C D7).
+- **Adaptation:** *Faster:* 90–100 bpm with alternating bass, or swap between the three 4/4 patterns every 4 bars (Hatfield p. 13). *Slower:* one chord per bar (G G G D7 | G G C D7).
+- **Book (Hatfield):** p. 12 Standard 4/4 rhythm, alternating bass; p. 13 Three 4/4 patterns; Wabash Cannonball. Listen to Lester Flatt, Jimmy Martin, Tony Rice, Del McCoury, Larry Sparks and Russell Moore for the rhythm sound.
 
 #### Week 4: Eighth notes and the polka (Monthly check #1)
 - **Learning objective:** Strict alternate picking in eighths; polka backing.
@@ -91,12 +94,13 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Learning objective:** Root–fifth alternating bass on G, C and D in a 12-bar loop; recover after an error.
 - **Primary:** #36 Country Bluegrass Jam in G, **Level 1** (bass–strum with alternating bass).
 - **Supporting:** #28 (M, B part).
-- **Technical focus:** R5, E8.
-- **Deliberate practice:** Alternation per chord (G 6→4, C 5→4, D 4→5) for 8 bars each; **stop-and-re-enter drill:** stop deliberately, re-enter on the next downbeat.
+- **Technical focus:** R5, E8, R20 intro.
+- **Deliberate practice:** Alternation per chord (G 6→4, C 5→4, D 4→5; on C, B7 and F lift a finger and move it to reach the second bass note, Hatfield p. 12) for 8 bars each; **stop-and-re-enter drill:** stop deliberately, re-enter on the next downbeat; kick-off: a double strum on beat 1, or crash beat 1 and come in on beat 4; ending: a double strum on a strong beat (Hatfield pp. 20–21).
 - **Review:** #19, #4.
 - **Musical application:** #36 with the page (alternating-bass toggle on) at 80, then with the YouTube reference.
-- **Mastery:** Two #36 loops at 80 with alternating bass matching the page's orange ring; re-entry within 1 beat 4 times out of 5.
+- **Mastery:** Two #36 loops at 80 with alternating bass matching the page's orange ring; re-entry within 1 beat 4 times out of 5; Kick off and end #36 with the player at 90, the backing in clearly on beat 1, 5 of 5.
 - **Adaptation:** *Faster:* the first walk-up (bar 4, 0-1-2) early. *Slower:* alternate on G only.
+- **Book (Hatfield):** p. 12 Standard 4/4 rhythm, alternating bass; p. 20 Kick-offs; p. 21 Endings. Think first: “The standard pattern strums on beat 2. How will the band know where beat 1 is?”
 
 #### Week 6: Minor key; sing and strum
 - **Learning objective:** Am in context (C–Am–G); a minor-key melody; accompany your own voice.
@@ -114,33 +118,36 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Primary:** #56 Fiddle Fingers (R) and #49 The Spey in Spate (R), **Regular chords** mode, no capo.
 - **Supporting:** #19 Big John in D-family shapes (transposition).
 - **Technical focus:** R10, R3, R5.
-- **Deliberate practice:** D–A and D–G one-minute changes; A7 vs A; play Big John's 1–4–5 in G shapes, then D shapes.
+- **Deliberate practice:** D–A and D–G one-minute changes; A7 vs A; play Big John's 1–4–5 in G shapes, then D shapes; capo chart: say which key a G, C or D shape sounds in with the capo at frets 1–5, then the capo quiz (Hatfield pp. 10–11)
 - **Review:** #51, #4.
 - **Musical application:** Back Fiddle Fingers with alternating bass at 80 (D: 4th→5th string; A: 5th→4th).
-- **Mastery:** D–A ≥ 25/min; Spey and Fiddle Fingers loops at 80 with no lost beat.
+- **Mastery:** D–A ≥ 25/min; Spey and Fiddle Fingers loops at 80 with no lost beat; Capo quiz: 3 of 3 correct, cold.
 - **Adaptation:** *Faster:* Bm substitute (x2443x triad) for later tunes. *Slower:* A7 instead of A everywhere.
+- **Book (Hatfield):** p. 10 Roman numerals and progressions; p. 11 Using a capo, and the capo quiz. Think first: “Why might a second guitarist capo at 2 in the key of D?”
 
 #### Week 8: Consolidation (Monthly check #2)
 - **Learning objective:** Close the biggest gap in the log; build stamina and form tracking.
 - **Primary:** #2 The Mason's Apron (R): ten parts over one loop.
-- **Supporting:** The weakest item from your log.
+- **Supporting:** The weakest item from your log; #101 Wabash Cannonball (R, from the Hatfield manual).
 - **Technical focus:** E3, R4 endurance.
 - **Deliberate practice:** The month's worst change pair (from the log), 3 × 1 minute daily.
-- **Review:** All Q1 repertoire, cold.
-- **Musical application:** **Dancer test:** record Big John or Mason's Apron and judge whether you could dance to it.
-- **Mastery:** Mason's Apron, all 10 parts at 90 without losing your place. Monthly check #2 completed.
+- **Review:** All Q1 repertoire, cold; #101.
+- **Musical application:** **Dancer test:** record Big John or Mason's Apron and judge whether you could dance to it. Then #101 Wabash Cannonball at 85, swapping between the three 4/4 patterns (Hatfield p. 13).
+- **Mastery:** Mason's Apron, all 10 parts at 90 without losing your place. Wabash Cannonball at 85 with no lost beat. Monthly check #2 completed.
 - **Adaptation:** *Faster:* start week 9 early. *Slower:* repeat week 7 material.
+- **Book (Hatfield):** p. 13 Three 4/4 patterns; Wabash Cannonball.
 
 #### Week 9: Waltz time; tempo and key changes
 - **Learning objective:** 3/4 boom-chuck-chuck; boom-chuck at a faster tempo; follow a key change.
 - **Primary:** #30 My Cape Breton Home (R).
 - **Supporting:** #24 Rubber Dolly (R, capo 5, tempo ladder) and #14 Reel de Montréal / Sherbrooke (R, key change).
 - **Technical focus:** R7, R4 at tempo.
-- **Deliberate practice:** Count "BOOM chuck chuck"; alternate the bass bar by bar; Rubber Dolly tempo ladder 90 → 100 → 110 (move up only after 2 clean passes).
+- **Deliberate practice:** Count "BOOM chuck chuck"; alternate the bass bar by bar; Rubber Dolly tempo ladder 90 → 100 → 110 (move up only after 2 clean passes); waltz patterns 1–3: bass then two strums, alternating the bass every two bars (Hatfield p. 28)
 - **Review:** #56/#49 (R), #51.
-- **Musical application:** Cape Breton Home along with its recording; switch to the page with the harmony line.
+- **Musical application:** Cape Breton Home along with its recording; switch to the page with the harmony line. Then Blue Moon of Kentucky from the book at 90 with the click (Hatfield p. 29)
 - **Mastery:** #30 full ABAB at 100; Rubber Dolly at 110 with no lost beat; Montréal → Sherbrooke shape change on time.
 - **Adaptation:** *Faster:* the #30 melody in the enjoyment slot. *Slower:* drop #14.
+- **Book (Hatfield):** p. 28 Waltz time, patterns 1–5; p. 29 Blue Moon of Kentucky.
 
 ### Phase 1C: 6/8 and continuous eighths (weeks 10–13)
 
@@ -176,6 +183,7 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Musical application:** The 45 bpm play-along, then the page at matching speed.
 - **Mastery:** A part with the 45 track, 2 clean passes in a row.
 - **Adaptation:** *Faster:* B part. *Slower:* A part bars 1–4 only.
+- **Book (Hatfield):** p. 32 C and G major scales, with relative minors.
 
 #### Week 13: Q1 consolidation (Quarterly assessment #1)
 - **Learning objective:** Prove retention; recalibrate Q2.
@@ -197,13 +205,14 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 #### Week 14: First complete reel; walk-ups
 - **Learning objective:** A full reel from memory; bass walk-ups landing on beat 1.
 - **Primary:** #46 Spootiskerry (M, full) and #36 **Level 2** (walk-ups).
-- **Supporting:** —
+- **Supporting:** #102 Will the Circle Be Unbroken (R, from the Hatfield manual).
 - **Technical focus:** L6, E3 (AAB form, 16-bar B), R11.
-- **Deliberate practice:** Chunk the B part in 4-bar units (memorize 1–4, 5–8, then join); walk-up 0-1-2 into C, timed so C lands on 1.
+- **Deliberate practice:** Chunk the B part in 4-bar units (memorize 1–4, 5–8, then join); walk-up 0-1-2 into C, timed so C lands on 1 (Hatfield p. 16); then walk into G and D the same way, by scale or chromatically (Hatfield pp. 18–19).
 - **Review:** #26, #30, #19.
-- **Musical application:** #46 with the 65 bpm track; #36 L2 at 80.
-- **Mastery:** #46 from memory with the 65 track; walk-ups 5 of 5 on beat.
+- **Musical application:** #46 with the 65 bpm track; #36 L2 at 80; #102 Will the Circle Be Unbroken at 85 with walks into C and G (Hatfield p. 17)
+- **Mastery:** #46 from memory with the 65 track; walk-ups 5 of 5 on beat; G run returns to the D bass, 5 of 5 at 90; Walk into C, G and D landing on beat 1, 5 of 5 at 90.
 - **Adaptation:** *Faster:* the 85 bpm track. *Slower:* B part bars 1–8 only.
+- **Book (Hatfield):** p. 16 Walking to the next chord; p. 17 Will the Circle Be Unbroken; p. 18 Chromatic and scale walks; p. 19 Walking inside the chord; p. 22 G runs in five keys. Day 3: G run day: the G run in the key of G, slowly, then straight back into boom-chuck. The run ends on a high G, so the next bass note is the D, not a low G (Hatfield p. 22). Loop it into 2 bars of rhythm, 10 times. Think first: “You've walked into C. How would you walk into Em?” “The run ends on a high G. Which bass note comes next?” Listen to Lester Flatt, Jimmy Martin, Tony Rice, Del McCoury, Larry Sparks and Russell Moore for the rhythm sound.
 
 #### Week 15: Adjacent crossings in D
 - **Learning objective:** Cross between the D and G strings on every note without hitting the wrong string.
@@ -215,6 +224,7 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Musical application:** #33 A part with the page at 70.
 - **Mastery:** A part at 70, 2 clean passes; ≤ 1 X-code error per pass.
 - **Adaptation:** *Faster:* B part. *Slower:* bar 1 and bar 5 only, at 60.
+- **Book (Hatfield):** p. 33 D and A major scales, with relative minors; p. 34 E major scale; the chromatic scale.
 
 #### Week 16: Full Soldier's Joy; swap roles
 - **Learning objective:** Full tune; switch between melody and rhythm in real time.
@@ -290,12 +300,13 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Learning objective:** Chain of dominant 7ths; country bass walks in 3/4.
 - **Primary:** #5 The Tennessee Waltz (R, capo 7).
 - **Supporting:** #5 melody (recreational).
-- **Technical focus:** R15, R7, R11.
-- **Deliberate practice:** E7 → A7 → D7 → G chain, one bar each, 2 min; walk G→C in 3/4 (bass G-A-B → C).
+- **Technical focus:** R15, R7, R11, R21 intro.
+- **Deliberate practice:** E7 → A7 → D7 → G chain, one bar each, 2 min; walk G→C in 3/4 (bass G-A-B → C; Hatfield pp. 16–19); rolling waltz, waltz patterns 4–5 (Hatfield p. 28); first look at rolling rhythm in 4/4: bass, bass, strum, strum on G, C and D (Hatfield p. 24).
 - **Review:** #30, #36 L2.
 - **Musical application:** Back the recording; sing if you like.
 - **Mastery:** #5 verse and bridge at 100 with no gaps at the 7th chords.
 - **Adaptation:** *Faster:* open-D version with F♯7 as a partial. *Slower:* one-finger E7/A7 cheats.
+- **Book (Hatfield):** p. 16 Walking to the next chord; p. 17 Will the Circle Be Unbroken; p. 18 Chromatic and scale walks; p. 19 Walking inside the chord; p. 24 Rolling rhythm; p. 28 Waltz time, patterns 1–5.
 
 #### Week 23: Saint Anne's (A part)
 - **Learning objective:** Three-string arpeggio crossings in a D reel; the full A chord.
@@ -322,13 +333,14 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 #### Week 25: Fills and trading
 - **Learning objective:** Hammer-ons, pull-offs and slides inside rhythm; jam-style trading.
 - **Primary:** #36 **Level 3** (full TAB).
-- **Supporting:** #31 Orange Blossom Special (R, recreational: the train vamp on D7).
+- **Supporting:** #31 Orange Blossom Special (R, recreational: the train vamp on D7); #103 Bury Me Beneath the Willow (R, from the Hatfield manual).
 - **Technical focus:** R14, L9.
-- **Deliberate practice:** Bar 1 pull-off, bar 5 hammer-on, bar 7 slide; one fill per 4 bars, landing on the downbeat.
-- **Review:** #33, #7.
-- **Musical application:** **Jam simulation:** page loops #33; you play melody once, then rhythm with fills.
-- **Mastery:** #36 L3 at 80 with no delayed downbeats.
-- **Adaptation:** *Faster:* fills in #4 Redwing. *Slower:* walk-ups only.
+- **Deliberate practice:** Bar 1 pull-off, bar 5 hammer-on, bar 7 slide; one fill per 4 bars, landing on the downbeat; G runs in G, C, D, A and E, landing back on the right bass note (Hatfield p. 22); hammer-strumma: hammer onto the chord as part of the strum (Hatfield p. 23)
+- **Review:** #33, #7; #101, #102.
+- **Musical application:** **Jam simulation:** page loops #33; you play melody once, then rhythm with fills. Then #103 Bury Me Beneath the Willow at 85, combining walks, runs and hammer-strumma (Hatfield p. 23).
+- **Mastery:** #36 L3 at 80 with no delayed downbeats; Bury Me Beneath the Willow at 85 with each G run returning to the D bass.
+- **Adaptation:** *Faster:* fills in #4 Redwing; or the modern sound: muted-A G, Cadd9 for C and a double strum on chord changes (Hatfield pp. 30–31). It's also the style to aim for when you rate a rhythm check Solid and musical. *Slower:* walk-ups only.
+- **Book (Hatfield):** p. 22 G runs in five keys; p. 23 Hammer-strumma; Bury Me Beneath the Willow; p. 30 A modern bluegrass rhythm sound; p. 31 Modern rhythm techniques.
 
 #### Week 26: Q2 consolidation (Quarterly assessment #2)
 - **Learning objective:** Retention; first external feedback.
@@ -475,13 +487,14 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 #### Week 38: Following a singer
 - **Learning objective:** The F chord; accompany a mixed-meter vocal line.
 - **Primary:** #52 The Parting Glass (R, capo 2).
-- **Supporting:** #9 Ashokan Farewell (recreational, phrasing).
-- **Technical focus:** R16, R17, E10.
-- **Deliberate practice:** Fmaj7 → mini F (xx3211); 1-minute C–F and Am–F changes; mark the 6/4 bars on the chart.
+- **Supporting:** #9 Ashokan Farewell (recreational, phrasing); #105 Poor Wayfaring Stranger and #104 Banks of the Ohio (R, from the Hatfield manual).
+- **Technical focus:** R16, R17, E10, R21.
+- **Deliberate practice:** Fmaj7 → mini F (xx3211); 1-minute C–F and Am–F changes; mark the 6/4 bars on the chart; rolling rhythm under a singer, mixed with standard rhythm (Hatfield pp. 24–26); swell the strum in the gap after a sung line (Hatfield p. 27)
 - **Review:** #51, #5.
-- **Musical application:** Accompany a recording or your own singing.
-- **Mastery:** Full #52 without losing the singer; F changes on time at 80.
+- **Musical application:** Accompany a recording or your own singing. Then #105 Poor Wayfaring Stranger and #104 Banks of the Ohio at 80, mixing standard and rolling rhythm
+- **Mastery:** Full #52 without losing the singer; F changes on time at 80; Poor Wayfaring Stranger mixing standard and rolling rhythm at 80 with no lost beat.
 - **Adaptation:** *Faster:* full F barre. *Slower:* Fmaj7 throughout.
+- **Book (Hatfield):** p. 24 Rolling rhythm; p. 25 Poor Wayfaring Stranger; p. 26 Combining techniques; Banks of the Ohio; p. 27 The swell; On and On.
 
 #### Week 39: Q3 consolidation (Quarterly assessment #3)
 - **Learning objective:** Retention; a session visit.
@@ -555,7 +568,8 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Review:** #7, #46.
 - **Musical application:** Jam simulation: rhythm → your break → rhythm.
 - **Mastery:** Two A-part versions back to back at 85.
-- **Adaptation:** *Faster:* a break for #7. *Slower:* one variation only.
+- **Adaptation:** *Faster:* a break for #7; in the rhythm passes, the modern sound: muted-A G, Cadd9 and double strums on the changes (Hatfield pp. 30–31). It's also the style to aim for when you rate a rhythm check Solid and musical. *Slower:* one variation only.
+- **Book (Hatfield):** p. 30 A modern bluegrass rhythm sound; p. 31 Modern rhythm techniques.
 
 #### Week 45: Crosspicking introduction
 - **Learning objective:** 3-string crosspicking rolls over chord shapes.
@@ -597,11 +611,12 @@ Weeks 1–4 have day-by-day plans in [file 11](11-first-four-weeks.md). The summ
 - **Primary:** #57 Danny Boy (M; R simplified).
 - **Supporting:** #9 Ashokan Farewell.
 - **Technical focus:** E10, R15, L10.
-- **Deliberate practice:** Phrase-peak crescendo; sustain long notes; chord set G, C, D7, Em, Am, A7.
+- **Deliberate practice:** Phrase-peak crescendo; sustain long notes; chord set G, C, D7, Em, Am, A7; on the rhythm passes, swell the strum in the space after each phrase (Hatfield p. 27)
 - **Review:** #52, #5.
 - **Musical application:** Record the air at musical level.
 - **Mastery:** Melody from memory at 70 with audible phrasing.
 - **Adaptation:** *Faster:* Bm and Cm. *Slower:* A section only.
+- **Book (Hatfield):** p. 27 The swell; On and On.
 
 #### Week 49: A real guitar arrangement (stretch)
 - **Learning objective:** Bluegrass flatpicking vocabulary from a printed arrangement.

@@ -31,6 +31,8 @@ flowchart LR
     R16 --> R17[R17 Following a singer]
     R19 --> R18[R18 Dropped D backing]
     R4 --> R13[R13 Hornpipe swing]
+    R4 --> R20[R20 Kick-offs & endings]
+    R5 --> R21[R21 Rolling rhythm]
   end
   subgraph Lead
     L1[L1 Pick & tone] --> L2[L2 Alternate picking]
@@ -65,6 +67,7 @@ flowchart LR
     F3 --> F5[F5 Chord-melody]
   end
   R4 --> F1
+  E8 --> R20
   R6 --> L14
   E2 --> R6
   L8 --> R14
@@ -79,22 +82,24 @@ flowchart LR
 | R1 | Pulse and steady strumming | — | Muted-string downstrokes with the page's metronome click, 60 s; count aloud "1 2 3 4" | Week 1 exercises; #53 | All | 60 s at 70 bpm with no lost beat, recorded and checked against the click | Everything |
 | R2 | Open chords, G family (G, C, D, D7, Em, Am) | R1 | Place–strum–lift–replace ×10; string-by-string check for buzzes | #53, #4, #19 | #28, #36, #30 | Each shape formed from silence in ≤ 2 s with all strings ringing (pluck test) | 40+ songbook tunes via capo |
 | R3 | Chord transitions | R2 | One-minute changes (count clean changes in 60 s); pivot/anchor fingers (G→D: ring finger stays; C→Am: two fingers stay) | #53, #4 | Every tune | ≥ 30 clean changes/min for each pair G–C, G–D, C–D, G–Em, Am–D; 16 consecutive changes on beat at 70 bpm | Everything |
-| R4 | Boom-chuck (bass–strum) in 4/4 | R1–R3 | Bass on the root, strum on 2 and 4, on one chord, then G–C–D | #19, #36 L1, #4 | #2, #14, #24, #49 | 90 s of #19 at 90 bpm with the page: correct root bass, distinct bass vs strum, no lost beat | Bluegrass, country, Ottawa Valley backing |
+| R4 | Boom-chuck (bass–strum) in 4/4 | R1–R3 | Bass on the root, strum on 2 and 4, on one chord, then G–C–D | #19, #36 L1, #4 | #2, #14, #24, #49, #101 (Hatfield pp. 12–13) | 90 s of #19 at 90 bpm with the page: correct root bass, distinct bass vs strum, no lost beat | Bluegrass, country, Ottawa Valley backing |
 | R5 | Alternating bass | R4 | Root–5th alternation per chord (G: 6th→4th string; C: 5th→4th; D: 4th→5th) | #36 L1 (page toggle) | #19, #4, #30 | One full #36 loop at 90 bpm with alternating bass on every chord, matching the page | Waltzes, country, bass runs |
 | R6 | Two changes per bar | R3 | Bar-split drill: G–C on beats 1/3; anticipation (lift on the "and" of 2) | #4 cadences, #29, #33 | #13, #43, #34, #47 | #29 at 100 bpm, every half-bar change on time | Polkas, hornpipes, Irish reels |
 | R7 | Waltz 3/4 (bass–strum–strum) | R4 | Count "BOOM chuck chuck" aloud; alternate bass bar-by-bar | #30 | #5, #9 | Full #30 form (ABAB) at 100 bpm, one chord per bar, no lost beat | Country waltzes, airs |
 | R8 | Jig 6/8 backing | R4, E6 | Say "ONE-two-three FOUR-five-six"; bass on 1, strum on 3, bass on 4, strum on 6 (page pattern); then the Irish D-U-D strum (R19) | #20, #26 | #3, #6, #21, #23, #32 | #3 backing at 90 bpm dotted-quarter; the dancer test passes (a jig, not a 4/4 shuffle) | All jigs |
 | R9 | Polka 2/4 backing | R4 | Bass–strum on eighths; accent the off-beat | #28 | #29 | #28 at 110 bpm with clear off-beat accents | Polkas, slides, fast songs |
 | R10 | Open D family and transposition (D, A, A7, G, Em, Bm substitute; capo ↔ open; Nashville numbers) | R2, R3 | Play one Nashville line (1–4–5) in G shapes, then D shapes; D–A, D–G, A–D changes | #49, #56 | #7, #33, #23, #47 | Any 1–4–5 chart from the page played in both G-family and D-family shapes; ≥ 30 D–A changes/min | Every key; session flexibility |
-| R11 | Bass runs and walk-ups (G→C walk 0-1-2; D→G; the G run) | R5 | #36 bars 2, 4, 10; walk-ups between any two chords a 4th apart | #36 L2 | #5, #4, #30 | Walk-ups land on beat 1 of the new chord in 4/4 loops at 90 bpm, 5/5 times | Country, bluegrass, Ottawa Valley |
+| R11 | Bass runs and walk-ups (G→C walk 0-1-2; D→G; the G run) | R5 | #36 bars 2, 4, 10; walk-ups between any two chords a 4th apart | #36 L2 | #5, #4, #30, #102, #103 (G runs and walks, Hatfield pp. 16–22) | Walk-ups land on beat 1 of the new chord in 4/4 loops at 90 bpm, 5/5 times | Country, bluegrass, Ottawa Valley |
 | R12 | Minor and modal backing (i–♭VII, Dorian, Mixolydian ♭VII) | R6, R10 | Em–D, Am–G, D–C loops; sing the tonic over them | #51, #32, #6 | #41, #40, #25, #54, #44 | Back #41 and #32 with correct modal chords chosen **by ear**, 3 of 4 changes right on first hearing | Irish sessions; modal tunes |
 | R13 | Hornpipe swing backing | R4, L12 | Swing the chuck ("long-short"); alternate bass in dotted feel | #54 | #43, #42, #17 | #54 backing with swing a listener can identify (recorded) | Hornpipes, schottisches, Ottawa Valley clogs |
-| R14 | Fills inside rhythm (hammer-ons, pull-offs, slides, double-stop licks) | R11, L9 | #36 L3 bars 1, 5, 7; one fill per 4 bars only | #36 L3 | #31, #4 | #36 L3 at 80 bpm with fills that don't delay the next downbeat | Bluegrass and country rhythm |
+| R14 | Fills inside rhythm (hammer-ons, pull-offs, slides, double-stop licks) | R11, L9 | #36 L3 bars 1, 5, 7; one fill per 4 bars only | #36 L3 | #31, #4, #103 (hammer-strumma, Hatfield p. 23) | #36 L3 at 80 bpm with fills that don't delay the next downbeat | Bluegrass and country rhythm |
 | R15 | Dominant 7ths and secondary dominants (E7, A7, B7, G7) | R6 | Chain E7→A7→D7→G, one bar each | #5 | #57, #4, #52 | #5 verse with the E7–A7–D7 chain at 100 bpm, no gaps | Country, songs, airs |
 | R16 | F and barre chords (Fmaj7 → mini F → full F; Bm) | R15 | Fmaj7 (xx3210) → F triad (xx3211) → full barre; daily 1-minute barre hold | #52 | #57, #38 (Dm), Regular-chords mode | Mini-F in #52 changes on time at 80 bpm; full barre is a year-2 target | Songs, Irish minor keys |
 | R17 | Accompanying a singer (irregular phrase lengths) | R16, E3 | Sing and strum #51; follow a recording that stretches phrases | #51, #38, #52 | #48, #57 | #52 played under a recording without losing the singer through 4/4–6/4 changes | Songs, sessions |
 | R18 | Dropped D accompaniment (DADGAD in year 2) | R19, R10 | Retune; D drone with moving top voice; D–G–A shapes in dropped D | Q3 module (external material) | #23, #47, #33 | Back one D jig and one D reel in dropped D at 2/3 of target tempo | Celtic guitar |
 | R19 | Irish session strum (reel: D-U eighths with accents; jig: D-U-D D-U-D) | R8, R12 | Muted reel and jig strums at 60/80/100 bpm | #41, #6 | #3, #23, #29 | Reel and jig strums alternating every 8 bars on cue, no lost beat | Irish/Scottish sessions |
+| R20 | Kick-offs and endings (make beat 1 unmistakable at the start; finish on a full strum on a strong beat) | R4, E8 | Start with a double strum on beat 1, or crash beat 1 and wait until beat 4 to come in; end with a double strum on a strong beat, or backbeat strums with no bass (Hatfield pp. 20–21) | Week 5; #36 | Every play-along from week 5; #101 Wabash Cannonball | Start and end three different tunes with the player at 90, the backing coming in clearly on beat 1, 5 of 5 times | Every jam, band and singer tune |
+| R21 | Rolling rhythm (two bass notes, then two strums) | R5 | Bass–bass–strum–strum held on each basic chord, slowly; then swap between it and standard bass–strum every 4 bars (Hatfield pp. 24–26) | Week 22 | #105 Poor Wayfaring Stranger, #104 Banks of the Ohio, rolling waltz (Hatfield p. 28) | #105 Poor Wayfaring Stranger mixing standard and rolling rhythm at 80 with no lost beat | Slow songs, waltzes, backing a singer |
 
 ## 4.3 Lead and melody track
 
@@ -145,7 +150,7 @@ flowchart LR
 
 | Competency | Gap | Plan |
 |---|---|---|
-| **R11 the G run / bluegrass bass runs** | Only #36's walk-ups; no vocal bluegrass standard with G runs | Add 2–3 three-chord bluegrass songs (file 10) |
+| **R11 the G run / bluegrass bass runs** | Only #36's walk-ups; no vocal bluegrass standard with G runs | **Covered** by the Hatfield manual: walks (pp. 16–19), G runs in five keys (p. 22), and the vocal standards added to the player as #101–#105 (weeks 14 and 25) |
 | **R18 Dropped D / DADGAD** | No entry in an alternate tuning | Q3 exercise module; add one dropped-D arrangement |
 | **R19 Irish session strum** | The page plays a boom-chick for every tune type, which is Ottawa Valley/old-time style, not Irish session style | Exercises from Q3; suggested page feature (file 10) |
 | **L13 Crosspicking** | No crosspicking material | Q4 external etude; add a crosspicked arrangement (file 10) |

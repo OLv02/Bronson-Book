@@ -121,7 +121,24 @@ for (const line of skillMd.split(/\r?\n/)) {
   skills.push({ id: m[1], track: m[1][0], name, pre: codes(pre).filter(c => c !== m[1]), intro: say(intro), mastery: say(mastery), transfer,
     tunes: [...new Set([...tunes(by), ...tunes(reinf)])], by });
 }
-if (skills.length !== 49) throw new Error("Expected 49 skills, found " + skills.length);
+if (skills.length !== 51) throw new Error("Expected 51 skills, found " + skills.length);
+
+// ---------- books ----------
+// Page references only: the books themselves are never in git. Their Drive links live in private/books.local.json.
+const books = JSON.parse(read("app/data/books.json"));
+const local = fs.existsSync(path.join(root, "private/books.local.json")) ? JSON.parse(read("private/books.local.json")) : {};
+const BOOKREF = /\((Hatfield) pp?\. (\d+)(?:\s*[–-]\s*(\d+))?/g;
+function checkPages(where, t) {
+  for (const m of String(t || "").matchAll(BOOKREF)) {
+    const b = books[m[1].toLowerCase()], a = +m[2], z = +(m[3] || m[2]);
+    if (!b || a < 1 || z > b.pages || z < a) throw new Error("Bad book reference in " + where + ": " + m[0]);
+  }
+}
+for (const [id, b] of Object.entries(books)) {
+  for (const [pg] of b.contents) if (pg < 1 || pg > b.pages) throw new Error(id + " contents page out of range: " + pg);
+  for (const [sk, pgs] of Object.entries(b.skills)) { if (!skills.some(x => x.id === sk)) throw new Error("Unknown skill in book map: " + sk); pgs.forEach(pg => { if (pg < 1 || pg > b.pages) throw new Error("Page out of range: " + pg) }) }
+}
+skills.forEach(k => checkPages("skill " + k.id, k.intro + " " + k.mastery));
 
 // Short names a check might use for a tune (the plan writes "Big John at 80" as often as "#19 at 80").
 const SBdata = JSON.parse(/const SB=(\{[\s\S]*?\});\n/.exec(pScript)[1]);
@@ -133,12 +150,12 @@ for (const [n, t] of Object.entries(titles)) {
   const short = words.slice(0, Math.min(2, words.length)).join(" ");
   if (short.length >= 5 && +n !== 10) aliases.push([short.toLowerCase(), +n]); // #10 duplicates #2
 }
-aliases.push(["washerwoman", 3], ["montréal", 14], ["sherbrooke", 14], ["cape breton", 30], ["redwing", 4], ["spey", 49],
+aliases.push(["wabash", 101], ["circle be unbroken", 102], ["bury me", 103], ["banks of the ohio", 104], ["wayfaring", 105], ["washerwoman", 3], ["montréal", 14], ["sherbrooke", 14], ["cape breton", 30], ["redwing", 4], ["spey", 49],
   ["tarbolton", 41], ["frost", 23], ["cuckoo", 54], ["fisher", 43], ["parting glass", 52], ["danny boy", 57],
   ["temperance", 55], ["spootiskerry", 46], ["swallowtail", 6], ["rakes", 32], ["tennessee", 5], ["growling", 40]);
 
 const MEL = /melody|from memory|\bA part\b|\bB part\b|picking|D-U-D|shift|ornament|variation|version|figure|pinch|triplet|arpeggio|crossing|by ear|hornpipe|break/i;
-const RHY = /backing|rhythm|boom|bass|strum|changes|chuck|alternating|walk-up|fills|comp|accompan|singer|loop|verse at|form|road map|waltz|F changes|dropped D/i;
+const RHY = /backing|rhythm|boom|bass|strum|changes|chuck|alternating|walk-up|fills|comp|accompan|singer|loop|verse at|form|road map|waltz|F changes|dropped D|walk into|G run/i;
 function roleOf(t) {
   const m = MEL.test(t), r = RHY.test(t);
   if (/rhythm .* and melody|melody .* and backing|backing .* melody/i.test(t)) return "B";
@@ -155,6 +172,7 @@ function tunesIn(t, fallback) {
   return [...ids];
 }
 function metricOf(t) {
+  if (/capo quiz/i.test(t)) return { kind: "quiz", quiz: "capo", target: 3, unit: "correct" };
   const count = /≥\s*(\d+)\s*(?:clean\s*)?(?:changes)?\/?min/i.exec(t) || /≥\s*(\d+)\/min/i.exec(t);
   if (count) return { kind: "count", target: +count[1], unit: "changes/min" };
   const tempo = /\bat (\d{2,3})\b/.exec(t);
@@ -188,25 +206,35 @@ const lessons = plan.weeks.map(w => {
     let sk = focus.filter(c => role === "B" || (role === "R" ? /^[RE]/.test(c) : /^[LEF]/.test(c)));
     if (pulse) sk = ["R1"];
     else if (count) sk = ["R3", ...focus.filter(c => c === "R10")];
+    if (/capo quiz/i.test(text)) sk = ["R10"];
+    // The skills added from the Hatfield manual only count checks that actually train them.
+    const NEWSK = { R20: /kick off|kick-off|\bend\b|ending/i, R21: /rolling/i };
+    sk = sk.filter(c => !NEWSK[c] || NEWSK[c].test(text));
+    for (const [c, re] of Object.entries(NEWSK)) if (re.test(text) && focus.includes(c) && !sk.includes(c)) sk.push(c);
     if (role === "M" && !sk.some(c => c[0] === "L")) sk.push("L5");
     if (!sk.length) sk = focus.slice(0, 2);
     checks.push({ id: "w" + w.n + "c" + (checks.length + 1), text, role, tunes: tn, skills: sk, metric: metricOf(text) });
   });
   const note = plan.notes.weeks[String(w.n)] || {};
+  [w.dp, w.application, w.adaptation, w.mastery, w.review, ...Object.values(w.dayText || {})].forEach(t => checkPages("week " + w.n, t));
+  (w.refs || []).forEach(r => { const b = books[r.book]; if (!b || r.page < 1 || r.page > b.pages) throw new Error("Bad ref in week " + w.n + ": " + JSON.stringify(r)); });
   return { n: w.n, unit: uid, title: w.title.replace(/\s*\((Monthly check|Quarterly assessment)[^)]*\)/, ""), objective: w.objective,
     primary: w.primary, supporting: w.supporting, focus, dp: w.dp, review: w.review, application: w.application,
     adaptation: w.adaptation, primaryIds: w.primaryIds, supportIds: w.supportIds, checks, assess, checkpoint,
-    holds: note.holds || "", why: note.why || "", builds: note.builds || "" };
+    holds: note.holds || "", why: note.why || "", builds: note.builds || "",
+    refs: w.refs || [], think: w.think || null, dayText: w.dayText || null, listen: !!w.listen };
 });
 const tunes = Object.fromEntries(Object.entries(plan.tunes).map(([n, t]) => [n, { t: t.t, ty: t.ty, cls: t.cls }]));
-const CUR = { skills, units, lessons, daily: plan.daily, dayNotes: plan.notes.days, special: plan.notes.special, glossary: plan.notes.glossary, tunes, TRACK };
+Object.values(plan.daily).forEach(d => Object.values(d.days).flat().forEach(t => checkPages("daily plan", t)));
+const CUR = { skills, units, lessons, daily: plan.daily, dayNotes: plan.notes.days, special: plan.notes.special, glossary: plan.notes.glossary, tunes, TRACK, books };
 
 // ---------- assemble ----------
 const shell = fs.readFileSync(path.join(here, "src/shell.html"), "utf8");
 const css = fs.readFileSync(path.join(here, "src/app.css"), "utf8");
 const tools = fs.readFileSync(path.join(here, "src/tools.js"), "utf8");
 const app = fs.readFileSync(path.join(here, "src/app.js"), "utf8");
-const json = JSON.stringify(CUR).replace(/</g, "\\u003c");
+function assemble(cur) {
+const json = JSON.stringify(cur).replace(/</g, "\\u003c");
 const out = shell
   .replace("/*PLAYER_STYLE*/", () => pStyle.replace(/^<style>\n?|<\/style>$/g, ""))
   .replace("/*APP_STYLE*/", () => css)
@@ -217,8 +245,18 @@ const out = shell
   .replace("/*APP_SCRIPT*/", () => app);
 for (const k of ["PLAYER_STYLE", "APP_STYLE", "PLAYER_MARKUP", "CURRICULUM", "PLAYER_SCRIPT", "TOOLS_SCRIPT", "APP_SCRIPT"])
   if (out.includes(k)) throw new Error("Placeholder left in shell: " + k);
+return out;
+}
+const out = assemble(CUR);
 fs.mkdirSync(path.join(here, "dist"), { recursive: true });
 fs.writeFileSync(path.join(here, "dist/practice.html"), out);
+// The version to publish adds the private Drive links (the fallback when the PDF can't load). It stays in private/, out of git.
+if (Object.keys(local).length) {
+  const withLinks = JSON.parse(JSON.stringify(books));
+  for (const [id, v] of Object.entries(local)) if (withLinks[id]) Object.assign(withLinks[id], v);
+  fs.writeFileSync(path.join(root, "private/practice.html"), assemble(Object.assign({}, CUR, { books: withLinks })));
+  console.log("Wrote private/practice.html (with private book links) for publishing.");
+}
 const nChecks = lessons.reduce((a, l) => a + l.checks.length, 0);
 console.log(`Built dist/practice.html: ${(out.length / 1024).toFixed(0)} KB · ${skills.length} skills · ${units.length} units · ${lessons.length} lessons · ${nChecks} checks`);
 if (process.argv.includes("--dump")) fs.writeFileSync(path.join(here, "dist/curriculum.json"), JSON.stringify(CUR, null, 1));

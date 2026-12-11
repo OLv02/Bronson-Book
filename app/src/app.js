@@ -14,8 +14,8 @@ const LV=["Not started","Practising","Survival","Solid","Owned"];
 const LEN={15:[2,6,4,2,1],30:[4,10,8,4,4],45:[5,14,12,7,7]};
 const SLOTK=["calibrate","bottleneck","integrate","ear","play"];
 const SLOTNAME={calibrate:"Calibrate",bottleneck:"Bottleneck",integrate:"Integrate",ear:"Ear or review",play:"Play for fun",cold:"Cold check",check:"Lesson check",review:"Retention check",remedy:"Step back",skill:"Skill check"};
-const CODES={L:"Left hand",P:"Pick direction",X:"String crossing",T:"Timing",M:"Memory",C:"Chord change"};
-const FIX={L:"a slow placement drill with anchor fingers",P:"saying the pick directions aloud, with a mirror check",X:"two-string loops with a smaller picking motion",T:"the click on beats 2 and 4 only, counting aloud",M:"chunking the passage and lilting it before you play it",C:"one-minute changes, getting ready on the last beat before the change"};
+const CODES={L:"Left hand",P:"Pick direction",X:"String crossing",T:"Timing",M:"Memory",C:"Chord change",B:"Bass order"};
+const FIX={L:"a slow placement drill with anchor fingers",P:"saying the pick directions aloud, with a mirror check",X:"two-string loops with a smaller picking motion",T:"the click on beats 2 and 4 only, counting aloud",M:"chunking the passage and lilting it before you play it",C:"one-minute changes, getting ready on the last beat before the change",B:"saying the bass pattern aloud (\"root, fifth\"), then bass notes only through the change, then adding the strums back"};
 const LADDER=[1,7,28,84];
 const TARGET={Reel:200,Breakdown:200,Hornpipe:150,Jig:110,Polka:130,Waltz:120,March:100,Jam:140,Song:100};
 const DIAG=[
@@ -154,9 +154,18 @@ function dominantCode(){const ps=S.attempts.filter(a=>a.kind==="practice"&&a.cod
   return ps.length===3&&ps.every(a=>a.code===ps[0].code)?ps[0].code:null}
 function stepBackSkill(l){const cand=[];l.focus.forEach(s=>(SK[s]?SK[s].pre:[]).forEach(p=>{if(SK[p]&&lvSkill(p)<3)cand.push(p)}));
   cand.sort((a,b)=>lvSkill(a)-lvSkill(b));return cand[0]||null}
+// ---------- books: page references in activity text ("(Hatfield p. 16)", "(Hatfield pp. 20–21)") ----------
+const BOOKS=CUR.books||{};
+const BOOKRE=/\((Hatfield) pp?\. (\d+)(?:\s*[–-]\s*(\d+))?/g;
+function bookRefsIn(t){const out=[];for(const m of String(t||"").matchAll(BOOKRE)){const id=m[1].toLowerCase();if(BOOKS[id])out.push({book:id,page:+m[2],to:+(m[3]||m[2])})}return out}
+function bookPagesIn(t){return bookRefsIn(t).flatMap(r=>Array.from({length:r.to-r.page+1},(_,i)=>r.page+i))}
+function pageLabel(id,pg){const b=BOOKS[id];if(!b)return "";let best=null;b.contents.forEach(([p,t])=>{if(p<=pg)best=t});return best||""}
+function addThinks(acts){acts.forEach(a=>{const l=a.lesson&&LN[a.lesson];if(!l||!l.think||a.think)return;const pg=bookPagesIn(a.text).find(p=>l.think[p]);if(pg)a.think=l.think[pg]});return acts}
+function r20Live(){const c=current();return lvSkill("R20")>=1||(c&&c.n>=5)}
 function firstClause(s){return String(s||"").split(/;\s+/)[0]}
 const RHY=/backing|rhythm|boom|bass|strum|chuck|changes|comp|accompan|vamp/i;
-function lessonSlots(l,d){
+function lessonSlots(l,d){const r=lessonSlots0(l,d);if(Array.isArray(r)&&l.dayText&&l.dayText[d])r[1]=l.dayText[d];return r}
+function lessonSlots0(l,d){
   const dly=CUR.daily[String(l.n)];
   if(dly&&dly.days[DAYS[d]]&&dly.days[DAYS[d]].length>=5)return dly.days[DAYS[d]].slice(0,5);
   if(dly&&dly.days[DAYS[d]]&&dly.days[DAYS[d]].length===1)return {whole:dly.days[DAYS[d]][0]};
@@ -190,7 +199,7 @@ function buildToday(){
       minutes:Math.max(3,Math.min(10,open.length*3)),items:open.map(c=>({store:"item",id:c.id})),lesson:l.n,cold:true});
     acts.push({kind:"integrate",title:"Whatever needs it most",text:"After the check: spend the rest on the item that came back weakest. "+firstClause(l.dp)+".",minutes:Math.max(2,len-usedCold-(acts[acts.length-1].minutes||0)-2),lesson:l.n});
     acts.push({kind:"play",title:"Play for fun",text:"Anything, any speed.",minutes:2,lesson:l.n});
-    return {lesson:l,day:d,acts:fitMinutes(acts,len)};
+    return {lesson:l,day:d,acts:addThinks(fitMinutes(acts,len))};
   }
   const slots=lessonSlots(l,d);
   if(slots&&slots.whole&&/Monthly check/i.test(slots.whole))return {special:"unit",lesson:l,inline:true,text:slots.whole};
@@ -206,7 +215,7 @@ function buildToday(){
   if(len===15){const e=acts.findIndex(a=>a.kind==="ear"),p=acts.findIndex(a=>a.kind==="play");
     if(e>=0&&p>=0){acts[e].minutes+=acts[p].minutes;acts[e].text=acts[e].text.replace(/[.\s]*$/,".")+" Then play anything for a minute.";acts.splice(p,1)}}
   if(!acts.some(a=>RHY.test(a.text))){const p=acts.find(a=>a.kind==="play");if(p){p.kind="integrate";p.title="Rhythm";p.text="Back any earlier tune with boom-chuck for the rest of the session (rhythm every day).";}}
-  return {lesson:l,day:d,acts:fitMinutes(acts,len)};
+  return {lesson:l,day:d,acts:addThinks(fitMinutes(acts,len))};
 }
 function fitMinutes(acts,len){let tot=acts.reduce((a,x)=>a+(x.minutes||0),0);const flex=acts.filter(a=>!a.cold);
   let i=0;while(tot>len&&flex.length&&i<50){const a=flex[i%flex.length];if(a.minutes>1){a.minutes--;tot--}i++}
@@ -231,6 +240,7 @@ function presetFor(act){
     if(/loop/i.test(t)&&bar)p.loop=[+bar[1],+(bar[2]||bar[1])];else if(/loop/i.test(t))p.loopAll=true;
     if(/melody|from memory|A part|B part|picking|notes/i.test(t)&&!/guitar off/i.test(t)&&!/chords? /i.test(t))p.view="melody";
   }
+  const br=bookRefsIn(t)[0];if(br){p.book=br;if(!p.tune&&!pulse&&tempo&&!/older tune|earlier tune/i.test(t))p.metro={bpm:+tempo[1],timer:0}}
   if(pulse&&!p.tune){p.metro={bpm:tempo?+tempo[1]:70,timer:/60[- ]?s|60 seconds|one-minute|1 min/i.test(t)?60:0};if(/one-minute|changes\/min|changes per minute|change count/i.test(t))p.counter=true}
   return p;
 }
@@ -286,26 +296,96 @@ function renderMyState(){const box=$$("myState");if(!box||typeof curN==="undefin
     h("button",{type:"button",class:"btn small",onclick:()=>openLog(n)},"Log practice"));}
 
 // ---------- chrome, router ----------
-const VIEWS=["today","course","skills","play","tools","progress","session"];
+const VIEWS=["today","course","skills","play","tools","progress","session","book"];
 function route(){
   let v=(location.hash||"#today").slice(1);let lesson=null;
-  if(/^tune-\d+$/.test(v))v="play";else if(/^lesson-\d+$/.test(v)){lesson=+v.split("-")[1];v="course"}
+  if(/^tune-\d+$/.test(v))v="play";else if(/^book-\d+$/.test(v)){S.bookPage=+v.split("-")[1];v="book"}else if(/^lesson-\d+$/.test(v)){lesson=+v.split("-")[1];v="course"}
   if(!VIEWS.includes(v))v="today";if(v==="session"&&!S.session)v="today";
   S.view=v;S.lesson=lesson&&LN[lesson]?lesson:null;
   VIEWS.forEach(k=>{$$("v-"+k).hidden=k!==v});
   document.querySelectorAll(".tabs a").forEach(a=>{const on=a.dataset.v===v||(v==="skills"&&a.dataset.v==="course")||(v==="session"&&a.dataset.v==="today");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v!=="play"&&typeof mode!=="undefined"&&mode&&!S.session)stop();
-  if(v==="tools")BBtools.mount($$("v-tools"));
+  if(v==="tools"){BBtools.mount($$("v-tools"));renderBookIndex()}
+  if(v==="book")renderBook();
   if(v==="play"){renderMyState();renderTrainer();try{if(/^#tune-/.test(location.hash)===false)history.replaceState(null,"","#tune-"+curN)}catch(e){}}
   render();renderChrome();window.scrollTo(0,0);
 }
+// ---------- the book viewer (pdf.js, loaded from cdnjs on first use) ----------
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let pdfLib=null,bookDoc={},bookZoom=1,bookTask=null;
+function loadScript(src){return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error("couldn't load "+src));document.head.append(sc)})}
+async function pdfjs(){if(pdfLib)return pdfLib;
+  // Loading the worker as a plain script first makes pdf.js run it on the page itself: no cross-origin worker needed.
+  await loadScript(PDFJS+"pdf.worker.min.js");await loadScript(PDFJS+"pdf.min.js");
+  pdfLib=window.pdfjsLib;pdfLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";return pdfLib}
+async function bookBytes(id){const b=BOOKS[id];
+  try{const r=await fetch(b.file);if(r.ok){const buf=await r.arrayBuffer();if(buf.byteLength>1000)return buf}}catch(e){}
+  const aid=S.profile.books&&S.profile.books[id];
+  if(aid){try{const r=await fetch("/_blob/"+aid);if(r.ok)return await r.arrayBuffer()}catch(e){}}
+  try{const blob=await idbGet("book-"+id);if(blob)return await blob.arrayBuffer()}catch(e){}
+  return null}
+async function bookOpen(id){if(bookDoc[id])return bookDoc[id];const lib=await pdfjs();const bytes=await bookBytes(id);if(!bytes)return null;
+  bookDoc[id]=await lib.getDocument({data:new Uint8Array(bytes)}).promise;return bookDoc[id]}
+function openBook(id,page){S.bookId=id;go("book-"+page)}
+async function addBookFile(id,file,st){st.textContent="Saving the book…";
+  try{await idbPut("book-"+id,file)}catch(e){}
+  if(S.assets){try{const r=await S.assets.upload(file);setProfile({books:Object.assign({},S.profile.books,{[id]:r.id})})}catch(e){st.textContent="Saved on this device only ("+((e&&e.message)||"upload failed")+")."}}
+  delete bookDoc[id];renderBook()}
+function renderBook(){
+  const root=$$("v-book"),id=S.bookId||"hatfield",b=BOOKS[id];if(!b){put(root,h("p",{class:"empty"},"No book."));return}
+  const pg=Math.max(1,Math.min(b.pages,S.bookPage||1));S.bookPage=pg;
+  const inSess=S.session&&!S.session.finished;
+  const cap=h("span",{class:"bpage"},"p. "+pg+" of "+b.pages);
+  const nav=d=>{const n=Math.max(1,Math.min(b.pages,pg+d));if(n!==pg){try{history.replaceState(null,"","#book-"+n)}catch(e){}S.bookPage=n;renderBook()}};
+  const bar=h("div",{class:"bookbar"},
+    h("button",{type:"button",class:"btn small","aria-label":"Previous page",onclick:()=>nav(-1),disabled:pg<=1},"‹ Prev"),cap,
+    h("button",{type:"button",class:"btn small","aria-label":"Next page",onclick:()=>nav(1),disabled:pg>=b.pages},"Next ›"),
+    h("button",{type:"button",class:"btn small","aria-label":"Zoom out",onclick:()=>{bookZoom=Math.max(1,bookZoom/1.25);draw()}},"−"),
+    h("button",{type:"button",class:"btn small","aria-label":"Zoom in",onclick:()=>{bookZoom=Math.min(4,bookZoom*1.25);draw()}},"+"));
+  const canvas=h("canvas",{class:"bookcanvas","aria-label":b.title+", page "+pg});
+  const stage=h("div",{class:"bookstage"},canvas);
+  const status=h("p",{class:"small muted",role:"status"},"Opening the book…");
+  put(root,h("div",{class:"between"},h("div",null,h("p",{class:"eyebrow"},b.author),h("h2",null,b.title)),
+      inSess?h("button",{type:"button",class:"primary",onclick:()=>go("session")},"Back to session"):h("a",{href:"#tools",class:"linkish"},"Contents")),
+    h("p",{class:"small"},h("b",null,pageLabel(id,pg))),bar,status,stage);
+  // pinch zoom: two fingers scale the page; it is redrawn sharp when they lift
+  const pts=new Map();let d0=0,z0=1;
+  stage.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,c]=[...pts.values()];d0=Math.hypot(a[0]-c[0],a[1]-c[1]);z0=bookZoom}});
+  stage.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&d0){const [a,c]=[...pts.values()];const r=Math.hypot(a[0]-c[0],a[1]-c[1])/d0;
+    canvas.style.transformOrigin="0 0";canvas.style.transform="scale("+Math.max(1/z0,Math.min(4/z0,r))+")"}});
+  const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2&&d0){const t=/scale\(([\d.]+)\)/.exec(canvas.style.transform);canvas.style.transform="";d0=0;if(t){bookZoom=Math.max(1,Math.min(4,z0*+t[1]));draw()}}};
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>stage.addEventListener(ev,end));
+  let docP=null;
+  async function draw(){try{docP=docP||bookOpen(id);const doc=await docP;
+      if(!doc){bookMissing(root,id,pg,status);return}
+      const page=await doc.getPage(Math.min(pg,doc.numPages));const w=Math.max(280,stage.clientWidth||root.clientWidth||360)*bookZoom;
+      const v1=page.getViewport({scale:1}),dpr=Math.min(3,window.devicePixelRatio||1),vp=page.getViewport({scale:w/v1.width*dpr});
+      canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);canvas.style.width=Math.round(w)+"px";canvas.style.height=Math.round(vp.height/dpr)+"px";
+      if(bookTask){try{bookTask.cancel()}catch(e){}}bookTask=page.render({canvasContext:canvas.getContext("2d"),viewport:vp});await bookTask.promise;bookTask=null;status.textContent=""}
+    catch(e){if(e&&e.name==="RenderingCancelledException")return;bookMissing(root,id,pg,status,e)}}
+  draw();
+}
+function bookMissing(root,id,pg,status,err){const b=BOOKS[id];
+  const inp=h("input",{type:"file",id:"bookFile",accept:"application/pdf"});const st=h("p",{class:"savenote",role:"status"});
+  inp.onchange=()=>{if(inp.files[0])addBookFile(id,inp.files[0],st)};
+  status.replaceWith(h("div",{class:"panel stack"},h("p",null,err&&!/couldn't load/.test(err.message||"")?"The book couldn't be shown here ("+(err.message||"unknown error")+").":"The book isn't available on this device yet."),
+    h("div",{class:"field"},h("label",{for:"bookFile"},"Add the book (PDF) once, and the app keeps it"),inp),st,
+    b.drive?h("a",{href:b.drive,target:"_blank",rel:"noopener",class:"btn",style:"justify-self:start;text-decoration:none;display:inline-flex;align-items:center"},"Open in Google Drive (p. "+pg+")"):null))}
+function renderBookIndex(){const host=$$("v-tools");let box=$$("bookIndex");if(!box){box=h("section",{class:"panel stack",id:"bookIndex"});host.append(box)}
+  const parts=[];Object.entries(BOOKS).forEach(([id,b])=>{
+    parts.push(h("h3",null,"In the book: "+b.title),h("p",{class:"small muted"},b.author+". Each page lists the lessons and skills that use it."),
+      h("ol",{class:"bookidx"},b.contents.map(([pg,t])=>{const ls=LESSONS.filter(l=>(l.refs||[]).some(r=>r.book===id&&r.page===pg)).map(l=>l.n);
+        const sk=Object.entries(b.skills).filter(([k,v])=>v.includes(pg)).map(([k])=>k);
+        return h("li",null,h("button",{type:"button",class:"linkish",onclick:()=>openBook(id,pg)},"p. "+pg+" "+t),
+          ls.length||sk.length?h("span",{class:"small muted"},[ls.length?"Lesson"+(ls.length>1?"s ":" ")+ls.join(", "):null,sk.length?"Skill"+(sk.length>1?"s ":" ")+sk.join(", "):null].filter(Boolean).join(" · ")):null)})))});
+  put(box,parts)}
 function go(v){if(location.hash==="#"+v)route();else location.hash=v}
 function renderChrome(){
   const st=streaks();const chip=$$("streakChip");
   put(chip,h("span",{class:"sk"},h("b",null,String(st.week)),h("small",null,"week streak")),
     h("span",{class:"wdots","aria-label":st.thisWeek+" of "+(S.profile.weeklyTarget||4)+" practice days this week"},st.dots.map(x=>h("i",{class:(x.on?"on ":"")+(x.today?"today":"")}))),
     h("span",{class:"sk"},h("b",null,String(st.day)),h("small",null,"day streak")));
-  const bar=$$("sessBar");const inSess=S.session&&!S.session.finished&&S.view!=="session";bar.hidden=!inSess;
+  const bar=$$("sessBar");const inSess=S.session&&!S.session.finished&&S.view!=="session"&&S.view!=="book";bar.hidden=!inSess;
   if(inSess){const a=S.session.acts[S.session.i];put(bar,h("div",null,h("span",null,S.session.special?"Check in progress":"Session: "+(S.session.i+1)+" of "+S.session.acts.length+(a?" · "+a.title:"")),h("button",{type:"button",onclick:()=>go("session")},"Back to session")))}
 }
 function streaks(){const days=new Set(S.attempts.filter(a=>a.kind!=="skip").map(a=>a.date));const t=today();
@@ -401,6 +481,7 @@ function renderSession(){
   const opens=[];
   if(p.tune)opens.push(h("button",{type:"button",class:"primary",onclick:()=>{S.returnTo="session";S.session.opened=true;applyPreset(p);go("tune-"+p.tune)}},"Open the player set up for this"));
   if(p.metro)opens.push(h("button",{type:"button",class:p.tune?"btn":"primary",onclick:()=>{BBtools.mount($$("v-tools"));BBtools.metro.set(p.metro);go("tools");}},"Open the metronome at "+p.metro.bpm));
+  if(p.book)opens.push(h("button",{type:"button",class:p.tune||p.metro?"btn":"primary",onclick:()=>{S.session.opened=true;openBook(p.book.book,p.book.page)}},"Open the book at p. "+p.book.page));
   if(p.counter)opens.push(h("button",{type:"button",class:"btn",onclick:()=>{BBtools.mount($$("v-tools"));go("tools");setTimeout(()=>{const x=$$("cH");if(x)x.scrollIntoView({block:"start"})},50)}},"Open the change counter"));
   const terms=glossaryFor(a.text);
   put(root,
@@ -408,7 +489,9 @@ function renderSession(){
     h("section",{class:"panel stack"},
       h("div",{class:"acthead"},h("div",null,h("span",{class:"kind "+(a.cold?"cold":"")},(SLOTNAME[a.kind]||a.kind)+" · "+a.minutes+" min"),h("h2",null,a.title)),tw),
       a.why?h("p",{class:"lede"},a.why):null,
+      a.think?h("p",{class:"think"},h("b",null,"Think first: "),a.think):null,
       a.items&&a.items.length&&a.cold?null:h("p",{class:"acttext"},a.text),
+      p.tune&&p.view!=="melody"&&r20Live()&&!(a.items&&a.items.length)?h("p",{class:"note small"},"Kick off and end it properly: a double strum or a crash on beat 1 to start, a full strum on a strong beat to finish (Hatfield pp. 20–21)."):null,
       chips.length?h("div",{class:"presets"},h("span",{class:"small muted"},"Set up:"),chips.map(c=>h("span",{class:"chip"},c))):null,
       opens.length?h("div",{class:"btnrow"},opens):null,
       terms.length?h("details",null,h("summary",null,"Words in this activity"),h("dl",{class:"facts",style:"margin-top:8px"},terms.map(g=>h("div",null,h("dt",null,g.t),h("dd",null,g.d))))):null,
@@ -427,25 +510,53 @@ function codeChoice(){return choice("Main error",Object.entries(CODES).map(([k,v
 function recInput(id){const inp=h("input",{type:"file",id,accept:"video/*,audio/*"});
   return h("div",{class:"field rec-in"},h("label",{for:id},"Recording (optional)"),inp,
     h("span",{class:"small muted"},S.assets?"Videos are saved to your log. Audio-only recordings stay on this device.":"Recordings stay on this device."))}
+// Capo quiz (R10, after Hatfield p. 11). Questions are our own; answers are worked out, not copied.
+const NOTE_PC={C:0,"B#":0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,Fb:4,F:5,"E#":5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11,Cb:11};
+const PC_NAME=["C","C♯/D♭","D","D♯/E♭","E","F","F♯/G♭","G","G♯/A♭","A","A♯/B♭","B"];
+const CAPO_Q=[
+  {q:"You capo at fret 4 and play G shapes. What key does a fiddler with no capo hear?",ask:"key",shape:"G",fret:4},
+  {q:"The band is in F. You want to play D shapes. Which fret does the capo go on?",ask:"fret",shape:"D",key:"F"},
+  {q:"A singer wants the key of E. Your capo is on fret 4. Which shapes do you play?",ask:"shape",key:"E",fret:4},
+  {q:"Capo on fret 2, playing C shapes. What key is the song in?",ask:"key",shape:"C",fret:2},
+  {q:"The song is in A. You want G shapes. Which fret does the capo go on?",ask:"fret",shape:"G",key:"A"},
+  {q:"Capo on fret 5, playing D shapes. What key does the mandolin player hear?",ask:"key",shape:"D",fret:5},
+  {q:"The singer wants B♭. You want G shapes. Which fret?",ask:"fret",shape:"G",key:"Bb"},
+  {q:"A second guitarist capos at 2 while the song is in D. Which shapes are they playing?",ask:"shape",key:"D",fret:2}];
+function pcOf(x){const m=/^\s*([A-Ga-g])\s*(#|♯|sharp|b|♭|flat)?/i.exec(String(x||""));if(!m)return null;let n=m[1].toUpperCase();const acc=(m[2]||"").toLowerCase();
+  if(acc==="#"||acc==="♯"||acc==="sharp")n+="#";else if(acc==="b"||acc==="♭"||acc==="flat")n+="b";return n in NOTE_PC?NOTE_PC[n]:null}
+function fretOf(x){const w={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,first:1,second:2,third:3,fourth:4,fifth:5};const t=String(x||"").toLowerCase();const d=/(\d+)/.exec(t);if(d)return +d[1];for(const k in w)if(t.includes(k))return w[k];return null}
+function capoAnswer(q){if(q.ask==="key")return (NOTE_PC[q.shape]+q.fret)%12;if(q.ask==="fret")return ((pcOf(q.key)-NOTE_PC[q.shape])%12+12)%12;return ((pcOf(q.key)-q.fret)%12+12)%12}
+function capoRight(q,v){if(q.ask==="fret")return fretOf(v)===capoAnswer(q);return pcOf(v)===capoAnswer(q)}
+function capoText(q){const a=capoAnswer(q);return q.ask==="fret"?"fret "+a:PC_NAME[a]+(q.ask==="shape"?" shapes":"")}
+function quizBox(k){const qs=pick(CAPO_Q,3);let score=null;
+  const ins=qs.map((q,i)=>h("input",{type:"text",class:"inp",id:"q"+k+"_"+i,autocomplete:"off",autocapitalize:"characters",placeholder:q.ask==="fret"?"fret":q.ask==="shape"?"shapes":"key"}));
+  const fb=qs.map(()=>h("span",{class:"small qfb",role:"status"}));
+  const out=h("p",{class:"savenote",role:"status"});
+  const mark=h("button",{type:"button",class:"btn",onclick:()=>{let n=0;qs.forEach((q,i)=>{const ok=capoRight(q,ins[i].value);if(ok)n++;fb[i].textContent=ok?"Right":"Not quite: "+capoText(q);fb[i].className="small qfb "+(ok?"ok":"no")});
+    score=n;out.textContent=n+" of 3 right: "+(n===3?"Solid.":n===2?"Survival. Work through the chart again (Hatfield p. 11).":"Not yet. Count up the frets from the shape's name, one note per fret.")}},"Mark my answers");
+  const box=h("div",{class:"quiz"},h("p",{class:"small muted"},"Type a key (like B or B♭), a fret number, or a shape name. Write your answers before you check the chart."),
+    h("ol",null,qs.map((q,i)=>h("li",null,h("label",{for:"q"+k+"_"+i},q.q),h("div",{class:"inline"},ins[i],fb[i])))),mark,out);
+  box.score=()=>score;return box}
 function captureFor(a){
   const box=h("div",{class:"capture"});
   if(a.items&&a.items.length){
     const rows=a.items.map((it,k)=>{const c=it.store==="skill"?null:CHECK[it.id];const m=c?c.metric:{kind:"pass"};const lv=it.store==="skill"?((S.skills[it.id]||{}).s||0):lvItem(it.id);
-      const res=choice("Result",[[0,"Not yet"],[2,"Survival"],[3,"Solid"],[5,"Solid and musical"]],"res");
-      const num=m.kind!=="pass"?h("input",{type:"number",id:"cv"+k,inputmode:"numeric",placeholder:m.kind==="count"?"changes":"bpm"}):null;
+      const quiz=m.kind==="quiz"?quizBox(k):null;
+      const res=quiz?{get:()=>{const n=quiz.score();return n==null?null:n>=3?3:n===2?2:0}}:choice("Result",[[0,"Not yet"],[2,"Survival"],[3,"Solid"],[5,"Solid and musical"]],"res");
+      const num=m.kind!=="pass"&&!quiz?h("input",{type:"number",id:"cv"+k,inputmode:"numeric",placeholder:m.kind==="count"?"changes":"bpm"}):null;
       const code=codeChoice();
       const row=h("div",{class:"citem"},h("div",{class:"between"},h("span",{class:"ct"},itemLabel(it.store,it.id)),pill(lv)),
         it.store==="skill"&&SK[it.id]?h("p",{class:"small muted"},"Mastery: "+SK[it.id].mastery):null,
-        m.kind!=="pass"?h("p",{class:"small muted"},"Target: "+m.target+" "+m.unit+(m.kind==="tempo"?" (survival can be slower or simplified)":"")):null,
-        res,num?h("div",{class:"inline"},h("label",{for:"cv"+k,class:"small"},m.kind==="count"?"Changes in 60 s":"Tempo you played"),num,
+        m.kind!=="pass"&&!quiz?h("p",{class:"small muted"},"Target: "+m.target+" "+m.unit+(m.kind==="tempo"?" (survival can be slower or simplified)":"")):null,
+        quiz||res,num?h("div",{class:"inline"},h("label",{for:"cv"+k,class:"small"},m.kind==="count"?"Changes in 60 s":"Tempo you played"),num,
           m.kind==="count"&&BBtools.counter.last?h("button",{type:"button",class:"btn small",onclick:()=>{num.value=BBtools.counter.last.n}},"Use counter: "+BBtools.counter.last.n):null):null,
         h("details",null,h("summary",{class:"small"},"Main error, if any"),code),recInput("cr"+k));
-      row.get=()=>({it,res:res.get(),val:num?num.value:null,code:code.get(),file:row.querySelector("input[type=file]").files[0]||null});return row});
+      row.get=()=>({it,res:res.get(),val:num?num.value:quiz?quiz.score():null,code:code.get(),file:row.querySelector("input[type=file]").files[0]||null});return row});
     const cold=h("label",{class:"inline small"},h("input",{type:"checkbox",id:"wasCold",checked:true}),"I didn't warm up on these first (cold)");
     const note=h("textarea",{id:"cNote",placeholder:"Note for next time (optional)"});
     const st=h("p",{class:"savenote",role:"status"});
     box.append(...rows,cold,note,st,h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{
-      const vals=rows.map(r=>r.get());if(vals.some(v=>v.res==null)){st.textContent="Choose a result for each item (Not yet is fine).";st.classList.add("err");return}
+      const vals=rows.map(r=>r.get());if(vals.some(v=>v.res==null)){st.textContent="Choose a result for each item (Not yet is fine), and mark any quiz.";st.classList.add("err");return}
       e.currentTarget.disabled=true;st.textContent="Saving…";const isCold=$$("wasCold").checked;
       const changes=[];for(const v of vals){changes.push(applyResult(v.it.store,v.it.id,v.res,isCold,v.val))}
       let rec=null;const f=vals.find(v=>v.file);if(f)rec=await saveRecording(f.file,st);
@@ -593,6 +704,10 @@ function renderCourse(){
           ok?h("span",{class:"lv l4"},l.checkpoint?"Done":testedOut(l)&&!l.checks.every(c=>lvItem(c.id)>=3)?"Tested out":"Passed"):l.checkpoint?h("span",{class:"lv l0"},"Check"):pill(lv)))})))}));
 }
 let alertTimer=0;function alert0(msg){const b=h("p",{class:"banner",role:"status"},msg);const v=$$("v-"+S.view);v.prepend(b);clearTimeout(alertTimer);alertTimer=setTimeout(()=>b.remove(),3500)}
+function bookPagesPanel(refs,title){if(!refs||!refs.length)return null;
+  return h("section",{class:"panel stack"},h("h3",null,title||"Book pages"),h("ul",{class:"bookrefs"},refs.map(r=>h("li",null,
+    h("button",{type:"button",class:"linkish",onclick:()=>openBook(r.book,r.page)},(BOOKS[r.book]?BOOKS[r.book].short:r.book)+" p. "+r.page),h("span",{class:"small muted"},r.label||pageLabel(r.book,r.page))))),
+    h("p",{class:"small muted"},BOOKS.hatfield?BOOKS.hatfield.title+", by "+BOOKS.hatfield.author+". Opens inside the app.":""))}
 function renderLesson(n){
   const l=LN[n],u=UNITS.find(x=>x.id===l.unit),root=$$("v-course"),cu=current(),isFocus=S.profile.focus===n,ok=passed(l);
   const ad=/Faster:\s*(.*?)\s*Slower:\s*(.*)$/.exec(l.adaptation||"");
@@ -616,7 +731,9 @@ function renderLesson(n){
     h("section",{class:"panel stack"},h("h3",null,"The plan"),h("dl",{class:"facts"},
       [["Repertoire",l.primary+(l.supporting&&l.supporting!=="—"?" Supporting: "+l.supporting:"")],["Deliberate practice",l.dp],["Play it in context",l.application],["Review",l.review]].filter(x=>x[1]).map(([k,v])=>h("div",null,h("dt",null,k),h("dd",null,v)))),
       ad?h("details",null,h("summary",null,"If it's going faster or slower"),h("p",{style:"margin-top:6px"},h("b",null,"Faster: "),ad[1]),h("p",{style:"margin-top:6px"},h("b",null,"Slower: "),ad[2])):null,
-      l.focus.length?h("div",{class:"stack tight"},h("span",{class:"small muted"},"Skills"),h("div",{class:"presets"},l.focus.filter(s=>SK[s]).map(s=>h("a",{href:"#skills",class:"chip",style:"text-decoration:none",onclick:()=>{S.openSkill=s}},s+" "+SK[s].name+" · "+LV[lvSkill(s)])))):null));
+      l.listen&&BOOKS.hatfield?h("p",{class:"note"},BOOKS.hatfield.listen.text):null,
+      l.focus.length?h("div",{class:"stack tight"},h("span",{class:"small muted"},"Skills"),h("div",{class:"presets"},l.focus.filter(s=>SK[s]).map(s=>h("a",{href:"#skills",class:"chip",style:"text-decoration:none",onclick:()=>{S.openSkill=s}},s+" "+SK[s].name+" · "+LV[lvSkill(s)])))):null),
+    bookPagesPanel(l.refs));
 }
 
 // ---------- Skills ----------
@@ -629,6 +746,8 @@ function renderSkills(){
         list.map(s=>{const lv=lvSkill(s.id),d=h("details",{class:"skillrow",open:S.openSkill===s.id},h("summary",null,h("span",{class:"sid"},s.id),h("span",null,s.name),pill(lv)),
           h("div",{class:"sbody"},s.pre.length?h("div",{class:"presets"},h("span",{class:"small muted"},"Needs"),s.pre.map(p=>h("span",{class:"chip"},p+" · "+LV[lvSkill(p)]))):null,
             h("p",null,h("b",null,"Start with: "),s.intro),h("p",null,h("b",null,"Mastery: "),s.mastery),
+            Object.entries(BOOKS).map(([id,b])=>(b.skills[s.id]||[]).length?h("div",{class:"presets"},h("span",{class:"small muted"},"In the book"),b.skills[s.id].map(pg=>h("button",{type:"button",class:"chip chipbtn",onclick:()=>openBook(id,pg)},b.short+" p. "+pg+" · "+pageLabel(id,pg)))):null),
+            BOOKS.hatfield&&BOOKS.hatfield.listen.skills.includes(s.id)?h("p",{class:"note small"},BOOKS.hatfield.listen.text):null,
             s.tunes.length?h("div",{class:"tunebtns"},s.tunes.filter(n=>CUR.tunes[n]).slice(0,6).map(n=>h("button",{type:"button",onclick:()=>{applyPreset({tune:n});go("tune-"+n)}},tuneName(n)))):null,
             h("button",{type:"button",class:"btn small",style:"justify-self:start",onclick:()=>checkNow([{store:"skill",id:s.id}],"Skill check: "+s.id,null)},"Check this skill now")));return d}))})));
   if(S.openSkill){const id=S.openSkill;S.openSkill=null;setTimeout(()=>{const d=[...root.querySelectorAll("details.skillrow")].find(x=>x.querySelector(".sid").textContent===id);if(d)d.scrollIntoView({block:"center"})},30)}

@@ -43,7 +43,7 @@ Use this for every bottleneck. It's the report's worked example made into a rout
 | Minute | Step | Detail |
 |---|---|---|
 | 0–1 | **Attempt** | Play the passage (2–4 bars) once at the current reliable tempo. Record it if you're not sure what happened |
-| 1–2 | **Diagnose** | Name **one** error class only: L, P, X, T, M or C (codes below) |
+| 1–2 | **Diagnose** | Name **one** error class only: L, P, X, T, M, C or B (codes below) |
 | 2–6 | **Isolate** | Shrink to the 2–6 notes (or the one change) where the error lives. Slow enough to do it correctly. Loop until 5 clean in a row. Listen for the specific thing (an even volume across the crossing; the bass note landing exactly on the click) |
 | 6–8 | **Reconnect** | Add one note on each side, then the full bar, then 2 bars, at the slow tempo, then up to the reliable tempo |
 | 8–9 | **Transfer** | Play a **different** phrase with the same mechanics (from the song's prescription, part 9, or another tune) |
@@ -59,6 +59,7 @@ Use this for every bottleneck. It's the report's worked example made into a rout
 | **T** | Timing: rushed, dragged, lost beat | Click on 2 and 4 only; count aloud |
 | **M** | Memory: forgot what comes next | Chunking; lilt the phrase; road-map card |
 | **C** | Chord change late or unclean | One-minute changes; anticipate on the last beat |
+| **B** | Bass order: the bass re-hit in the strum, or the wrong bass note after a run or walk (Hatfield pp. 12, 22) | Say the pattern aloud ("root, fifth"); play bass notes only through the change; then add the strums back |
 
 ## 8.4 Using the Backing Guitar page as a practice tool
 

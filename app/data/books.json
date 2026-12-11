@@ -1,0 +1,30 @@
+{
+ "hatfield": {
+  "title": "The Bluegrass Rhythm Guitar Manual",
+  "author": "Andy Hatfield",
+  "short": "Hatfield",
+  "pages": 36,
+  "file": "books/hatfield.pdf",
+  "note": "A copyrighted book. The PDF is kept out of git (private/) and published only as a file of the private practice app.",
+  "contents": [
+   [4, "Introduction"], [5, "How to read TAB"], [7, "How to read chord charts"], [8, "Chord list"], [9, "Poetry and chords"],
+   [10, "Roman numerals and progressions"], [11, "Using a capo, and the capo quiz"], [12, "Standard 4/4 rhythm, alternating bass"],
+   [13, "Three 4/4 patterns; Wabash Cannonball"], [14, "Long Black Veil"], [15, "Love Come Home"], [16, "Walking to the next chord"],
+   [17, "Will the Circle Be Unbroken"], [18, "Chromatic and scale walks; Your Love Is Like a Flower"], [19, "Walking inside the chord"],
+   [20, "Kick-offs"], [21, "Endings"], [22, "G runs in five keys"], [23, "Hammer-strumma; Bury Me Beneath the Willow"],
+   [24, "Rolling rhythm"], [25, "Poor Wayfaring Stranger"], [26, "Combining techniques; Banks of the Ohio"], [27, "The swell; On and On"],
+   [28, "Waltz time, patterns 1–5"], [29, "Blue Moon of Kentucky"], [30, "A modern bluegrass rhythm sound"], [31, "Modern rhythm techniques"],
+   [32, "C and G major scales"], [33, "D and A major scales"], [34, "E major scale; the chromatic scale"]
+  ],
+  "skills": {
+   "E2": [9], "R4": [12, 13, 30], "R5": [12], "R7": [28], "R10": [10, 11], "R11": [16, 18, 19, 22], "R14": [23],
+   "R17": [27], "E10": [27], "R20": [20, 21], "R21": [24, 25, 26], "L4": [32, 33, 34]
+  },
+  "listen": {
+   "skills": ["R4", "R11", "R20", "R21"],
+   "lessons": [3, 14],
+   "text": "Listen to: the manual's advice is to get the sound in your ears from great rhythm players. Try Lester Flatt, Jimmy Martin, Tony Rice, Del McCoury, Larry Sparks and Russell Moore, and listen for the guitar under the band: where the bass notes go, and how the runs land."
+  },
+  "songs": { "101": 13, "102": 17, "103": 23, "104": 26, "105": 25 }
+ }
+}

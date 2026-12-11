@@ -260,3 +260,18 @@ fieldset select{min-height:38px;flex:0 1 auto;font-weight:400}
   .acttext{font-size:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* ---- book viewer, book references, think prompts, capo quiz ---- */
+.think{margin:0;padding:10px 12px;border-left:3px solid var(--lv2);background:var(--lv2-soft);border-radius:0 10px 10px 0;max-width:65ch}
+.bookbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bookbar .bpage{font-variant-numeric:tabular-nums;font-weight:700;min-width:6.5em;text-align:center}
+.bookstage{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - 230px)}
+.bookcanvas{display:block}
+.bookrefs,.bookidx{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bookrefs li,.bookidx li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.chipbtn{border:0;cursor:pointer;font:inherit}
+.quiz{display:grid;gap:8px}
+.quiz ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.quiz label{display:block;margin-bottom:4px}
+.quiz .inp{width:7em}
+.qfb.ok{color:var(--good)}.qfb.no{color:var(--bad)}

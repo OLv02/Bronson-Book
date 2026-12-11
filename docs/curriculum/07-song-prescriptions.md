@@ -81,6 +81,7 @@ Bar numbers count from the first full bar of each part (pickups excluded). Notes
 7. **Advance:** Each level must pass at 90 before the next level starts.
 8. **Retention:** One week after each level, then quarterly.
 9. **Transfer:** Use the bar-4 walk-up in #4 Redwing (G→C) and #5 Tennessee Waltz (in 3/4).
+10. **Book (Hatfield):** Level 1 kick-offs and endings (pp. 20–21) and the bass kept out of the strum (p. 12); Level 2 walks into any chord (pp. 16–19) and the G run (p. 22), applied in #102 Will the Circle Be Unbroken; Level 3 hammer-strumma (p. 23), applied in #103 Bury Me Beneath the Willow.
 
 ## #51 Farewell to Nova Scotia (week 6) · R2 / M3
 1. **Skills:** Minor-key melody (L5), C–Am–G changes, singing while strumming (R17).
@@ -114,6 +115,7 @@ Bar numbers count from the first full bar of each part (pickups excluded). Notes
 7. **Advance:** 90 → 110.
 8. **Retention:** Week 13; before week 22 (Tennessee Waltz).
 9. **Transfer:** #5 Tennessee Waltz; fingerstyle waltz (F2) later.
+10. **Book (Hatfield):** waltz patterns 1–3 (p. 28); Blue Moon of Kentucky in 3/4 with the click at 90 (p. 29).
 
 ## #20 Shady Nook (week 10) · R2
 1. **Skills:** R8 6/8 backing; hearing the shift to the relative minor (E2).
@@ -202,6 +204,7 @@ Bar numbers count from the first full bar of each part (pickups excluded). Notes
 7. **Advance:** 90 → 120.
 8. **Retention:** Weeks 26, 39.
 9. **Transfer:** #57 Danny Boy's A7–D7 and B7.
+10. **Book (Hatfield):** walks in 3/4 (pp. 16–19) and the rolling waltz, patterns 4–5 (p. 28).
 
 ## #7 Saint Anne's Reel (weeks 23–24) · R3 / M5
 1. **Skills:** L8 arpeggio crossings across three strings, L6, R10 (full A chord).
@@ -323,6 +326,7 @@ Bar numbers count from the first full bar of each part (pickups excluded). Notes
 7. **Advance:** Fmaj7 → mini F → full F (year 2).
 8. **Retention:** Weeks 43, 52.
 9. **Transfer:** #57 Danny Boy (harmonic density); #38.
+10. **Book (Hatfield):** rolling rhythm under a singer (pp. 24–26) and the swell after a sung line (p. 27); then #105 Poor Wayfaring Stranger and #104 Banks of the Ohio.
 
 ## #17 Maple Sugar (weeks 40–41) · R3 / M6
 1. **Skills:** L12 dotted rhythm, E3 road map, modulation to E.
