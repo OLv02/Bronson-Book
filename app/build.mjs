@@ -75,6 +75,22 @@ pScript = patch(pScript, `if($("loop").checked){anchorTime=timeOf(seq.len);`,
   `if($("loop").checked){if(window.BBapp)setTimeout(()=>BBapp.onLoop(),0);anchorTime=timeOf(seq.len);`, "loop hook");
 pScript = patch(pScript, `mode="play";$("play").textContent="Stop";`,
   `mode="play";$("play").textContent="Stop";if(window.BBapp)BBapp.onPlay();`, "play hook");
+// Silent switch: the app runs inside claude.ai's frame, where asking for the "playback" audio session
+// alone doesn't lift the iPhone's silent-mode mute. So on iPhone and iPad it always also plays a silent
+// looping clip (the unmute.js approach), which moves the page into the media category that ignores
+// the switch. The clip keeps running while the app is open (a chord preview no longer stops it, which
+// would mute a running metronome) and pauses when the app is hidden; the next tap restarts it.
+pScript = patch(pScript, `  try{if(navigator.audioSession){navigator.audioSession.type="playback";return}}catch(e){}
+  if(!IOS)return;`,
+  `  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  if(!IOS)return;`, "silent switch: keep the clip");
+pScript = patch(pScript, `    keep=new Audio(URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"})));keep.loop=true}`,
+  `    let b="";new Uint8Array(v.buffer).forEach(x=>b+=String.fromCharCode(x));const data="data:audio/wav;base64,"+btoa(b);
+    keep=document.createElement("audio");keep.setAttribute("playsinline","");keep.setAttribute("x-webkit-airplay","deny");
+    keep.preload="auto";keep.loop=true;keep.src=URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"}));
+    keep.addEventListener("error",()=>{if(keep.src!==data){keep.src=data;keep.play().catch(()=>{})}});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)keep.pause()})}`, "silent switch: robust clip");
+pScript = patch(pScript, `if(keep)setTimeout(()=>{if(!mode)keep.pause()},1500);`, ``, "silent switch: no early pause");
 
 // ---------- curriculum ----------
 // The plan was written for the public Backing Guitar page; inside the app it's "the player".

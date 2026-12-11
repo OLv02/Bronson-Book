@@ -861,13 +861,17 @@ function e8(){const M=METERS[song.m];return (60/$("tempo").value)/M.beat}
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let keep;
 function playbackSession(){
-  try{if(navigator.audioSession){navigator.audioSession.type="playback";return}}catch(e){}
+  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
   if(!IOS)return;
   if(!keep){const n=800,v=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
     w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
     v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,n,true);
     for(let i=0;i<n;i++)v.setUint8(44+i,128);
-    keep=new Audio(URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"})));keep.loop=true}
+    let b="";new Uint8Array(v.buffer).forEach(x=>b+=String.fromCharCode(x));const data="data:audio/wav;base64,"+btoa(b);
+    keep=document.createElement("audio");keep.setAttribute("playsinline","");keep.setAttribute("x-webkit-airplay","deny");
+    keep.preload="auto";keep.loop=true;keep.src=URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"}));
+    keep.addEventListener("error",()=>{if(keep.src!==data){keep.src=data;keep.play().catch(()=>{})}});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)keep.pause()})}
   keep.play().catch(()=>{});
 }
 // iPhone Safari can leave an audio context "interrupted" or suspended (after another app takes the audio,
@@ -900,7 +904,7 @@ function note(ch,str){const c=SHAPES[ch];const f=c.f[str-1]??0;return OPEN[str-1
 function playEv(kind,ch,w,s){const c=SHAPES[ch];if(!c)return;
   if(kind==="b"||kind==="a"){const str=(kind==="a"&&$("alt").checked)?c.a:c.b;pluck(note(ch,str),w,s*1.9,0.2,1400)}
   else c.s.slice().sort((x,y)=>y-x).forEach((st,j)=>pluck(note(ch,st),w+j*0.012,s*1.3,0.09,2400))}
-function strumPreview(ch){if(!ensure())return;if(keep)setTimeout(()=>{if(!mode)keep.pause()},1500);const w=ctx.currentTime+0.03,s=0.25;playEv("b",ch,w,s);playEv("s",ch,w+0.35,s)}
+function strumPreview(ch){if(!ensure())return;const w=ctx.currentTime+0.03,s=0.25;playEv("b",ch,w,s);playEv("s",ch,w+0.35,s)}
 let curE8=0.3;
 function timeOf(t){return anchorTime+(t-anchorT)*curE8}
 function sched(){
