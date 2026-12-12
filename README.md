@@ -1,6 +1,6 @@
 # Bronson Book
 
-**Backing guitar**: a practice page for 54 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 44 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
+**Backing guitar**: a practice page for 55 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 45 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
 
 **Live page:** https://olv02.github.io/Bronson-Book/
 
