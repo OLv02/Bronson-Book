@@ -1054,9 +1054,9 @@
     "L1",
     "E1"
    ],
-   "dp": "60-s muted pulse with the click at 60/70; G and C place–strum–lift ×10; one-minute G–C change count; open-string downstrokes for even volume.",
-   "review": "Diagnostic battery (file 9).",
-   "application": "Lilt #53, then play bars 1–4 over the player backing at 60 with the melody volume up.",
+   "dp": "Timing: muted strums with the metronome for 60 seconds at 60, then 70. Chord shapes: put G and C down, strum, lift off, 10 times each. One-minute changes from G to C (count the clean ones). Even strumming on the open strings.",
+   "review": "The starting diagnostic",
+   "application": "Hum or sing #53 Blooming Heather, then play bars 1–4 with the player's backing at 60 and the melody volume up.",
    "adaptation": "Faster: add Em and Am and the whole melody. Slower: strum only on beat 1 (three beats to prepare each change); melody bars 1–2.",
    "primaryIds": [
     53
@@ -1075,7 +1075,8 @@
       "kind": "count",
       "target": 20,
       "unit": "changes/min"
-     }
+     },
+     "say": "One-minute changes: at least 20 clean changes between G and C in 60 seconds"
     },
     {
      "id": "w1c2",
@@ -1089,7 +1090,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "60 seconds of strumming in time with the metronome at 70, without losing the beat"
     },
     {
      "id": "w1c3",
@@ -1104,7 +1106,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "#53 Blooming Heather, melody bars 1–4 from memory"
     }
    ],
    "assess": null,
@@ -1146,9 +1149,9 @@
     "R4",
     "E2"
    ],
-   "dp": "One-minute G–D and C–D; boom-chuck on G alone, then G–C; E2: with the player melody on and guitar off, call \"1 / 4 / 5\" each bar; keep the bass out of the strum (Hatfield p. 12); E2 prediction: guess where the chords change from the four lines of a verse, then check by ear (Hatfield p. 9)",
-   "review": "#53 rhythm.",
-   "application": "Back the Redwing verse with downstrums at 70, then boom-chuck.",
+   "dp": "One-minute changes G to D and C to D. Boom-chuck: bass note on beats 1 and 3, strum on 2 and 4, first on G alone, then G to C, keeping the bass string out of the strum (Hatfield p. 12). Ear training: with the player's melody on and guitar off, call out the chord number in each bar (1, 4 or 5), and guess from a verse's four lines where the chords change before you listen (Hatfield p. 9).",
+   "review": "#53 Blooming Heather / Go Lassie Go (Wild Mountain Thyme) (chords)",
+   "application": "Play the chords for the #4 Redwing verse with the player at 70: first one down-strum per beat, then boom-chuck.",
    "adaptation": "Faster: alternating bass on G. Slower: strum on beats 1 and 3 only.",
    "primaryIds": [
     4,
@@ -1168,7 +1171,8 @@
       "kind": "count",
       "target": 25,
       "unit": "changes/min"
-     }
+     },
+     "say": "One-minute changes: at least 25 clean changes between G and D"
     },
     {
      "id": "w2c2",
@@ -1187,7 +1191,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "Redwing verse chords at 70 without stopping"
     },
     {
      "id": "w2c3",
@@ -1202,7 +1207,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "#53 Blooming Heather, the whole melody from memory"
     }
    ],
    "assess": null,
@@ -1240,9 +1246,9 @@
     "R3",
     "E3"
    ],
-   "dp": "Bass-string targeting with eyes closed (G = 6th, C = 5th, D7 = 4th); bars 7–8 cadence loop (G–C | D7–G); count parts aloud; root bass per chord, two options on G and D (Hatfield p. 12)",
-   "review": "#53, #4 (R).",
-   "application": "Full AABB with the player at 80; say \"A\", \"B\" on each section's first downbeat.",
+   "dp": "Find each chord's bass string without looking (G = 6th, C = 5th, D7 = 4th), using the main bass note (the root) for each chord (Hatfield p. 12). Loop the last two bars (G to C, then D7 to G). Say \"A\" or \"B\" out loud as each part starts.",
+   "review": "#53 Blooming Heather / Go Lassie Go (Wild Mountain Thyme), #4 Redwing (chords)",
+   "application": "#19 Big John McNeil all the way through (A part twice, B part twice) with the player at 80. Say \"A\" or \"B\" on the first beat of each part.",
    "adaptation": "Faster: 90–100 bpm with alternating bass, or swap between the three 4/4 patterns every 4 bars (Hatfield p. 13). Slower: one chord per bar (G G G D7 | G G C D7).",
    "primaryIds": [
     19
@@ -1267,7 +1273,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#19 Big John McNeil at 80 without losing the beat, with almost every bass note on the right string (9 out of 10)"
     },
     {
      "id": "w3c2",
@@ -1284,7 +1291,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "Redwing verse melody from memory at 70"
     }
    ],
    "assess": null,
@@ -1320,9 +1328,9 @@
     "R9",
     "R2"
    ],
-   "dp": "16 eighths on the open G string at 60→80; loop the B-part bar \"dd dB\"; polka off-beat accent.",
-   "review": "#53, #4, #19.",
-   "application": "Sing and strum I'll Tell Me Ma; then play the melody over the player backing.",
+   "dp": "Alternate picking (down-up) on the open G string with the metronome at 60, then up to 80. Loop the B-part bar where notes repeat. For the polka feel, make beats 2 and 4 a little louder.",
+   "review": "#53 Blooming Heather / Go Lassie Go (Wild Mountain Thyme), #4 Redwing, #19 Big John McNeil",
+   "application": "Sing #28 I'll Tell Me Ma while strumming the chords, then play the melody with the player's backing.",
    "adaptation": "Faster: #28 B part, and Redwing in full. Slower: melody in quarter notes (first note of each pair).",
    "primaryIds": [
     28
@@ -1345,7 +1353,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#28 I'll Tell Me Ma, A part melody at 80, picking strictly down-up"
     },
     {
      "id": "w4c2",
@@ -1362,7 +1371,8 @@
       "kind": "tempo",
       "target": 100,
       "unit": "bpm"
-     }
+     },
+     "say": "#28 I'll Tell Me Ma chords at 100"
     }
    ],
    "assess": "unit",
@@ -1387,9 +1397,9 @@
     "E8",
     "R20"
    ],
-   "dp": "Alternation per chord (G 6→4, C 5→4, D 4→5; on C, B7 and F lift a finger and move it to reach the second bass note, Hatfield p. 12) for 8 bars each; stop-and-re-enter drill: stop deliberately, re-enter on the next downbeat; kick-off: a double strum on beat 1, or crash beat 1 and come in on beat 4; ending: a double strum on a strong beat (Hatfield pp. 20–21)",
-   "review": "#19, #4.",
-   "application": "#36 with the player (alternating-bass toggle on) at 80, then with the YouTube reference.",
+   "dp": "Alternating bass: on each chord, pick its main bass string, then a second one (G: 6th then 4th string; C: 5th then 4th; D: 4th then 5th). On C, B7 and F, move one finger to reach the second bass note (Hatfield p. 12). 8 bars on each chord. Stop and come back in: stop on purpose, then come back in on the next beat 1. Starting and ending a song: start with a double strum on beat 1, or one big strum on beat 1 and come in on beat 4; end with a double strum on a strong beat (Hatfield pp. 20–21).",
+   "review": "#19 Big John McNeil, #4 Redwing",
+   "application": "#36 Country Bluegrass Jam in G with the player at 80, with alternating bass switched on in the player. Then play along with the YouTube video linked in the songbook.",
    "adaptation": "Faster: the first walk-up (bar 4, 0-1-2) early. Slower: alternate on G only.",
    "primaryIds": [
     36
@@ -1413,7 +1423,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#36 Country Bluegrass Jam in G, twice through at 80 with alternating bass that matches the orange ring in the player"
     },
     {
      "id": "w5c2",
@@ -1426,7 +1437,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Stop on purpose and come back in within one beat, 4 times out of 5"
     },
     {
      "id": "w5c3",
@@ -1444,7 +1456,8 @@
       "kind": "tempo",
       "target": 90,
       "unit": "bpm"
-     }
+     },
+     "say": "Start and end #36 Country Bluegrass Jam in G properly with the player at 90, coming in clearly on beat 1, 5 times out of 5"
     }
    ],
    "assess": null,
@@ -1488,9 +1501,9 @@
     "L5",
     "R17"
    ],
-   "dp": "C–Am and Am–G one-minute changes; melody pickup into bar 1 (G → c); count the tied A across bars 4–5.",
-   "review": "#28, #36 L1.",
-   "application": "Sing a verse while strumming; then the melody with the player.",
+   "dp": "One-minute changes, C to Am and Am to G. The melody's first note comes before bar 1 (the pickup), so start it early. Count the A that's held across bars 4 and 5.",
+   "review": "#28 I'll Tell Me Ma, #36 Country Bluegrass Jam in G (level 1)",
+   "application": "#51 Farewell to Nova Scotia: sing a verse while strumming, then play the melody with the player.",
    "adaptation": "Faster: fingerstyle thumb-bass variant (F1 preview). Slower: strum on 1 and 3 while singing.",
    "primaryIds": [
     51
@@ -1513,7 +1526,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#51 Farewell to Nova Scotia melody from memory at 80"
     },
     {
      "id": "w6c2",
@@ -1529,7 +1543,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "A verse strummed and sung without stopping"
     }
    ],
    "assess": null,
@@ -1554,9 +1569,9 @@
     "R3",
     "R5"
    ],
-   "dp": "D–A and D–G one-minute changes; A7 vs A; play Big John's 1–4–5 in G shapes, then D shapes; capo chart: say which key a G, C or D shape sounds in with the capo at frets 1–5, then the capo quiz (Hatfield pp. 10–11)",
-   "review": "#51, #4.",
-   "application": "Back Fiddle Fingers with alternating bass at 80 (D: 4th→5th string; A: 5th→4th).",
+   "dp": "One-minute changes, D to A and D to G. Compare A7 with A. Play the 1, 4 and 5 chords of #19 Big John McNeil in G shapes, then D shapes. Capo: say which key a G, C or D shape sounds in with the capo at frets 1–5, then take the capo quiz (Hatfield pp. 10–11).",
+   "review": "#51 Farewell to Nova Scotia, #4 Redwing",
+   "application": "Back #56 Fiddle Fingers with alternating bass in the player at 80 (D: 4th string then 5th; A: 5th string then 4th).",
    "adaptation": "Faster: Bm substitute (x2443x triad) for later tunes. Slower: A7 instead of A everywhere.",
    "primaryIds": [
     56,
@@ -1579,7 +1594,8 @@
       "kind": "count",
       "target": 25,
       "unit": "changes/min"
-     }
+     },
+     "say": "One-minute changes: at least 25 clean changes between D and A"
     },
     {
      "id": "w7c2",
@@ -1598,7 +1614,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "The Spey in Spate and Fiddle Fingers on loop at 80 without losing the beat"
     },
     {
      "id": "w7c3",
@@ -1613,7 +1630,8 @@
       "quiz": "capo",
       "target": 3,
       "unit": "correct"
-     }
+     },
+     "say": "Capo quiz: 3 out of 3 right, with no warm-up"
     }
    ],
    "assess": null,
@@ -1650,9 +1668,9 @@
     "E3",
     "R4"
    ],
-   "dp": "The month's worst change pair (from the log), 3 × 1 minute daily.",
-   "review": "All Q1 repertoire, cold; #101.",
-   "application": "Dancer test: record Big John or Mason's Apron and judge whether you could dance to it. Then #101 Wabash Cannonball at 85, swapping between the three 4/4 patterns (Hatfield p. 13)",
+   "dp": "Find the chord change you found hardest this month (check the log) and do one-minute changes on it, 3 rounds, every day.",
+   "review": "Everything from lessons 1–12, with no warm-up; #101 Wabash Cannonball",
+   "application": "Dance test: record #19 Big John McNeil or #2 The Mason's Apron and decide whether someone could dance to it. Then #101 Wabash Cannonball with the player at 85, switching between the three 4/4 strum patterns (Hatfield p. 13).",
    "adaptation": "Faster: start week 9 early. Slower: repeat week 7 material.",
    "primaryIds": [
     2
@@ -1676,7 +1694,8 @@
       "kind": "tempo",
       "target": 90,
       "unit": "bpm"
-     }
+     },
+     "say": "The Mason's Apron, all 10 parts at 90 without losing your place"
     },
     {
      "id": "w8c2",
@@ -1693,7 +1712,8 @@
       "kind": "tempo",
       "target": 85,
       "unit": "bpm"
-     }
+     },
+     "say": "Wabash Cannonball at 85 without losing the beat"
     }
    ],
    "assess": "unit",
@@ -1723,9 +1743,9 @@
     "R7",
     "R4"
    ],
-   "dp": "Count \"BOOM chuck chuck\"; alternate the bass bar by bar; Rubber Dolly tempo ladder 90 → 100 → 110 (move up only after 2 clean passes); waltz patterns 1–3: bass then two strums, alternating the bass every two bars (Hatfield p. 28)",
-   "review": "#56/#49 (R), #51.",
-   "application": "Cape Breton Home along with its recording; switch to the player with the harmony line. Then Blue Moon of Kentucky from the book at 90 with the click (Hatfield p. 29)",
+   "dp": "Count \"BOOM chuck chuck\" for waltz time. Switch the bass string every bar. Speed ladder for Rubber Dolly: 90, then 100, then 110, moving up only after 2 clean times through. Waltz patterns 1–3: a bass note, then two strums, switching the bass string every two bars (Hatfield p. 28).",
+   "review": "#56 Fiddle Fingers or #49 The Spey in Spate (chords), #51 Farewell to Nova Scotia",
+   "application": "#30 My Cape Breton Home along with its recording, then in the player with the harmony line. Then Blue Moon of Kentucky from the book at 90 with the metronome (Hatfield p. 29).",
    "adaptation": "Faster: the #30 melody in the enjoyment slot. Slower: drop #14.",
    "primaryIds": [
     30
@@ -1750,7 +1770,8 @@
       "kind": "tempo",
       "target": 100,
       "unit": "bpm"
-     }
+     },
+     "say": "#30 My Cape Breton Home all the way through (A B A B) at 100"
     },
     {
      "id": "w9c2",
@@ -1767,7 +1788,8 @@
       "kind": "tempo",
       "target": 110,
       "unit": "bpm"
-     }
+     },
+     "say": "Rubber Dolly at 110 without losing the beat"
     },
     {
      "id": "w9c3",
@@ -1782,7 +1804,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Reel de Montréal into Reel de Sherbrooke, changing chord shapes on time"
     }
    ],
    "assess": null,
@@ -1818,9 +1841,9 @@
     "L7",
     "E6"
    ],
-   "dp": "Say \"ONE-two-three FOUR-five-six\" with the player; open-string jig picking 2 min; #26 bars 1–2 groups \"F2F FED\".",
-   "review": "#30, #36 L1.",
-   "application": "Back Shady Nook at 70 (dotted quarter); #26 A part over the player.",
+   "dp": "Say \"ONE-two-three FOUR-five-six\" along with the player to feel jig time. Pick open strings in jig rhythm for 2 minutes. #26 Cock of the North: work on bars 1–2 in groups of three notes.",
+   "review": "#30 My Cape Breton Home, #36 Country Bluegrass Jam in G (level 1)",
+   "application": "Back #20 Shady Nook in the player at 70 (one strum on each beat of 3, \"ONE-two-three FOUR-five-six\"). Then #26 Cock of the North A part with the player.",
    "adaptation": "Faster: #26 B part. Slower: jig picking on open strings only, plus Shady Nook rhythm.",
    "primaryIds": [
     26,
@@ -1845,7 +1868,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "Shady Nook all the way through (A A B B) at 80"
     },
     {
      "id": "w10c2",
@@ -1862,7 +1886,8 @@
       "kind": "tempo",
       "target": 60,
       "unit": "bpm"
-     }
+     },
+     "say": "#26 Cock of the North A part at 60, keeping the down-up-down picking"
     }
    ],
    "assess": null,
@@ -1887,9 +1912,9 @@
     "R8",
     "R6"
    ],
-   "dp": "#26 bar 7 turn \"FGF EFE\"; #3 bar 7 \"Am–D\" change on beat 4.",
-   "review": "#20, #28.",
-   "application": "Alternate melody and backing on player loop: melody for AA, rhythm for BB.",
+   "dp": "#26 Cock of the North: loop bar 7, the turn. #3 The Irish Washerwoman: in bar 7, change from Am to D on beat 4.",
+   "review": "#20 Shady Nook, #28 I'll Tell Me Ma",
+   "application": "Loop #26 Cock of the North in the player and switch roles: play the melody for the A parts and the chords for the B parts.",
    "adaptation": "Faster: #3 melody A part early. Slower: stay on #26.",
    "primaryIds": [
     26,
@@ -1911,7 +1936,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "#26 Cock of the North from memory at 70"
     },
     {
      "id": "w11c2",
@@ -1928,7 +1954,8 @@
       "kind": "tempo",
       "target": 85,
       "unit": "bpm"
-     }
+     },
+     "say": "#3 The Irish Washerwoman chords at 85"
     }
    ],
    "assess": null,
@@ -1953,9 +1980,9 @@
     "L3",
     "L4"
    ],
-   "dp": "G scale in eighths at 70; A-part bars 4 and 8 leap to high g (3rd fret, high E); play along with the TrailJams 45 bpm track.",
-   "review": "#26, #3 (R), #53.",
-   "application": "The 45 bpm play-along, then the player at matching speed.",
+   "dp": "G scale, two notes per click, with the metronome at 70. In bars 4 and 8 of the A part the melody jumps up to a high G (1st string, 3rd fret). Play along with the slow 45 bpm TrailJams track.",
+   "review": "#26 Cock of the North, #3 The Irish Washerwoman (chords), #53 Blooming Heather / Go Lassie Go (Wild Mountain Thyme)",
+   "application": "#46 Spootiskerry: play along with the slow 45 bpm track, then with the player at the same speed.",
    "adaptation": "Faster: B part. Slower: A part bars 1–4 only.",
    "primaryIds": [
     46
@@ -1976,7 +2003,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Spootiskerry A part with the 45 bpm track, twice in a row without mistakes"
     }
    ],
    "assess": null,
@@ -2003,9 +2031,9 @@
    "primary": "None new.",
    "supporting": "#46 B part (optional).",
    "focus": [],
-   "dp": "Two targeted fixes chosen from the monthly results.",
-   "review": "All Q1 core, cold.",
-   "application": "Record a 10-minute Q1 set: #53 and #4 (melody), #19 and #36 (rhythm), #51 (sung), #26 (melody), #30 (rhythm).",
+   "dp": "Pick the two weakest areas from your monthly check and work on each.",
+   "review": "Your main tunes from lessons 1–12, with no warm-up",
+   "application": "Record a 10-minute set of what you've learned: #53 Blooming Heather and #4 Redwing (melody), #19 Big John McNeil and #36 Country Bluegrass Jam in G (chords), #51 Farewell to Nova Scotia (sung), #26 Cock of the North (melody), #30 My Cape Breton Home (chords).",
    "adaptation": "Apply the progression rules: below 60% passes → repeat phase 1C before Q2.",
    "primaryIds": [],
    "supportIds": [
@@ -2034,9 +2062,9 @@
     "E3",
     "R11"
    ],
-   "dp": "Chunk the B part in 4-bar units (memorize 1–4, 5–8, then join); walk-up 0-1-2 into C, timed so C lands on 1 (Hatfield p. 16); then walk into G and D the same way, by scale or chromatically (Hatfield pp. 18–19).",
-   "review": "#26, #30, #19.",
-   "application": "#46 with the 65 bpm track; #36 L2 at 80; #102 Will the Circle Be Unbroken at 85 with walks into C and G (Hatfield p. 17)",
+   "dp": "#46 Spootiskerry: learn the B part in 4-bar chunks (bars 1–4, then 5–8, then join them). Walk up into C with three bass notes (open, 1st fret, 2nd fret) so C lands on beat 1 (Hatfield p. 16). Then walk into G and D the same way, along the scale or one fret at a time (Hatfield pp. 18–19).",
+   "review": "#26 Cock of the North, #30 My Cape Breton Home, #19 Big John McNeil",
+   "application": "#36 Country Bluegrass Jam in G with the player at 80; #46 Spootiskerry with the 65 bpm track; then #102 Will the Circle Be Unbroken with the player at 85, walking into C and G (Hatfield p. 17).",
    "adaptation": "Faster: the 85 bpm track. Slower: B part bars 1–8 only.",
    "primaryIds": [
     46,
@@ -2059,7 +2087,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "#46 Spootiskerry from memory with the 65 bpm track"
     },
     {
      "id": "w14c2",
@@ -2072,7 +2101,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Walk-ups landing on the beat, 5 out of 5"
     },
     {
      "id": "w14c3",
@@ -2087,7 +2117,8 @@
       "kind": "tempo",
       "target": 90,
       "unit": "bpm"
-     }
+     },
+     "say": "G run that goes back to the D bass note, 5 out of 5 at 90"
     },
     {
      "id": "w14c4",
@@ -2102,7 +2133,8 @@
       "kind": "tempo",
       "target": 90,
       "unit": "bpm"
-     }
+     },
+     "say": "Walk into C, G and D landing on beat 1, 5 out of 5 at 90"
     }
    ],
    "assess": null,
@@ -2142,7 +2174,7 @@
     "22": "The run ends on a high G. Which bass note comes next?"
    },
    "dayText": {
-    "2": "G run day: the G run in the key of G, slowly, then straight back into boom-chuck. The run ends on a high G, so the next bass note is the D, not a low G (Hatfield p. 22). Loop it into 2 bars of rhythm, 10 times"
+    "2": "G run day: play the G run (a short bass run that ends a phrase) in the key of G, slowly, then go straight back into boom-chuck. The run ends on a high G, so the next bass note is D, not a low G (Hatfield p. 22). Loop it into 2 bars of rhythm, 10 times."
    },
    "listen": true
   },
@@ -2158,9 +2190,9 @@
     "L4",
     "R10"
    ],
-   "dp": "\"AFDF\" crossing loop (8 × 4 reps per day); outside vs inside picking check; D scale in eighths at 80.",
-   "review": "#46, #56 (R).",
-   "application": "#33 A part with the player at 70.",
+   "dp": "#33 The Soldier's Joy: loop the first four notes of the A part, which cross strings (8 times through, 4 rounds a day). Check your pick direction when crossing to a lower or higher string. D scale, two notes per click, with the metronome at 80.",
+   "review": "#46 Spootiskerry, #56 Fiddle Fingers (chords)",
+   "application": "#33 The Soldier's Joy A part with the player at 70.",
    "adaptation": "Faster: B part. Slower: bar 1 and bar 5 only, at 60.",
    "primaryIds": [
     33
@@ -2182,7 +2214,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "The Soldier's Joy A part at 70, twice through without mistakes"
     },
     {
      "id": "w15c2",
@@ -2198,7 +2231,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "No more than one string-crossing mistake each time through"
     }
    ],
    "assess": null,
@@ -2233,9 +2267,9 @@
     "L3",
     "R6"
    ],
-   "dp": "B part \"fdfd fagf\" high-string alternation; bar 7 \"fafd egec\".",
-   "review": "#46, #3 (R).",
-   "application": "Role swap: on player loop, play melody for AA and rhythm for BB, then reverse.",
+   "dp": "#33 The Soldier's Joy B part: the notes that rock between the two highest strings, then bar 7.",
+   "review": "#46 Spootiskerry, #3 The Irish Washerwoman (chords)",
+   "application": "Swap roles: loop #33 The Soldier's Joy in the player, play the melody for the A parts and the chords for the B parts, then the other way round.",
    "adaptation": "Faster: 90. Slower: keep the bluegrass chart for rhythm.",
    "primaryIds": [
     33
@@ -2256,7 +2290,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#33 The Soldier's Joy all the way through from memory at 80"
     },
     {
      "id": "w16c2",
@@ -2271,7 +2306,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Swap between melody and chords without stopping"
     }
    ],
    "assess": null,
@@ -2296,9 +2332,9 @@
     "R9",
     "L2"
    ],
-   "dp": "D–G half-bar change drill at 100; \"B/c/d/B/\" turn as an isolated loop.",
-   "review": "#28, #33.",
-   "application": "#29 played AABB (the session way) with the player on loop.",
+   "dp": "#29 John Ryan's Polka: change between D and G every half bar at 100. Loop the little turn in the melody on its own.",
+   "review": "#28 I'll Tell Me Ma, #33 The Soldier's Joy",
+   "application": "#29 John Ryan's Polka, each part played twice (the way it's played at sessions), with the player on loop.",
    "adaptation": "Faster: rhythm at 120. Slower: capo 7 G-shape version.",
    "primaryIds": [
     29
@@ -2321,7 +2357,8 @@
       "kind": "tempo",
       "target": 110,
       "unit": "bpm"
-     }
+     },
+     "say": "#29 John Ryan's Polka: chords at 110 and melody at 90 from memory"
     }
    ],
    "assess": "unit",
@@ -2345,9 +2382,9 @@
     "L7",
     "L8"
    ],
-   "dp": "\"BGG DGG\" rocking drill across the open B, G and D strings with D-U-D on every group, then the B-part skip \"CGG B,GG\" (A string → G string), 4 × 2 min.",
-   "review": "#26, #29.",
-   "application": "A part with player backing at 60.",
+   "dp": "#3 The Irish Washerwoman: rock across the open B, G and D strings in groups of three, picking down-up-down for each group. Then the jump in the B part from the A string to the G string. 4 rounds of 2 minutes.",
+   "review": "#26 Cock of the North, #29 John Ryan's Polka",
+   "application": "#3 The Irish Washerwoman A part with the player's backing at 60.",
    "adaptation": "Faster: B part. Slower: first-note-of-group skeleton.",
    "primaryIds": [
     3
@@ -2371,7 +2408,8 @@
       "kind": "tempo",
       "target": 65,
       "unit": "bpm"
-     }
+     },
+     "say": "The Irish Washerwoman A part at 65, keeping the down-up-down picking"
     }
    ],
    "assess": null,
@@ -2395,9 +2433,9 @@
     "L7",
     "L4"
    ],
-   "dp": "B part bar 6 \"CGG B,GG\" (A string); bar 7 direction reversal \"cBc Adc\".",
-   "review": "#26, #46.",
-   "application": "Jig set: #26 → #3 back to back with the player.",
+   "dp": "#3 The Irish Washerwoman: bar 6 of the B part (on the A string), then bar 7, where the pick direction flips.",
+   "review": "#26 Cock of the North, #46 Spootiskerry",
+   "application": "Jig set: #26 Cock of the North straight into #3 The Irish Washerwoman with the player.",
    "adaptation": "Faster: the #20 melody fully. Slower: A part again.",
    "primaryIds": [
     3
@@ -2421,7 +2459,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "#3 The Irish Washerwoman from memory at 70"
     },
     {
      "id": "w19c2",
@@ -2436,7 +2475,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "The jig set without stopping"
     }
    ],
    "assess": null,
@@ -2461,9 +2501,9 @@
     "L11",
     "R12"
    ],
-   "dp": "\"(3DEF\" pickup as D-U-D into a downbeat G; A-part \"dgge\" leap; B-part \"Add^c\" (C♯).",
-   "review": "#46, #33.",
-   "application": "Reel set: #46 → #55.",
+   "dp": "#55 Temperance Reel: play the three quick notes before the A part down-up-down so you land on a down-stroke on beat 1. Then the jump in the A part, and the C sharp in the B part.",
+   "review": "#46 Spootiskerry, #33 The Soldier's Joy",
+   "application": "Reel set: #46 Spootiskerry straight into #55 Temperance Reel.",
    "adaptation": "Faster: 90. Slower: pickup as a single quarter note.",
    "primaryIds": [
     55
@@ -2485,7 +2525,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#55 Temperance Reel from memory at 80"
     }
    ],
    "assess": null,
@@ -2508,9 +2549,9 @@
    "focus": [
     "R6"
    ],
-   "dp": "Targeted fixes from the monthly check.",
-   "review": "All Q2 to date, cold.",
-   "application": "Back Father Kelly's with the Melody 90 recording.",
+   "dp": "Work on the two weakest areas from your monthly check.",
+   "review": "Everything from lesson 13 on, with no warm-up",
+   "application": "Back Father Kelly's along with the Melody 90 recording.",
    "adaptation": "By progression rules.",
    "primaryIds": [],
    "supportIds": [
@@ -2540,9 +2581,9 @@
     "R11",
     "R21"
    ],
-   "dp": "E7 → A7 → D7 → G chain, one bar each, 2 min; walk G→C in 3/4 (bass G-A-B → C; Hatfield pp. 16–19); rolling waltz, waltz patterns 4–5 (Hatfield p. 28); first look at rolling rhythm in 4/4: bass, bass, strum, strum on G, C and D (Hatfield p. 24)",
-   "review": "#30, #36 L2.",
-   "application": "Back the recording; sing if you like.",
+   "dp": "#5 The Tennessee Waltz: chain E7, A7, D7, G, one bar each, for 2 minutes. Walk from G to C in waltz time (bass notes G, A, B, then C; Hatfield pp. 16–19). Rolling waltz: waltz patterns 4–5 (Hatfield p. 28). First look at rolling rhythm in 4/4: bass, bass, strum, strum on G, C and D (Hatfield p. 24).",
+   "review": "#30 My Cape Breton Home, #36 Country Bluegrass Jam in G (level 2)",
+   "application": "Back the recording of #5 The Tennessee Waltz, and sing along if you like.",
    "adaptation": "Faster: open-D version with F♯7 as a partial. Slower: one-finger E7/A7 cheats.",
    "primaryIds": [
     5
@@ -2567,7 +2608,8 @@
       "kind": "tempo",
       "target": 100,
       "unit": "bpm"
-     }
+     },
+     "say": "#5 The Tennessee Waltz verse and bridge at 100 with no gaps at the 7th chords"
     }
    ],
    "assess": null,
@@ -2622,9 +2664,9 @@
     "L8",
     "R10"
    ],
-   "dp": "\"A2FA DAFA\" and \"B2GB EBGB\" loops (bar 2/3/4); play each as a held chord shape first.",
-   "review": "#33, #55.",
-   "application": "A part with the player at 75.",
+   "dp": "#7 Saint Anne's Reel: loop bars 2, 3 and 4, where the melody outlines a chord. Hold that chord shape and pick its notes first, then play the melody.",
+   "review": "#33 The Soldier's Joy, #55 Temperance Reel",
+   "application": "#7 Saint Anne's Reel A part with the player at 75.",
    "adaptation": "Faster: B part. Slower: bars 2–4 as chord arpeggios only.",
    "primaryIds": [
     7
@@ -2645,7 +2687,8 @@
       "kind": "tempo",
       "target": 75,
       "unit": "bpm"
-     }
+     },
+     "say": "Saint Anne's Reel A part at 75, twice through without mistakes"
     }
    ],
    "assess": null,
@@ -2669,9 +2712,9 @@
     "L3",
     "R12"
    ],
-   "dp": "B-part bar 2 \"Bggf\" leap; bar 4 \"baa^g abag\", played an octave lower if needed.",
-   "review": "#33, #3.",
-   "application": "Back Rakes of Kildare with its recording.",
+   "dp": "#7 Saint Anne's Reel B part: the jump in bar 2, and bar 4, which you can play an octave lower if it's too high for now.",
+   "review": "#33 The Soldier's Joy, #3 The Irish Washerwoman",
+   "application": "Back the recording of Rakes of Kildare.",
    "adaptation": "Faster: #7 bar 4 in 4th position. Slower: drop #25.",
    "primaryIds": [
     7
@@ -2695,7 +2738,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#7 Saint Anne's Reel from memory at 80"
     },
     {
      "id": "w24c2",
@@ -2711,7 +2755,8 @@
       "kind": "tempo",
       "target": 85,
       "unit": "bpm"
-     }
+     },
+     "say": "Rakes of Kildare chords at 85"
     }
    ],
    "assess": null,
@@ -2735,9 +2780,9 @@
     "R14",
     "L9"
    ],
-   "dp": "Bar 1 pull-off, bar 5 hammer-on, bar 7 slide; one fill per 4 bars, landing on the downbeat; G runs in G, C, D, A and E, landing back on the right bass note (Hatfield p. 22); hammer-strumma: hammer onto the chord as part of the strum (Hatfield p. 23)",
-   "review": "#33, #7; #101, #102.",
-   "application": "Jam simulation: player loops #33; you play melody once, then rhythm with fills. Then #103 Bury Me Beneath the Willow at 85, combining walks, runs and hammer-strumma (Hatfield p. 23)",
+   "dp": "Fills: a pull-off in bar 1, a hammer-on in bar 5, a slide in bar 7. Add one fill every 4 bars and make sure you're back on the beat afterwards. G runs in G, C, D, A and E, ending back on the right bass note (Hatfield p. 22). Hammer-strumma: hammer a finger onto the chord as part of the strum (Hatfield p. 23).",
+   "review": "#33 The Soldier's Joy, #7 Saint Anne's Reel; #101 Wabash Cannonball, #102 Will the Circle Be Unbroken",
+   "application": "Jam practice: loop #33 The Soldier's Joy in the player; play the melody once, then chords with fills. Then #103 Bury Me Beneath the Willow with the player at 85, using walk-ups, G runs and hammer-strumma (Hatfield p. 23).",
    "adaptation": "Faster: fills in #4 Redwing; or the modern sound: muted-A G, Cadd9 for C and a double strum on chord changes (Hatfield pp. 30–31). It's also the style to aim for when you rate a rhythm check Solid and musical. Slower: walk-ups only.",
    "primaryIds": [
     36
@@ -2762,7 +2807,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#36 Country Bluegrass Jam in G with fills at 80, with no late beat 1s"
     },
     {
      "id": "w25c2",
@@ -2778,7 +2824,8 @@
       "kind": "tempo",
       "target": 85,
       "unit": "bpm"
-     }
+     },
+     "say": "Bury Me Beneath the Willow at 85, with each G run going back to the D bass note"
     }
    ],
    "assess": null,
@@ -2820,9 +2867,9 @@
    "primary": "None new.",
    "supporting": "—",
    "focus": [],
-   "dp": "Two targeted fixes.",
-   "review": "All core through week 25, cold.",
-   "application": "Record a Q2 set. Get external feedback: one lesson, a slow jam, or an online video review (see file 9).",
+   "dp": "Work on your two weakest areas.",
+   "review": "Your main tunes from lessons 1–25, with no warm-up",
+   "application": "Record a set of what you've learned in the last three months. Get feedback from someone else: one lesson, a slow jam, or an online video review.",
    "adaptation": "By progression rules.",
    "primaryIds": [],
    "supportIds": [],
@@ -2850,9 +2897,9 @@
     "R19",
     "R12"
    ],
-   "dp": "\"GEE BEE\" skip; muted jig strum at 80, then on Em–D.",
-   "review": "#3, #32 (R).",
-   "application": "Back Swallowtail with the Irish strum, then with boom-chick, and compare the recordings.",
+   "dp": "#6 Swallowtail Jig: the string skip at the start. Muted jig strum with the metronome at 80, then the same strum on Em and D.",
+   "review": "#3 The Irish Washerwoman, #32 The Rakes of Kildare (chords)",
+   "application": "Back #6 Swallowtail Jig with the Irish strum, then with boom-chuck. Record both and compare.",
    "adaptation": "Faster: B part. Slower: pedal version (E on beats 1 and 4).",
    "primaryIds": [
     6
@@ -2874,7 +2921,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "Swallowtail Jig A part at 70"
     },
     {
      "id": "w27c2",
@@ -2891,7 +2939,8 @@
       "kind": "tempo",
       "target": 85,
       "unit": "bpm"
-     }
+     },
+     "say": "Jig strum all the way through (A A B B) at 85"
     }
    ],
    "assess": null,
@@ -2915,9 +2964,9 @@
     "L7",
     "E4"
    ],
-   "dp": "B-part \"Bcd e2f\" climb; E4 drill: player loops 2 bars, you copy them without TAB.",
-   "review": "#26, #29.",
-   "application": "Jig set: #3 → #6 (key change G → Em).",
+   "dp": "#6 Swallowtail Jig B part: the climbing phrase. Copy by ear: loop 2 bars in the player and copy them without TAB.",
+   "review": "#26 Cock of the North, #29 John Ryan's Polka",
+   "application": "Jig set: #3 The Irish Washerwoman straight into #6 Swallowtail Jig (the key changes from G to E minor).",
    "adaptation": "Faster: full #21. Slower: stay on the A part.",
    "primaryIds": [
     6
@@ -2941,7 +2990,8 @@
       "kind": "tempo",
       "target": 75,
       "unit": "bpm"
-     }
+     },
+     "say": "#6 Swallowtail Jig from memory at 75"
     },
     {
      "id": "w28c2",
@@ -2954,7 +3004,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "2-bar phrases copied by ear in 3 tries or fewer"
     }
    ],
    "assess": null,
@@ -2980,9 +3031,9 @@
     "R19",
     "L6"
    ],
-   "dp": "2-bar chunks from audio at 0.75×; sing each before finding it; open the sheet only to check, at the end of each day.",
-   "review": "#33, #7.",
-   "application": "Reel strum (D-U eighths, accent the off-beats) under the track.",
+   "dp": "#41 The Tarbolton, learned by ear: take it 2 bars at a time from the recording at 0.75 speed, sing each chunk before finding it on the guitar, and only open the sheet music at the end of each day to check.",
+   "review": "#33 The Soldier's Joy, #7 Saint Anne's Reel",
+   "application": "Reel strum under the track: down-up on every half beat, with the up-strums slightly louder.",
    "adaptation": "Faster: learn Longford Collector (Tarbolton set) from a recording. Slower: A part only.",
    "primaryIds": [
     41
@@ -3003,7 +3054,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "The Tarbolton A part learned by ear alone"
     },
     {
      "id": "w29c2",
@@ -3020,7 +3072,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "The whole tune at the speed of the 65 bpm track by Sunday"
     }
    ],
    "assess": null,
@@ -3046,9 +3099,9 @@
     "R8",
     "R10"
    ],
-   "dp": "Bar 3 \"DFA dFA\" arpeggio; long notes \"~d3\" as plain dotted quarters for now.",
-   "review": "#6, #41.",
-   "application": "A part with the player.",
+   "dp": "#23 The Frost Is All Over: bar 3 picks the notes of a chord one at a time. For now, play the long decorated notes as plain long notes.",
+   "review": "#6 Swallowtail Jig, #41 The Tarbolton",
+   "application": "#23 The Frost Is All Over A part with the player.",
    "adaptation": "Faster: B part. Slower: backing only this week.",
    "primaryIds": [
     23
@@ -3072,7 +3125,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "The Frost Is All Over A part at 70"
     }
    ],
    "assess": "unit",
@@ -3096,9 +3150,9 @@
     "L9",
     "L11"
    ],
-   "dp": "\"Roll\" = d–(hammer e)–(pull d)–c♯–d pattern at 50, then 60; slides into long notes; one ornament per 4 bars only.",
-   "review": "#6, #3.",
-   "application": "Play #23 twice: plain, then ornamented. Record both and compare.",
+   "dp": "#23 The Frost Is All Over: learn a roll (a quick hammer-on and pull-off around a note), slowly with the metronome at 50, then at 60. Slide into long notes. Use only one decoration every 4 bars.",
+   "review": "#6 Swallowtail Jig, #3 The Irish Washerwoman",
+   "application": "Play #23 The Frost Is All Over twice: plain, then with decorations. Record both and compare.",
    "adaptation": "Faster: ornaments in #6. Slower: plain melody only.",
    "primaryIds": [
     23
@@ -3122,7 +3176,8 @@
       "kind": "tempo",
       "target": 75,
       "unit": "bpm"
-     }
+     },
+     "say": "#23 The Frost Is All Over at 75 with 2 decorations that don't make you late for the beat"
     }
    ],
    "assess": null,
@@ -3147,9 +3202,9 @@
     "R13",
     "E7"
    ],
-   "dp": "Scale straight, then swung; C♮ vs C♯ (bar 3 \"=c2 cB\"); B part \"GE=CE GECE\" crossings.",
-   "review": "#33, #23.",
-   "application": "Back Cuckoo's Nest with a swung chuck.",
+   "dp": "#54 Cuckoo's Nest: the scale played straight, then swung (long-short). In bar 3 notice C natural versus C sharp. The B part crosses strings a lot; go slowly.",
+   "review": "#33 The Soldier's Joy, #23 The Frost Is All Over / Done",
+   "application": "Back #54 Cuckoo's Nest with a swung (long-short) chuck.",
    "adaptation": "Faster: 90. Slower: straight eighths first.",
    "primaryIds": [
     54
@@ -3174,7 +3229,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#54 Cuckoo's Nest at 80"
     },
     {
      "id": "w32c2",
@@ -3189,7 +3245,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Someone listening can tell it's a hornpipe"
     }
    ],
    "assess": null,
@@ -3214,9 +3271,9 @@
     "L11",
     "L12"
    ],
-   "dp": "\"(3ABc\" pickup into a downbeat d; D–G half-bar changes at 90.",
-   "review": "#54, #55.",
-   "application": "Hornpipe set: #54 → #43.",
+   "dp": "#43 Fisher's Hornpipe: play the three quick notes before beat 1 so you land on a down-stroke. Change between D and G every half bar with the metronome at 90.",
+   "review": "#54 Cuckoo's Nest, #55 Temperance Reel",
+   "application": "Hornpipe set: #54 Cuckoo's Nest straight into #43 Fisher's Hornpipe.",
    "adaptation": "Faster: #42 melody. Slower: triplets as two eighths.",
    "primaryIds": [
     43
@@ -3241,7 +3298,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#43 Fisher's Hornpipe at 80"
     },
     {
      "id": "w33c2",
@@ -3257,7 +3315,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "The set without stopping"
     }
    ],
    "assess": null,
@@ -3283,9 +3342,9 @@
     "E7",
     "R12"
    ],
-   "dp": "A-part figure (C–A–E–A on the A and D strings, open A as the drone) with accents; Am vs A switch in the B-part backing.",
-   "review": "Consolidation of Q3 so far.",
-   "application": "Back the reference recording.",
+   "dp": "#40 Growling Old Man: the A-part pattern on the A and D strings, with the open A string ringing underneath; make some notes louder. In the B part, switch between Am and A when backing it.",
+   "review": "Everything from lesson 27 on",
+   "application": "Back the reference recording of #40 Growling Old Man.",
    "adaptation": "Faster: B part melody. Slower: A part at 90.",
    "primaryIds": [
     40
@@ -3308,7 +3367,8 @@
       "kind": "tempo",
       "target": 110,
       "unit": "bpm"
-     }
+     },
+     "say": "Growling Old Man A part at 110 in the player (the sheet's half-note = 80 is 160 in the player, a target for year 2)"
     },
     {
      "id": "w34c2",
@@ -3323,7 +3383,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Name the mode of a tune correctly 4 times out of 5"
     }
    ],
    "assess": "unit",
@@ -3348,9 +3409,9 @@
     "L15",
     "F1"
    ],
-   "dp": "A-part bars 3–4 descent to low G (6th string, 3rd fret); bar 5 \"A,2CE\"; double-stop endings as pinches.",
-   "review": "#7, #33.",
-   "application": "#56 with the player, then back it while the player plays melody.",
+   "dp": "#56 Fiddle Fingers: bars 3–4 of the A part go down to a low G (6th string, 3rd fret). Practise bar 5, and finish phrases by picking two strings at once.",
+   "review": "#7 Saint Anne's Reel, #33 The Soldier's Joy",
+   "application": "#56 Fiddle Fingers with the player, then play the chords while the player plays the melody.",
    "adaptation": "Faster: B part at 80. Slower: A part only.",
    "primaryIds": [
     56
@@ -3375,7 +3436,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#56 Fiddle Fingers A part at 80"
     },
     {
      "id": "w35c2",
@@ -3393,7 +3455,8 @@
       "kind": "tempo",
       "target": 75,
       "unit": "bpm"
-     }
+     },
+     "say": "The whole tune by Sunday at 75"
     }
    ],
    "assess": null,
@@ -3417,9 +3480,9 @@
     "L10",
     "R6"
    ],
-   "dp": "Shift drill: slide on one string from 2nd to 5th position, then the B-part phrase with the shift marked.",
-   "review": "#7, #43.",
-   "application": "Reel set: #7 → #47.",
+   "dp": "#47 Bonnie Kate: slide along one string from the 2nd fret area to the 5th fret area, then play the B-part phrase with that move marked.",
+   "review": "#7 Saint Anne's Reel, #43 Fisher's Hornpipe",
+   "application": "Reel set: #7 Saint Anne's Reel straight into #47 Bonnie Kate.",
    "adaptation": "Faster: #7 bar 4 in position. Slower: B part an octave lower.",
    "primaryIds": [
     47
@@ -3442,7 +3505,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#47 Bonnie Kate B part at 80 with the position shifts, with no gap at the shift"
     }
    ],
    "assess": null,
@@ -3466,9 +3530,9 @@
     "R18",
     "E2"
    ],
-   "dp": "D drone on the 6th string with moving top voice; D, G and A shapes in dropped D.",
-   "review": "#6, #41.",
-   "application": "Back #23 in dropped D.",
+   "dp": "Dropped D tuning (6th string tuned down to D): let the low D ring while the melody moves on top. Learn the D, G and A shapes in dropped D.",
+   "review": "#6 Swallowtail Jig, #41 The Tarbolton",
+   "application": "Back #23 The Frost Is All Over in dropped D tuning.",
    "adaptation": "Faster: DADGAD preview. Slower: skip to week 38 and revisit in year 2.",
    "primaryIds": [
     23,
@@ -3491,7 +3555,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "One jig and one reel in dropped D at two-thirds of their target speed"
     }
    ],
    "assess": null,
@@ -3517,9 +3582,9 @@
     "E10",
     "R21"
    ],
-   "dp": "Fmaj7 → mini F (xx3211); 1-minute C–F and Am–F changes; mark the 6/4 bars on the chart; rolling rhythm under a singer, mixed with standard rhythm (Hatfield pp. 24–26); swell the strum in the gap after a sung line (Hatfield p. 27)",
-   "review": "#51, #5.",
-   "application": "Accompany a recording or your own singing. Then #105 Poor Wayfaring Stranger and #104 Banks of the Ohio at 80, mixing standard and rolling rhythm",
+   "dp": "#52 The Parting Glass: change from Fmaj7 to a small F (xx3211). One-minute changes C to F and Am to F. Mark the bars with an extra beat on your chart. Rolling rhythm under a singer, mixed with standard rhythm (Hatfield pp. 24–26). Let the strum get louder in the gap after a sung line (Hatfield p. 27).",
+   "review": "#51 Farewell to Nova Scotia, #5 The Tennessee Waltz",
+   "application": "Accompany a recording or your own singing of #52 The Parting Glass. Then #105 Poor Wayfaring Stranger and #104 Banks of the Ohio with the player at 80, mixing standard and rolling rhythm.",
    "adaptation": "Faster: full F barre. Slower: Fmaj7 throughout.",
    "primaryIds": [
     52
@@ -3544,7 +3609,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "All of #52 The Parting Glass without losing the singer"
     },
     {
      "id": "w38c2",
@@ -3562,7 +3628,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "F chord changes on time at 80"
     },
     {
      "id": "w38c3",
@@ -3581,7 +3648,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "Poor Wayfaring Stranger mixing standard and rolling rhythm at 80 without losing the beat"
     }
    ],
    "assess": null,
@@ -3623,9 +3691,9 @@
    "primary": "None new.",
    "supporting": "—",
    "focus": [],
-   "dp": "Two targeted fixes.",
-   "review": "All core, cold.",
-   "application": "Attend a slow session or jam and back at least 3 tunes; record a Q3 set.",
+   "dp": "Work on your two weakest areas.",
+   "review": "All your main tunes, with no warm-up",
+   "application": "Go to a slow session or jam and back at least 3 tunes. Record a set of what you've learned in the last three months.",
    "adaptation": "By progression rules.",
    "primaryIds": [],
    "supportIds": [],
@@ -3651,9 +3719,9 @@
     "L12",
     "E3"
    ],
-   "dp": "\"e2e>f\" dotted pairs (D then U); straight-then-dotted comparison.",
-   "review": "#54, #43.",
-   "application": "Back the full road map AABBAACC with the player.",
+   "dp": "#17 Maple Sugar: long-short note pairs (down-stroke on the long note, up-stroke on the short one). Play a phrase straight, then long-short, and compare.",
+   "review": "#54 Cuckoo's Nest, #43 Fisher's Hornpipe",
+   "application": "Back all of #17 Maple Sugar with the player, following the order of the parts (A A B B A A C C).",
    "adaptation": "Faster: B part. Slower: straight eighths.",
    "primaryIds": [
     17
@@ -3675,7 +3743,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "Maple Sugar A part at 80"
     },
     {
      "id": "w40c2",
@@ -3689,7 +3758,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Chords for the whole tune, following the order of the parts, without losing your place"
     }
    ],
    "assess": null,
@@ -3714,9 +3784,9 @@
     "E7",
     "R10"
    ],
-   "dp": "C part \"^g2g>f\" and \"f^dcd\" (G♯, D♯).",
-   "review": "#7, #56.",
-   "application": "Full road map with the recording.",
+   "dp": "#17 Maple Sugar C part: the G sharp and D sharp notes.",
+   "review": "#7 Saint Anne's Reel, #56 Fiddle Fingers",
+   "application": "#17 Maple Sugar all the way through with the recording.",
    "adaptation": "Faster: 90. Slower: A and B only.",
    "primaryIds": [
     17
@@ -3740,7 +3810,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "#17 Maple Sugar all the way through at 80"
     }
    ],
    "assess": null,
@@ -3765,9 +3836,9 @@
     "F4",
     "F1"
    ],
-   "dp": "Thumb-only bass at 60; fingers-only chord rhythm; combine on Am7 alone; then Am7–B7–E7.",
-   "review": "#51 (fingerstyle), #33.",
-   "application": "Intro comp under the melody line (record yourself playing the melody first, then comp along).",
+   "dp": "Fingerstyle: thumb alone on the bass strings with the metronome at 60, then fingers alone on the chord, then both together on Am7, then Am7 to B7 to E7.",
+   "review": "#51 Farewell to Nova Scotia (fingerstyle), #33 The Soldier's Joy",
+   "application": "#37 Água de Beber: record yourself playing the melody line of the intro, then play the chords along with your recording.",
    "adaptation": "Faster: A section. Slower: Am7–E7 only.",
    "primaryIds": [
     37
@@ -3789,7 +3860,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "Água de Beber intro at 70, with the thumb never losing its steady beat"
     }
    ],
    "assess": null,
@@ -3813,9 +3885,9 @@
     "F3",
     "F4"
    ],
-   "dp": "Fmaj7 → Am7; E+♯9 → E+7 voice leading.",
-   "review": "#52, #5.",
-   "application": "Comp a bossa recording of the tune (at 0.75× if needed).",
+   "dp": "#37 Água de Beber: change from Fmaj7 to Am7, and between the two E chords, moving as few fingers as possible.",
+   "review": "#52 The Parting Glass, #5 The Tennessee Waltz",
+   "application": "Play the chords along with a bossa nova recording of #37 Água de Beber (at 0.75 speed if needed).",
    "adaptation": "Faster: the melody staff. Slower: stay on the intro.",
    "primaryIds": [
     37
@@ -3839,7 +3911,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "Água de Beber intro and A section at 70"
     }
    ],
    "assess": "unit",
@@ -3864,9 +3937,9 @@
     "L9",
     "L15"
    ],
-   "dp": "One change per 4 bars: slide into a note, add a pinch at a phrase end, replace a run with a chord arpeggio. Write it down.",
-   "review": "#7, #46.",
-   "application": "Jam simulation: rhythm → your break → rhythm.",
+   "dp": "Make your own version of #33 The Soldier's Joy: in every 4 bars change one thing (slide into a note, play two strings at the end of a phrase, or swap a run for the chord's notes). Write down what you changed.",
+   "review": "#7 Saint Anne's Reel, #46 Spootiskerry",
+   "application": "Jam practice: chords, then your own version of the melody (your break), then chords again.",
    "adaptation": "Faster: a break for #7; in the rhythm passes, the modern sound: muted-A G, Cadd9 and double strums on the changes (Hatfield pp. 30–31). It's also the style to aim for when you rate a rhythm check Solid and musical. Slower: one variation only.",
    "primaryIds": [
     33
@@ -3891,7 +3964,8 @@
       "kind": "tempo",
       "target": 85,
       "unit": "bpm"
-     }
+     },
+     "say": "Two versions of the A part back to back at 85"
     }
    ],
    "assess": null,
@@ -3925,9 +3999,9 @@
    "focus": [
     "L13"
    ],
-   "dp": "D-U-U and D-D-U patterns on G, C and D at 60 → 80.",
-   "review": "#4, #5.",
-   "application": "Crosspicked backing for Redwing's chorus.",
+   "dp": "Crosspicking patterns down-up-up and down-down-up on G, C and D with the metronome at 60, up to 80.",
+   "review": "#4 Redwing, #5 The Tennessee Waltz",
+   "application": "Crosspicked backing for the #4 Redwing chorus.",
    "adaptation": "Faster: crosspick the #5 verse. Slower: one shape only.",
    "primaryIds": [
     4,
@@ -3947,7 +4021,8 @@
       "kind": "tempo",
       "target": 80,
       "unit": "bpm"
-     }
+     },
+     "say": "8 bars of crosspicking at 80, even"
     }
    ],
    "assess": null,
@@ -3971,9 +4046,9 @@
     "L8",
     "L3"
    ],
-   "dp": "\"ceAe ceAe\" and \"dfBf\" 1-bar loops at 60 → 80; pick-direction check.",
-   "review": "#56, #7.",
-   "application": "Back the recording; play the B part over the player.",
+   "dp": "#12 The Devil's Dream: loop the one-bar string-crossing patterns with the metronome at 60, up to 80. Check your pick direction.",
+   "review": "#56 Fiddle Fingers, #7 Saint Anne's Reel",
+   "application": "Back the recording of #12 The Devil's Dream; play the B part melody with the player.",
    "adaptation": "Faster: A part \"eaga\". Slower: one bar only.",
    "primaryIds": [
     12
@@ -3998,7 +4073,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "The Devil's Dream B part at 70"
     }
    ],
    "assess": null,
@@ -4023,9 +4099,9 @@
     "E9",
     "R19"
    ],
-   "dp": "The transitions between tunes (last 2 bars of one into the first 2 of the next).",
-   "review": "All core.",
-   "application": "Play sets with someone or along with recordings.",
+   "dp": "Moving between tunes in a set: the last 2 bars of one tune into the first 2 bars of the next.",
+   "review": "All your main tunes",
+   "application": "Play sets of tunes with other people, or along with recordings.",
    "adaptation": "By progression rules.",
    "primaryIds": [
     26,
@@ -4053,7 +4129,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "Two sets without stopping"
     }
    ],
    "assess": "unit",
@@ -4078,9 +4155,9 @@
     "R15",
     "L10"
    ],
-   "dp": "Phrase-peak crescendo; sustain long notes; chord set G, C, D7, Em, Am, A7; on the rhythm passes, swell the strum in the space after each phrase (Hatfield p. 27)",
-   "review": "#52, #5.",
-   "application": "Record the air at musical level.",
+   "dp": "#57 Danny Boy: get louder towards the top of each phrase and let long notes ring. Chords: G, C, D7, Em, Am, A7. When you're playing the chords, let the strum swell in the space after each phrase (Hatfield p. 27).",
+   "review": "#52 The Parting Glass, #5 The Tennessee Waltz",
+   "application": "Record #57 Danny Boy, playing it as musically as you can.",
    "adaptation": "Faster: Bm and Cm. Slower: A section only.",
    "primaryIds": [
     57
@@ -4104,7 +4181,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "Danny Boy melody from memory at 70, shaped like music (louder and softer)"
     }
    ],
    "assess": null,
@@ -4135,9 +4213,9 @@
     "L10",
     "L15"
    ],
-   "dp": "Pickup pinch; bar 1 string skip; one 2-bar fragment per day.",
-   "review": "#7, #33 break.",
-   "application": "Alternate fiddle-version A and Hayes Griffith A.",
+   "dp": "#35 St. Anne's Reel (Hayes Griffith arrangement): pick two strings together on the pickup, the string skip in bar 1, and one new 2-bar piece each day.",
+   "review": "#7 Saint Anne's Reel, #33 The Soldier's Joy (your own version)",
+   "application": "Alternate between the fiddle version of the A part and the Hayes Griffith version.",
    "adaptation": "Faster: B part. Slower: the 4 bars you like best.",
    "primaryIds": [
     35
@@ -4162,7 +4240,8 @@
       "kind": "tempo",
       "target": 70,
       "unit": "bpm"
-     }
+     },
+     "say": "St. Anne's Reel (Hayes Griffith) A part at 70, getting through it"
     }
    ],
    "assess": null,
@@ -4187,9 +4266,9 @@
     "E2",
     "E3"
    ],
-   "dp": "2-bar chunks at 0.75×; sing before playing; work out chords by ear before opening the chart.",
-   "review": "#41.",
-   "application": "Play it with the original recording on Sunday.",
+   "dp": "Learn by ear: 2 bars at a time from the recording at 0.75 speed. Sing each chunk before playing it. Work out the chords by ear before you look at the chart.",
+   "review": "#41 The Tarbolton",
+   "application": "Play #14 Reel de Montréal along with the original recording on Sunday.",
    "adaptation": "Faster: both tunes. Slower: the A part.",
    "primaryIds": [
     14,
@@ -4210,7 +4289,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "The whole tune learned by ear"
     },
     {
      "id": "w50c2",
@@ -4224,7 +4304,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "At least 6 of 8 chords right in each part before you check"
     }
    ],
    "assess": null,
@@ -4248,9 +4329,9 @@
     "E8",
     "E9"
    ],
-   "dp": "Cold starts (begin each tune without warming up on it); start from random bars.",
-   "review": "All core.",
-   "application": "Play for or with other people; record it.",
+   "dp": "Cold starts: begin each tune without warming up on it, and practise starting from a random bar.",
+   "review": "All your main tunes",
+   "application": "Play for or with other people, and record it.",
    "adaptation": "—",
    "primaryIds": [],
    "supportIds": [],
@@ -4266,7 +4347,8 @@
      ],
      "metric": {
       "kind": "pass"
-     }
+     },
+     "say": "The set with no stops"
     }
    ],
    "assess": null,
@@ -4286,8 +4368,8 @@
    "objective": "Measure the year; recalibrate.",
    "primary": "None new.",
    "focus": [],
-   "review": "All core, cold, without first rehearsing.",
-   "application": "Final recorded set; seek external feedback.",
+   "review": "All your main tunes, with no warm-up and no practice run first",
+   "application": "Record a final set and get feedback from someone else.",
    "adaptation": "Write the Version 2.0 plan using the questions in file 12.",
    "primaryIds": [],
    "supportIds": [],
@@ -4308,45 +4390,45 @@
    "goal": "60 s of pulse at 70 with no lost beat; G–C ≥ 20 clean changes per minute; #53 bars 1–4 from memory.",
    "days": {
     "Mon": [
-     "Diagnostic (file 9, section 9.1), about 45 min instead of a normal session. Record everything; write the scores in the log"
+     "Diagnostic (a one-off starting check, about 45 minutes instead of a normal session). Record everything and write the scores in the log."
     ],
     "Tue": [
-     "Muted downstrums with the click at 60, 2 × 60 s. Count \"1 2 3 4\" aloud",
-     "G shape: place – strum – lift – replace × 10. Then pluck each string: fix any buzz. Same for C",
-     "Lilt #53 bars 1–4 along with the player melody (tempo 60) × 3. Find the first 4 notes (G, E, D, D) slowly",
-     "Open-string downstrokes, 8 per string, even volume. Listen for one string being louder",
-     "Strum G and C in any rhythm you like"
+     "Timing warm-up: rest your left hand lightly across the strings so they don't ring, and strum down once per click with the metronome at 60. Do two rounds of 60 seconds, counting \"1 2 3 4\" out loud.",
+     "Chord shapes: put your fingers down for G, strum once, lift them off, and put them back. Do that 10 times. Then pick each string one at a time and fix any buzzing note by pressing closer to the fret. Do the same for C.",
+     "Hum or sing the first 4 bars of #53 Blooming Heather along with the player's fiddle melody at 60, three times. Then find its first 4 notes on the guitar (G, E, D, D), slowly.",
+     "Even strumming: with your left hand off the strings, play 8 slow down-strokes on each open string, from the thickest to the thinnest, with the metronome at 70. Aim for every string to sound equally loud. If one jumps out louder than the rest, play that string again more gently.",
+     "Strum G and C in any rhythm you like."
     ],
     "Wed": [
-     "Pulse 60 s at 65",
-     "One-minute G→C changes: count clean changes in 60 s, 3 rounds; log the best. Use the 2-3-4 G fingering so the ring finger slides 6th → 5th string",
-     "#53 bar 1–2 melody with the player at 60, melody volume 100%",
-     "Lilt bars 5–8",
-     "Free"
+     "Timing warm-up: muted strums, one per click, for 60 seconds with the metronome at 65.",
+     "One-minute chord changes, G to C: set a 60-second timer and count how many times you get a clean C (every note ringing). Do 3 rounds and log your best. Play G with fingers 2, 3 and 4 so your ring finger only has to slide from the 6th string to the 5th string for C.",
+     "#53 Blooming Heather, melody bars 1–2, with the player at 60 and the melody volume 100% so you can hear the fiddle.",
+     "Hum or sing bars 5–8 of #53 Blooming Heather along with the player.",
+     "Play anything you like."
     ],
     "Thu": [
-     "Pulse 60 s at 70",
-     "One-minute G→C × 2; then change on the beat: strum G on beat 1, change during beats 2–4, strum C on the next beat 1",
-     "#53 bars 1–4 melody with the player; then chords with one strum per bar (G C, G, C, G…; hold C where the chart says Em/Am)",
-     "E2: player melody on, guitar off: say \"G\" or \"C\" each bar before you hear it",
-     "Free"
+     "Timing warm-up: muted strums, one per click, for 60 seconds with the metronome at 70.",
+     "One-minute G to C changes, 2 rounds. Then change in time: strum G on beat 1, move your fingers during beats 2, 3 and 4, and strum C exactly on the next beat 1.",
+     "#53 Blooming Heather, melody bars 1–4 with the player. Then play the chords with one strum per bar (G, C, G, C, G…). Where the chart shows Em or Am, just hold C for now.",
+     "Ear training: play #53 Blooming Heather in the player with the melody on and guitar off. In each bar, say \"G\" or \"C\" out loud before you hear which chord it is.",
+     "Play anything you like."
     ],
     "Fri": [
-     "Pulse 60 s at 70",
-     "Em shape (two fingers) × 10; G→Em changes × 1 min",
-     "#53 with the player, guitar volume 0: you play chords, strumming on beats 1 and 3",
-     "Record yourself playing bars 1–4 melody. Listen once for timing only",
-     "Free"
+     "Timing warm-up: muted strums, one per click, for 60 seconds with the metronome at 70.",
+     "Learn E minor (Em, two fingers): put it down, strum, lift off, 10 times. Then one-minute changes from G to Em.",
+     "#53 Blooming Heather with the player, guitar off: you play the chords, strumming on beats 1 and 3.",
+     "Record yourself playing the melody of bars 1–4 of #53 Blooming Heather. Listen back once, paying attention to timing only.",
+     "Play anything you like."
     ],
     "Sat": [
-     "Pulse 60 s at 70",
-     "The worst item from Fri's recording (probably the C change or a late note), 10-min block (file 8, section 8.3)",
-     "#53 melody bars 1–4 from memory, player melody volume 50% → 0",
-     "Lilt the whole of #53; try finding bars 5–6 by ear",
-     "Longer free play"
+     "Timing warm-up: muted strums, one per click, for 60 seconds with the metronome at 70.",
+     "Fix the worst spot from Friday's recording (often the change to C, or a late note): 10 minutes on just that, slowly, until it's clean five times in a row.",
+     "#53 Blooming Heather, melody bars 1–4 from memory. Start with the player's melody volume 50%, then turn it down to 0 and play without it.",
+     "Hum or sing all of #53 Blooming Heather. Then try to find bars 5–6 on the guitar by ear, without looking.",
+     "A longer stretch of playing anything you like."
     ],
     "Sun": [
-     "Cold test, no warm-up: (1) 60-s pulse at 70, recorded; (2) G–C changes in 60 s; (3) #53 bars 1–4 from memory with backing at 60. Log pass/fail and the tempo ratio (60/90)"
+     "Cold test, no warm-up: (1) 60 seconds of strumming in time with the metronome at 70, recorded; (2) one-minute G to C changes; (3) #53 Blooming Heather melody bars 1–4 from memory with the backing at 60. Log each as pass or fail."
     ]
    }
   },
@@ -4354,49 +4436,49 @@
    "goal": "G–D ≥ 25/min; Redwing verse rhythm at 70 without stopping; #53 full melody from memory.",
    "days": {
     "Mon": [
-     "Pulse at 70; G–C changes count",
-     "Baseline: record Redwing verse chords at 60 with one strum per bar. Code errors (mostly C, probably). Learn D and D7: place × 10 each",
-     "#53 bars 5–8 melody: Em bar \"A<G-G4\" and Am bar \"c3B A3G\"",
-     "E2 on Redwing: player melody on, guitar off, call \"1 / 4 / 5\" each bar. Then the four-line idea (Hatfield p. 9): before you listen to #53, guess from the shape of its four lines where the 4 and 5 chords fall, then check by ear",
-     "Free"
+     "Timing warm-up with the metronome at 70, then one-minute G to C changes (count them).",
+     "Baseline: record yourself playing the chords of the #4 Redwing verse at 60, one strum per bar. Note which kind of mistake happens most (probably C, chord changes; the list is at the bottom of this screen). Then learn D and D7: put each shape down, strum, lift off, 10 times.",
+     "#53 Blooming Heather, melody bars 5–8: these are the Em bar and the Am bar. The melody fretboard in the player shows each note.",
+     "Ear training on #4 Redwing: play it in the player with the melody on and guitar off, and call out the chord number in each bar (\"1\" for G, \"4\" for C, \"5\" for D). Then try a prediction (Hatfield p. 9): before you listen to #53 Blooming Heather, guess from its four lines where the 4 and 5 chords fall, then listen and check.",
+     "Play anything you like."
     ],
     "Tue": [
-     "Pulse; G–D changes × 1 min",
-     "One-minute G→D and C→D, 3 rounds each; anchor: the D shape's ring finger sits on the 2nd string, 3rd fret; if your G also covers that note (the 320033 G), leave that finger down",
-     "Redwing verse with the player at 60, strums on beats 1 and 3",
-     "#53 full melody, page 100%",
-     "Free"
+     "Timing warm-up, then one-minute G to D changes.",
+     "One-minute changes, G to D and C to D, 3 rounds each. Tip: the D shape's ring finger sits on the 2nd string at the 3rd fret. If your G shape already has a finger there (the G with four fingers, 320033), leave that finger down when you change.",
+     "#4 Redwing verse with the player at 60, strumming on beats 1 and 3.",
+     "#53 Blooming Heather, the whole melody, with the player's melody volume 100%.",
+     "Play anything you like."
     ],
     "Wed": [
-     "Pulse",
-     "Boom-chuck on G alone: bass = 6th string on beats 1 and 3, chuck = strings 1–4 on beats 2 and 4. 2 min. Then G–C with boom-chuck (C bass = 5th string). Keep the bass out of the strum: strum the top 3–4 strings only and let the bass ring on under it (Hatfield p. 12)",
-     "Redwing verse boom-chuck at 60 (D bass = 4th string)",
-     "Lilt Redwing chorus",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "Boom-chuck on G: pick the 6th string alone on beats 1 and 3 (the \"boom\"), and strum the top 3–4 strings on beats 2 and 4 (the \"chuck\"). 2 minutes. Then switch between G and C with boom-chuck; for C the boom is the 5th string. Keep the bass string out of the strum so it rings on underneath (Hatfield p. 12).",
+     "#4 Redwing verse with boom-chuck in the player at 60. For D, the boom is the 4th string.",
+     "Hum or sing the #4 Redwing chorus along with the player.",
+     "Play anything you like."
     ],
     "Thu": [
-     "Pulse",
-     "D→A5 and A5→D loop (verse bars 6–8), player loop on bar 7",
-     "Redwing verse + chorus boom-chuck at 65",
-     "#53 melody, player melody 0",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "Loop bar 7 of the #4 Redwing verse in the player and play it until it's smooth. It has the trickiest change in the verse, D to A and back.",
+     "#4 Redwing verse and chorus with boom-chuck in the player at 65.",
+     "#53 Blooming Heather melody with the player's melody volume 0, so you're the only one playing it.",
+     "Play anything you like."
     ],
     "Fri": [
-     "Pulse",
-     "Worst coded error from Thu, 10-min block",
-     "Simulated ensemble: player plays Redwing melody; you boom-chuck the whole form at 70. Stop deliberately once and re-enter",
-     "Record #53 melody; listen for notes only",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "Your most common mistake from Thursday (check the log): 10 minutes on just that spot, slowly.",
+     "Pretend you're in a band: the player plays the #4 Redwing melody and you boom-chuck all the way through at 70. Stop on purpose once, then come back in on the next beat 1.",
+     "Record the #53 Blooming Heather melody and listen back for wrong notes only.",
+     "Play anything you like."
     ],
     "Sat": [
-     "Pulse",
-     "Redwing melody, verse bars 1–4 (\"G3D G2 B2 | d6 B2\"): G = open G, D = open D, B = open B, d = 2nd string 3rd fret. Count the 3-beat d (\"d6\" = six eighths)",
-     "Review #53 rhythm + melody",
-     "Lilt Redwing verse",
-     "Long free play"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "#4 Redwing melody, verse bars 1–4. It uses the open G, D and B strings and one fretted note: 2nd string, 3rd fret. That fretted note in bar 2 is held for 3 beats, so count it. The melody fretboard in the player shows each note.",
+     "Review #53 Blooming Heather: once with the chords, once with the melody.",
+     "Hum or sing the #4 Redwing verse along with the player.",
+     "A longer stretch of playing anything you like."
     ],
     "Sun": [
-     "Cold test: (1) G–D changes per minute; (2) Redwing verse rhythm at 70 with the player; (3) #53 full melody from memory with backing at 70. Record; log"
+     "Cold test, no warm-up: (1) one-minute G to D changes; (2) the #4 Redwing verse chords at 70 with the player; (3) the whole #53 Blooming Heather melody from memory with the backing at 70. Record it and log the results."
     ]
    }
   },
@@ -4404,49 +4486,49 @@
    "goal": "#19 Big John McNeil AABB at 80, no lost beat, bass on the right string ≥ 90%; Redwing verse melody from memory at 70.",
    "days": {
     "Mon": [
-     "Pulse at 75",
-     "Baseline: record Big John at 70, one chord per bar (G G G D7 | G G C D7). Code the errors",
-     "Redwing verse melody bars 1–8 slowly",
-     "Listen to the Big John recording (player, 1×) and call \"A\" / \"B\" at each part",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 75 for 60 seconds.",
+     "Baseline: record #19 Big John McNeil at 70 with the player, one chord per bar. Note which kind of mistake happens most (the list is at the bottom of this screen).",
+     "#4 Redwing melody, bars 1–8, slowly with the player.",
+     "Ear training: play the Big John McNeil recording once and call out \"A\" or \"B\" each time a new part starts.",
+     "Play anything you like."
     ],
     "Tue": [
-     "G–C, C–D7 changes × 1 min",
-     "Bass targeting, eyes closed: say a chord name, hit its bass string, 20 reps. Then boom-chuck on each chord for 4 bars. Each chord has two possible bass notes; use the root first (Hatfield p. 12)",
-     "Big John written chart at 70 (two changes in bars 4, 7, 8)",
-     "Redwing melody bars 9–16",
-     "Free"
+     "One-minute chord changes: G to C, then C to D7.",
+     "Find the bass string without looking: close your eyes, say a chord name, and pick its bass string (G = 6th, C = 5th, D7 = 4th). 20 times. Then boom-chuck each chord for 4 bars. Each chord has two possible bass notes; use the main one (the root) for now (Hatfield p. 12).",
+     "#19 Big John McNeil with the player at 70, following the written chords. Bars 4, 7 and 8 have two chords each.",
+     "#4 Redwing melody, bars 9–16, with the player.",
+     "Play anything you like."
     ],
     "Wed": [
-     "Pulse",
-     "Cadence loop: tap bar 7, loop on, at 70: \"G–C | D7–G\", 3 min. Then bar 4 \"C–D7\" the same way",
-     "Big John AABB at 75; say \"A\" and \"B\" aloud on each part's first beat",
-     "Lilt Big John's A part with the recording",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "The ending of #19 Big John McNeil: loop bar 7 in the player at 70 (G to C, then D7 to G) for 3 minutes. Then loop bar 4 (C to D7) the same way.",
+     "#19 Big John McNeil all the way through with the player at 75 (A part twice, then B part twice). Say \"A\" or \"B\" out loud on the first beat of each part.",
+     "Hum or sing the A part of #19 Big John McNeil along with the recording.",
+     "Play anything you like."
     ],
     "Thu": [
-     "Pulse",
-     "Worst coded error (expect C on bar 7 or a wrong bass string X)",
-     "Big John AABB at 80 with the player",
-     "Redwing melody full verse",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "Your most common mistake so far (often the chord change in bar 7, or hitting the wrong bass string): 10 minutes on just that spot, slowly.",
+     "#19 Big John McNeil all the way through with the player at 80.",
+     "The whole #4 Redwing verse melody with the player.",
+     "Play anything you like."
     ],
     "Fri": [
-     "Pulse",
-     "Stop-and-re-enter: play Big John, stop at a random point, re-enter on the next downbeat × 5",
-     "Play along with the Big John MP3 (player recordings, 0.75× then 1× if possible). It's faster: follow, don't chase it",
-     "Record Redwing verse melody",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "Stop and come back in: play #19 Big John McNeil with the player, stop at a random moment, then come back in on the next beat 1. Do it 5 times.",
+     "Play along with the Big John McNeil recording (in the player's recordings list), at 0.75 speed and then full speed if you can. It's faster than you're used to: keep going with it rather than trying to catch every chord.",
+     "Record yourself playing the #4 Redwing verse melody.",
+     "Play anything you like."
     ],
     "Sat": [
-     "Pulse",
-     "Dancer test: record Big John at 80. Would you dance to it? Write one sentence on what would make it more danceable (often: a crisper chuck, a stronger bass)",
-     "Review #53 and Redwing rhythm",
-     "E2: call the chord numbers of #19 without the chart",
-     "Long free play"
+     "Timing warm-up: muted strums with the metronome at 70 for 60 seconds.",
+     "Dance test: record #19 Big John McNeil at 80 with the player. Would someone dance to it? Write one sentence on what would make it more danceable (often a crisper chuck or a stronger bass).",
+     "Review #53 Blooming Heather and #4 Redwing chords with the player.",
+     "Ear training: play #19 Big John McNeil in the player without looking at the chords, and call out the chord number in each bar (1, 4 or 5).",
+     "A longer stretch of playing anything you like."
     ],
     "Sun": [
-     "Cold test: (1) Big John AABB at 80, recorded; count wrong-string bass notes; (2) Redwing verse melody from memory at 70. Log"
+     "Cold test, no warm-up: (1) #19 Big John McNeil all the way through at 80, recorded; count how many bass notes land on the wrong string; (2) the #4 Redwing verse melody from memory at 70. Log the results."
     ]
    }
   },
@@ -4454,45 +4536,45 @@
    "goal": "#28 I'll Tell Me Ma melody A part at 80 with strict alternate picking; #28 backing at 100; Monthly check #1.",
    "days": {
     "Mon": [
-     "Pulse at 80",
-     "Alternate picking on one string: open G string, 16 eighths (D-U-D-U…) at 60, then 70, 80. Even volume; small motion",
-     "#28 backing at 90 (polka: accent the chuck)",
-     "Lilt #28 (you may know the song: sing it)",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 80 for 60 seconds.",
+     "Alternate picking: on the open G string, play 16 notes per bar, down-up-down-up, with the metronome at 60, then 70, then 80. Keep every note the same volume and the picking motion small.",
+     "#28 I'll Tell Me Ma chords with the player at 90. It's a polka, so make the chuck (beats 2 and 4) a little louder.",
+     "Hum or sing #28 I'll Tell Me Ma along with the player (you may know it as a song).",
+     "Play anything you like."
     ],
     "Tue": [
-     "One-minute G–D7",
-     "#28 A part bars 1–2 \"DG B>B | cB B>c\": D on the dotted note, U on the short note. Loop × 5 clean",
-     "#28 A part with the player at 60, melody 100%",
-     "Big John cold (review)",
-     "Free"
+     "One-minute chord changes, G to D7.",
+     "#28 I'll Tell Me Ma, melody bars 1–2 of the A part: play the longer note of each pair with a down-stroke and the short note after it with an up-stroke. Loop bars 1–2 in the player until it's clean 5 times.",
+     "#28 I'll Tell Me Ma A part with the player at 60 and the melody volume 100%.",
+     "Play #19 Big John McNeil once, cold, as a review.",
+     "Play anything you like."
     ],
     "Wed": [
-     "Pulse",
-     "#28 bars 3–4 \"BA A>B | AG G2\" and the pickup D",
-     "#28 A part at 70, melody volume 50%",
-     "E4: loop one bar of #28's B part in the player; copy it without looking at the TAB",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 80 for 60 seconds.",
+     "#28 I'll Tell Me Ma melody bars 3–4, plus the single note before bar 1 (the pickup, a D). The melody fretboard in the player shows each note.",
+     "#28 I'll Tell Me Ma A part with the player at 70 and the melody volume 50%.",
+     "Ear training: loop one bar of the B part of #28 I'll Tell Me Ma in the player and copy it on the guitar without looking at the TAB.",
+     "Play anything you like."
     ],
     "Thu": [
-     "Pulse",
-     "Worst coded error (P is likely on the dotted pairs)",
-     "#28: sing and strum the song; then melody A part at 75",
-     "Redwing chorus melody (optional)",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 80 for 60 seconds.",
+     "Your most common mistake this week (often pick direction on the long-short note pairs): 10 minutes on just that spot, slowly.",
+     "#28 I'll Tell Me Ma: sing it while strumming the chords. Then play the A part melody with the player at 75.",
+     "#4 Redwing chorus melody, if you'd like to (optional).",
+     "Play anything you like."
     ],
     "Fri": [
-     "Pulse",
-     "#28 B part \"dd dB | cc cA\": D-U-D-U on repeated notes",
-     "#28 A + B with the player at 70",
-     "Record #28 melody",
-     "Free"
+     "Timing warm-up: muted strums with the metronome at 80 for 60 seconds.",
+     "#28 I'll Tell Me Ma B part: where a note repeats, keep the pick going down-up-down-up rather than playing every note down. The melody fretboard shows the notes.",
+     "#28 I'll Tell Me Ma, A part and B part, with the player at 70.",
+     "Record yourself playing the #28 I'll Tell Me Ma melody.",
+     "Play anything you like."
     ],
     "Sat": [
-     "Monthly check #1 (file 9, section 9.3), about 40 min: score the 10 dimensions on #19 (rhythm) and #28 (melody); retention draw from #53, #4; compare with the week-1 diagnostic recordings"
+     "Monthly check #1, about 40 minutes: play #19 Big John McNeil (chords) and #28 I'll Tell Me Ma (melody), score yourself in the 10 areas, play #53 Blooming Heather and #4 Redwing from memory, and compare with your recordings from week 1."
     ],
     "Sun": [
-     "Cold test: #28 melody A part at 80; #28 backing at 100; #53 and Redwing cold. Decide: go to week 5, or repeat the weakest week's material (progression rules, file 9, section 9.5)"
+     "Cold test, no warm-up: #28 I'll Tell Me Ma A part melody at 80; #28 I'll Tell Me Ma chords at 100; then #53 Blooming Heather and #4 Redwing. Then decide whether to go on to week 5 or repeat your weakest week."
     ]
    }
   }

@@ -9,12 +9,14 @@ const LN=Object.fromEntries(LESSONS.map(l=>[l.n,l]));
 const CHECK={};LESSONS.forEach(l=>l.checks.forEach(c=>{c.lesson=l.n;CHECK[c.id]=c}));
 const SKILL_CHECKS={};LESSONS.forEach(l=>l.checks.forEach(c=>c.skills.forEach(s=>(SKILL_CHECKS[s]=SKILL_CHECKS[s]||[]).push(c))));
 const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-const DAYFN=["Baseline","Correct","Correct and vary","Integrate","Play with others","Repertoire and ear","Check day"];
+const DAYFN=["Find the weak spot","Fix it","Fix it, then vary it","Put it back together","Play like you're in a band","Old tunes and ear training","Check day"];
 const LV=["Not started","Practising","Survival","Solid","Owned"];
 const LEN={15:[2,6,4,2,1],30:[4,10,8,4,4],45:[5,14,12,7,7]};
 const SLOTK=["calibrate","bottleneck","integrate","ear","play"];
-const SLOTNAME={calibrate:"Calibrate",bottleneck:"Bottleneck",integrate:"Integrate",ear:"Ear or review",play:"Play for fun",cold:"Cold check",check:"Lesson check",review:"Retention check",remedy:"Step back",skill:"Skill check"};
+const SLOTNAME={calibrate:"Warm-up",bottleneck:"Fix the weak spot",integrate:"Play the tune",ear:"Ears and review",play:"Play for fun",cold:"Cold check",check:"Lesson check",review:"Memory check",remedy:"Go back a step",skill:"Skill check"};
 const CODES={L:"Left hand",P:"Pick direction",X:"String crossing",T:"Timing",M:"Memory",C:"Chord change",B:"Bass order"};
+// What each kind of mistake looks like, in the words shown on the buttons.
+const CODEHINT={L:"Left hand: buzzing or muted notes, fingers in the wrong place",P:"Pick direction: down and up strokes got mixed up",X:"String crossing: hit the wrong string",T:"Timing: rushed, dragged or lost the beat",M:"Memory: forgot what comes next",C:"Chord change: late or messy change",B:"Bass note: wrong bass string or order"};
 const FIX={L:"a slow placement drill with anchor fingers",P:"saying the pick directions aloud, with a mirror check",X:"two-string loops with a smaller picking motion",T:"the click on beats 2 and 4 only, counting aloud",M:"chunking the passage and lilting it before you play it",C:"one-minute changes, getting ready on the last beat before the change",B:"saying the bass pattern aloud (\"root, fifth\"), then bass notes only through the change, then adding the strums back"};
 const LADDER=[1,7,28,84];
 const TARGET={Reel:200,Breakdown:200,Hornpipe:150,Jig:110,Polka:130,Waltz:120,March:100,Jam:140,Song:100};
@@ -140,7 +142,7 @@ function applyResult(store,id,res,cold,val){
   if(store==="skill")putSkill(id,cur);else putItem(id,cur);
   return {id,store,from,to:cur.s,mus:!!cur.mus};
 }
-function itemLabel(store,id){if(store==="skill")return id+" "+(SK[id]?SK[id].name:"");const c=CHECK[id];return c?c.text:id}
+function itemLabel(store,id){if(store==="skill")return SK[id]?SK[id].name:id;const c=CHECK[id];return c?(c.say||c.text):id}
 
 // ---------- the recommender ----------
 function dayIndex(l){const dates=new Set(S.attempts.filter(a=>a.lesson===l.n&&a.date<today()&&a.kind!=="free").map(a=>a.date));
@@ -162,7 +164,8 @@ function bookPagesIn(t){return bookRefsIn(t).flatMap(r=>Array.from({length:r.to-
 function pageLabel(id,pg){const b=BOOKS[id];if(!b)return "";let best=null;b.contents.forEach(([p,t])=>{if(p<=pg)best=t});return best||""}
 function addThinks(acts){acts.forEach(a=>{const l=a.lesson&&LN[a.lesson];if(!l||!l.think||a.think)return;const pg=bookPagesIn(a.text).find(p=>l.think[p]);if(pg)a.think=l.think[pg]});return acts}
 function r20Live(){const c=current();return lvSkill("R20")>=1||(c&&c.n>=5)}
-function firstClause(s){return String(s||"").split(/;\s+/)[0]}
+function lc(s){s=String(s||"");return /^[A-Z][a-z]/.test(s)?s[0].toLowerCase()+s.slice(1):s}
+function firstClause(s){return String(s||"").split(/;\s+|(?<=[a-z0-9)])\.\s+/)[0].replace(/[.\s]+$/,"")}
 const RHY=/backing|rhythm|boom|bass|strum|chuck|changes|comp|accompan|vamp/i;
 function lessonSlots(l,d){const r=lessonSlots0(l,d);if(Array.isArray(r)&&l.dayText&&l.dayText[d])r[1]=l.dayText[d];return r}
 function lessonSlots0(l,d){
@@ -170,14 +173,17 @@ function lessonSlots0(l,d){
   if(dly&&dly.days[DAYS[d]]&&dly.days[DAYS[d]].length>=5)return dly.days[DAYS[d]].slice(0,5);
   if(dly&&dly.days[DAYS[d]]&&dly.days[DAYS[d]].length===1)return {whole:dly.days[DAYS[d]][0]};
   const tune=l.primaryIds.length?l.primaryIds.map(tuneShort).join(" and "):"this lesson's material";
-  const dp=l.dp,app=l.application,rev="Play an older tune from memory, cold: "+(l.review||"anything from earlier lessons")+".";
+  const dp=l.dp,app=l.application,rev="Keep old tunes alive: play one from memory, with no warm-up: "+(l.review||"anything from earlier lessons")+".";
+  const warm="Timing warm-up: rest your left hand lightly on the strings so they don't ring, and strum down once per click with the metronome at 70 for 60 seconds.";
+  const free="Play anything you like, just for fun.";
+  const ear="Ear training: in the player, turn the melody on and the guitar off. In each bar, call out the chord number (1, 4 or 5) before you hear it change.";
   switch(d){
-    case 0:return ["Pulse check with the click, then "+firstClause(dp).replace(/^./,c=>c.toLowerCase())+".","Baseline: play "+tune+" once, cold, and record it. Pick the one error that shows up most (L, P, X, T, M or C). That's this week's bottleneck.",app,rev,"Play anything you like."];
-    case 1:return ["Pulse check, then the day's change or picking drill: "+firstClause(dp)+".","Bottleneck block on your main error: "+dp,app,"Ear: with the player's melody on and the guitar off, call the chord numbers (1, 4, 5) each bar.","Play anything you like."];
-    case 2:return ["Pulse check with the click.","The same fix, then the same movement somewhere else: another bar, another tempo or another tune. "+dp,app,rev,"Play anything you like."];
-    case 3:return ["Pulse check with the click.","Chunks: loop the hardest 2 bars, then 4, then the part.","Whole tune with the player at your reliable tempo: "+app,rev,"Play anything you like."];
-    case 4:return ["Pulse check with the click.","Stop-and-re-enter drill: stop on purpose, come back in on the next downbeat, 5 times.","Play with the player at melody 0 (or a recording): swap between rhythm and melody each time through. "+app,rev,"Play anything you like."];
-    case 5:return ["Pulse check with the click.","Bottleneck block on whatever is still weakest: "+firstClause(dp)+".","Review tunes cold: "+(l.review||"earlier tunes")+".","Ear task: lilt the tune, then find one phrase by ear.","Longest free play of the week."];
+    case 0:return [warm,"Find your weak spot: play "+tune+" once, cold, and record it. Listen back and pick the kind of mistake that happened most (the list of mistake types is at the bottom of this screen). That's what you'll work on this week.",app,rev,free];
+    case 1:return [warm,"Fix the weak spot, slowly, until it is clean five times in a row. Today's practice: "+lc(dp),app,ear,free];
+    case 2:return [warm,"The same fix as yesterday, then try it somewhere new: another bar, another speed or another tune. "+dp,app,rev,free];
+    case 3:return [warm,"Small pieces: loop the hardest 2 bars in the player until they're clean, then 4 bars, then the whole part.","Play the whole tune with the player, at the fastest speed you can play it cleanly: "+app,rev,free];
+    case 4:return [warm,"Stop and come back in: while playing with the player, stop on purpose, then come back in on the next beat 1. Do it 5 times.","Play like you're in a band: with the player, swap between chords and melody each time through (turn the melody volume to 0 when you play the melody). "+app,rev,free];
+    case 5:return [warm,"Spend this block on whatever still feels weakest this week. If nothing stands out, practise this: "+lc(firstClause(dp))+".","Old tunes from memory, no warm-up: "+(l.review||"earlier tunes")+".","Ear training: hum or sing the tune, then find one phrase on the guitar by ear, without TAB.","A longer stretch of playing anything you like."];
     default:return null;
   }
 }
@@ -195,10 +201,10 @@ function buildToday(){
   const usedCold=acts.length*2;
   if(d===6){
     const open=l.checks.filter(c=>lvItem(c.id)<3);
-    if(open.length)acts.push({kind:"check",title:"Lesson "+l.n+" check, cold",text:"No warm-up on these. Play each one once and score it honestly.",why:CUR.dayNotes.Sun||"",
+    if(open.length)acts.push({kind:"check",title:"Lesson "+l.n+" check, cold",text:"No warm-up for these. Play each one once, then score it honestly below.",why:CUR.dayNotes.Sun||"",
       minutes:Math.max(3,Math.min(10,open.length*3)),items:open.map(c=>({store:"item",id:c.id})),lesson:l.n,cold:true});
-    acts.push({kind:"integrate",title:"Whatever needs it most",text:"After the check: spend the rest on the item that came back weakest. "+firstClause(l.dp)+".",minutes:Math.max(2,len-usedCold-(acts[acts.length-1].minutes||0)-2),lesson:l.n});
-    acts.push({kind:"play",title:"Play for fun",text:"Anything, any speed.",minutes:2,lesson:l.n});
+    acts.push({kind:"integrate",title:"Whatever needs it most",text:"Spend the rest of the session on whichever check went worst. Today's practice idea: "+firstClause(l.dp)+".",minutes:Math.max(2,len-usedCold-(acts[acts.length-1].minutes||0)-2),lesson:l.n});
+    acts.push({kind:"play",title:"Play for fun",text:"Play anything you like, at any speed.",minutes:2,lesson:l.n});
     return {lesson:l,day:d,acts:addThinks(fitMinutes(acts,len))};
   }
   const slots=lessonSlots(l,d);
@@ -207,14 +213,14 @@ function buildToday(){
   const code=dominantCode(),back=code?stepBackSkill(l):null;
   SLOTK.forEach((k,i)=>{let text=slots[i];let kind=k,title=SLOTNAME[k];
     if(k==="bottleneck"&&code){kind="remedy";title="Step back: "+CODES[code];
-      text="Your last three sessions all came back "+code+" ("+CODES[code]+"). Work on "+FIX[code]+"."+(back?" Then the earlier skill "+back+" "+SK[back].name+": "+SK[back].intro:"")}
+      text="Your last three sessions had the same main mistake: "+CODES[code].toLowerCase()+". Today, go back a step and work on it by "+FIX[code]+"."+(back?" Then revisit an earlier skill, "+SK[back].name+": "+SK[back].intro:"")}
     if(k==="ear"&&acts.length&&cold.length)return; // the cold checks took the review slot
     let m=mins[i];if(k==="calibrate")m=Math.max(1,m-usedCold);
     acts.push({kind,title,text,minutes:m,lesson:l.n,skills:k==="bottleneck"&&back?[back]:null});
   });
   if(len===15){const e=acts.findIndex(a=>a.kind==="ear"),p=acts.findIndex(a=>a.kind==="play");
-    if(e>=0&&p>=0){acts[e].minutes+=acts[p].minutes;acts[e].text=acts[e].text.replace(/[.\s]*$/,".")+" Then play anything for a minute.";acts.splice(p,1)}}
-  if(!acts.some(a=>RHY.test(a.text))){const p=acts.find(a=>a.kind==="play");if(p){p.kind="integrate";p.title="Rhythm";p.text="Back any earlier tune with boom-chuck for the rest of the session (rhythm every day).";}}
+    if(e>=0&&p>=0){acts[e].minutes+=acts[p].minutes;acts[e].text=acts[e].text.replace(/[.\s]*$/,".")+" For the last minute, play anything you like, just for fun.";acts.splice(p,1)}}
+  if(!acts.some(a=>RHY.test(a.text))){const p=acts.find(a=>a.kind==="play");if(p){p.kind="integrate";p.title="Rhythm";p.text="Rhythm every day: pick any tune you've already learned and play its chords with boom-chuck in the player (bass note on beats 1 and 3, strum on 2 and 4) for the rest of the session.";}}
   return {lesson:l,day:d,acts:addThinks(fitMinutes(acts,len))};
 }
 function fitMinutes(acts,len){let tot=acts.reduce((a,x)=>a+(x.minutes||0),0);const flex=acts.filter(a=>!a.cold);
@@ -227,7 +233,7 @@ function presetFor(act){
   const ids=(t.match(/#(\d+)/g)||[]).map(x=>+x.slice(1)).filter(n=>CUR.tunes[n]);
   let tune=ids[0]||(act.items&&act.items[0]&&act.items[0].store==="item"&&CHECK[act.items[0].id].tunes[0])||null;
   const tempo=/\bat (\d{2,3})\b/.exec(t)||/tempo (\d{2,3})/.exec(t);
-  const pulse=/pulse|muted (?:down)?strum|click at|one-minute|changes|\bplace\b.*×|open-string|scale in eighths/i.test(t);
+  const pulse=/pulse|metronome|muted (?:down)?strum|click at|one-minute|changes|\bplace\b.*×|open[- ]strings?|scale in eighths/i.test(t);
   const songish=/player|backing|melody|with the page|play along|play-along|AABB|A part|B part|boom-chuck|verse|chorus|loop|bars? \d/i.test(t);
   if(!tune&&!pulse&&l&&l.primaryIds.length&&songish&&!/older tune|earlier tune|any earlier/i.test(t))tune=l.primaryIds[0];
   if(tune&&CUR.tunes[tune]){p.tune=tune;if(tempo)p.tempo=+tempo[1];
@@ -244,9 +250,9 @@ function presetFor(act){
   if(pulse&&!p.tune){p.metro={bpm:tempo?+tempo[1]:70,timer:/60[- ]?s|60 seconds|one-minute|1 min/i.test(t)?60:0};if(/one-minute|changes\/min|changes per minute|change count/i.test(t))p.counter=true}
   return p;
 }
-function presetChips(p){const c=[];if(p.tune)c.push(tuneName(p.tune));if(p.tempo)c.push(p.tempo+" bpm");if(p.mel!=null)c.push("melody "+p.mel+"%");if(p.vol===0)c.push("guitar off");
-  if(p.loop)c.push("loop bar"+(p.loop[0]!==p.loop[1]?"s "+p.loop[0]+"–"+p.loop[1]:" "+p.loop[0]));else if(p.loopAll)c.push("loop");if(p.alt)c.push("alternating bass");if(p.easy)c.push("easy capo");if(p.view==="melody")c.push("melody fretboard");
-  if(p.metro)c.push("click "+p.metro.bpm+(p.metro.timer?" · "+p.metro.timer+" s":""));if(p.counter)c.push("change counter");return c}
+function presetChips(p){const c=[];if(p.tune)c.push(tuneName(p.tune));if(p.tempo)c.push(p.tempo+" beats per minute");if(p.mel!=null)c.push("melody volume "+p.mel+"%");if(p.vol===0)c.push("guitar off");
+  if(p.loop)c.push("loop bar"+(p.loop[0]!==p.loop[1]?"s "+p.loop[0]+"–"+p.loop[1]:" "+p.loop[0]));else if(p.loopAll)c.push("loop");if(p.alt)c.push("alternating bass on");if(p.easy)c.push("easy chords with a capo");if(p.view==="melody")c.push("fretboard showing the melody");
+  if(p.metro)c.push("metronome at "+p.metro.bpm+" beats per minute"+(p.metro.timer?", "+p.metro.timer+"-second timer":""));if(p.counter)c.push("chord-change counter");return c}
 
 // ---------- player bridge ----------
 let range=null,speed=Object.assign({on:false,step:2,target:120},lsGet("speed",{}));
@@ -308,8 +314,10 @@ function route(){
   if(v==="tools"){BBtools.mount($$("v-tools"));renderBookIndex()}
   if(v==="book")renderBook();
   if(v==="play"){renderMyState();renderTrainer();try{if(/^#tune-/.test(location.hash)===false)history.replaceState(null,"","#tune-"+curN)}catch(e){}}
-  render();renderChrome();window.scrollTo(0,0);
+  render();renderChrome();unzoom();window.scrollTo(0,0);
 }
+function unzoom(){try{const vv=window.visualViewport;if(!vv||Math.abs(vv.scale-1)<0.01)return;const m=document.querySelector('meta[name="viewport"]');if(!m)return;const c0=m.getAttribute("content");
+  m.setAttribute("content",c0.replace(/,?\s*maximum-scale=[\d.]+/,"")+",maximum-scale=1");setTimeout(()=>m.setAttribute("content",c0),400)}catch(e){}}
 // ---------- the book viewer (pdf.js, loaded from cdnjs on first use) ----------
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 let pdfLib=null,bookDoc={},bookZoom=1,bookTask=null;
@@ -338,29 +346,40 @@ function renderBook(){
   const cap=h("span",{class:"bpage"},"p. "+pg+" of "+b.pages);
   const nav=d=>{const n=Math.max(1,Math.min(b.pages,pg+d));if(n!==pg){try{history.replaceState(null,"","#book-"+n)}catch(e){}S.bookPage=n;renderBook()}};
   const bar=h("div",{class:"bookbar"},
-    h("button",{type:"button",class:"btn small","aria-label":"Previous page",onclick:()=>nav(-1),disabled:pg<=1},"‹ Prev"),cap,
-    h("button",{type:"button",class:"btn small","aria-label":"Next page",onclick:()=>nav(1),disabled:pg>=b.pages},"Next ›"),
-    h("button",{type:"button",class:"btn small","aria-label":"Zoom out",onclick:()=>{bookZoom=Math.max(1,bookZoom/1.25);draw()}},"−"),
-    h("button",{type:"button",class:"btn small","aria-label":"Zoom in",onclick:()=>{bookZoom=Math.min(4,bookZoom*1.25);draw()}},"+"));
+    h("button",{type:"button",class:"btn small","aria-label":"Previous page",onclick:()=>nav(-1),disabled:pg<=1},"‹"),cap,
+    h("button",{type:"button",class:"btn small","aria-label":"Next page",onclick:()=>nav(1),disabled:pg>=b.pages},"›"),
+    h("button",{type:"button",class:"btn small","aria-label":"Zoom out",onclick:()=>zoomTo(bookZoom/1.25)},"−"),
+    h("button",{type:"button",class:"btn small","aria-label":"Zoom in",onclick:()=>zoomTo(bookZoom*1.25)},"+"),
+    h("button",{type:"button",class:"btn small","aria-label":"Fit the page to the screen width",onclick:()=>zoomTo(1)},"Fit"));
   const canvas=h("canvas",{class:"bookcanvas","aria-label":b.title+", page "+pg});
   const stage=h("div",{class:"bookstage"},canvas);
   const status=h("p",{class:"small muted",role:"status"},"Opening the book…");
   put(root,h("div",{class:"between"},h("div",null,h("p",{class:"eyebrow"},b.author),h("h2",null,b.title)),
       inSess?h("button",{type:"button",class:"primary",onclick:()=>go("session")},"Back to session"):h("a",{href:"#tools",class:"linkish"},"Contents")),
-    h("p",{class:"small"},h("b",null,pageLabel(id,pg))),bar,status,stage);
-  // pinch zoom: two fingers scale the page; it is redrawn sharp when they lift
-  const pts=new Map();let d0=0,z0=1;
-  stage.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,c]=[...pts.values()];d0=Math.hypot(a[0]-c[0],a[1]-c[1]);z0=bookZoom}});
-  stage.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&d0){const [a,c]=[...pts.values()];const r=Math.hypot(a[0]-c[0],a[1]-c[1])/d0;
-    canvas.style.transformOrigin="0 0";canvas.style.transform="scale("+Math.max(1/z0,Math.min(4/z0,r))+")"}});
-  const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2&&d0){const t=/scale\(([\d.]+)\)/.exec(canvas.style.transform);canvas.style.transform="";d0=0;if(t){bookZoom=Math.max(1,Math.min(4,z0*+t[1]));draw()}}};
-  ["pointerup","pointercancel","pointerleave"].forEach(ev=>stage.addEventListener(ev,end));
+    h("p",{class:"small"},h("b",null,pageLabel(id,pg))),bar,h("p",{class:"small muted"},"Drag to move the page. Pinch or use + and − to zoom; double-tap to zoom in or back out."),status,stage);
+  // Touch: one finger drags the page around, two fingers pinch to zoom, a double tap swaps between fit and 2×.
+  // The stage handles these itself (touch-action:none), so the app around it never zooms or slides sideways.
+  const pts=new Map();let pinch=null,drag=null,lastTap=0;
+  const zoomTo=(z,cx,cy)=>{z=Math.max(1,Math.min(4,z));const r=stage.getBoundingClientRect();const mx=cx==null?stage.clientWidth/2:cx-r.left,my=cy==null?stage.clientHeight/2:cy-r.top;
+    const k=z/bookZoom,sl=stage.scrollLeft,stp=stage.scrollTop;bookZoom=z;draw(()=>{stage.scrollLeft=(sl+mx)*k-mx;stage.scrollTop=(stp+my)*k-my})};
+  stage.addEventListener("gesturestart",e=>e.preventDefault());
+  stage.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);try{stage.setPointerCapture(e.pointerId)}catch(x){}
+    if(pts.size===2){const [p,q]=[...pts.values()];pinch={d0:Math.hypot(p[0]-q[0],p[1]-q[1])||1,cx:(p[0]+q[0])/2,cy:(p[1]+q[1])/2,r:1};drag=null}
+    else if(pts.size===1){drag={x:e.clientX,y:e.clientY,sl:stage.scrollLeft,st:stage.scrollTop,moved:false}}});
+  stage.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pinch&&pts.size===2){const [p,q]=[...pts.values()];pinch.r=Math.max(1/bookZoom,Math.min(4/bookZoom,Math.hypot(p[0]-q[0],p[1]-q[1])/pinch.d0));
+      const r=stage.getBoundingClientRect();canvas.style.transformOrigin=(pinch.cx-r.left+stage.scrollLeft)+"px "+(pinch.cy-r.top+stage.scrollTop)+"px";canvas.style.transform="scale("+pinch.r+")"}
+    else if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;stage.scrollLeft=drag.sl-dx;stage.scrollTop=drag.st-dy}});
+  const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+    if(pinch&&pts.size<2){const z=bookZoom*pinch.r,c=pinch;pinch=null;canvas.style.transform="";zoomTo(z,c.cx,c.cy);return}
+    if(drag&&pts.size===0){if(!drag.moved&&e.type==="pointerup"){const now=Date.now();if(now-lastTap<320){lastTap=0;zoomTo(bookZoom>1.05?1:2,e.clientX,e.clientY)}else lastTap=now}drag=null}};
+  ["pointerup","pointercancel"].forEach(ev=>stage.addEventListener(ev,end));
   let docP=null;
-  async function draw(){try{docP=docP||bookOpen(id);const doc=await docP;
+  async function draw(after){try{docP=docP||bookOpen(id);const doc=await docP;
       if(!doc){bookMissing(root,id,pg,status);return}
-      const page=await doc.getPage(Math.min(pg,doc.numPages));const w=Math.max(280,stage.clientWidth||root.clientWidth||360)*bookZoom;
+      const page=await doc.getPage(Math.min(pg,doc.numPages));const w=Math.max(240,(stage.clientWidth||root.clientWidth||360)-2)*bookZoom;
       const v1=page.getViewport({scale:1}),dpr=Math.min(3,window.devicePixelRatio||1),vp=page.getViewport({scale:w/v1.width*dpr});
-      canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);canvas.style.width=Math.round(w)+"px";canvas.style.height=Math.round(vp.height/dpr)+"px";
+      canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);canvas.style.width=Math.round(w)+"px";canvas.style.height=Math.round(vp.height/dpr)+"px";if(after)after();
       if(bookTask){try{bookTask.cancel()}catch(e){}}bookTask=page.render({canvasContext:canvas.getContext("2d"),viewport:vp});await bookTask.promise;bookTask=null;status.textContent=""}
     catch(e){if(e&&e.name==="RenderingCancelledException")return;bookMissing(root,id,pg,status,e)}}
   draw();
@@ -424,7 +443,7 @@ function renderToday(){
     kids.push(h("section",{class:"panel hero stack","aria-labelledby":"sessH"},
       h("div",{class:"between"},h("div",null,h("p",{class:"eyebrow"},"Lesson "+l.n+" · day "+(T.day+1)+" of 7 · "+DAYFN[T.day]),h("h3",{id:"sessH"},l.title)),lens),
       h("ol",{class:"acts"},T.acts.map(a=>h("li",null,h("span",{class:"min num"},String(a.minutes),h("small",null,"min")),
-        h("div",{class:"stack tight"},h("span",{class:"kind "+(a.cold?"cold":"")},SLOTNAME[a.kind]||a.kind),h("span",{class:"t"},a.title!==SLOTNAME[a.kind]?a.title:firstSentence(a.text)),h("span",{class:"d"},a.title!==SLOTNAME[a.kind]?a.text:restOf(a.text)))))),
+        h("div",{class:"stack tight"},h("span",{class:"kind "+(a.cold?"cold":"")},SLOTNAME[a.kind]||a.kind),a.title!==SLOTNAME[a.kind]?h("span",{class:"t"},a.title):firstSentence(a.text).endsWith("…")?null:h("span",{class:"t"},firstSentence(a.text)),h("span",{class:"d"},a.title!==SLOTNAME[a.kind]?a.text:restOf(a.text)))))),
       h("button",{type:"button",class:"primary bigbtn",onclick:()=>startSession(T.acts,{lesson:l.n,day:T.day})},"Start "+(S.profile.len||15)+"-minute session"),
       T.acts.some(a=>a.cold)?h("p",{class:"note",style:"margin:0"},"The session opens with a cold check: play it before you warm up on it."):null));
     // lesson card
@@ -432,7 +451,7 @@ function renderToday(){
     kids.push(h("section",{class:"panel stack","aria-labelledby":"lesH"},
       h("div",{class:"between"},h("div",null,h("p",{class:"eyebrow"},"Unit "+u.id+" · "+u.title),h("h3",{id:"lesH"},"Lesson "+l.n+": what you're working toward")),h("a",{href:"#lesson-"+l.n,class:"linkish"},"Open lesson")),
       dn?h("p",{class:"lede"},dn):null,
-      h("ul",{class:"checklist"},l.checks.map(c=>h("li",null,pill(lvItem(c.id),S.items[c.id]&&S.items[c.id].mus),h("span",null,c.text)))),
+      h("ul",{class:"checklist"},l.checks.map(c=>h("li",null,pill(lvItem(c.id),S.items[c.id]&&S.items[c.id].mus),h("span",null,c.say||c.text)))),
       h("p",{class:"note",style:"margin:0"},"A check turns Solid when you pass it cold, and Owned when it still holds the next day and a week later.")));
     const more=coldQueue().length-T.acts.filter(a=>a.cold).length;
     if(more>0)kids.push(h("p",{class:"note"},more+" more retention check"+(more>1?"s are":" is")+" due. They'll come up in the next sessions, or run them now from Progress."));
@@ -449,8 +468,9 @@ function renderToday(){
   kids.push(h("button",{type:"button",class:"btn",onclick:()=>openLog(null)},"Log practice you did on your own"));
   put(root,...kids);
 }
-function firstSentence(t){const m=/^(.{0,90}?[.:])\s/.exec(t||"");return m?m[1].replace(/[.:]$/,""):String(t||"").slice(0,80)}
-function restOf(t){const f=firstSentence(t);return String(t||"").slice(f.length).replace(/^[.:]\s*/,"")}
+// A short title from the start of an activity: its first sentence, or its first few words when that's too long.
+function firstSentence(t){t=String(t||"");const m=/^(.{0,100}?[.:])(\s|$)/.exec(t);if(m)return m[1].replace(/[.:]$/,"");const w=t.slice(0,60).replace(/\s+\S*$/,"");return w+"…"}
+function restOf(t){const f=firstSentence(t);if(f.endsWith("…"))return String(t||"");const r=String(t||"").slice(f.length).replace(/^[.:]\s*/,"");return r.charAt(0).toUpperCase()+r.slice(1)}
 function meter(c,n){return h("div",{class:"meter",role:"img","aria-label":(c[3]+c[4])+" of "+n},[4,3,2,1].map(k=>c[k]?h("i",{class:"m"+k,style:"width:"+(100*c[k]/Math.max(1,n))+"%"}):null))}
 function specialCard(T){const l=T.lesson;
   if(T.special==="diagnostic")return h("section",{class:"panel hero stack"},h("p",{class:"eyebrow"},"Before lesson 1"),h("h3",null,"Starting diagnostic"),
@@ -492,7 +512,7 @@ function renderSession(){
       a.think?h("p",{class:"think"},h("b",null,"Think first: "),a.think):null,
       a.items&&a.items.length&&a.cold?null:h("p",{class:"acttext"},a.text),
       p.tune&&p.view!=="melody"&&r20Live()&&!(a.items&&a.items.length)?h("p",{class:"note small"},"Kick off and end it properly: a double strum or a crash on beat 1 to start, a full strum on a strong beat to finish (Hatfield pp. 20–21)."):null,
-      chips.length?h("div",{class:"presets"},h("span",{class:"small muted"},"Set up:"),chips.map(c=>h("span",{class:"chip"},c))):null,
+      chips.length?h("div",{class:"presets"},h("span",{class:"small muted"},"The button below sets up:"),chips.map(c=>h("span",{class:"chip"},c))):null,
       opens.length?h("div",{class:"btnrow"},opens):null,
       terms.length?h("details",null,h("summary",null,"Words in this activity"),h("dl",{class:"facts",style:"margin-top:8px"},terms.map(g=>h("div",null,h("dt",null,g.t),h("dd",null,g.d))))):null,
       captureFor(a)),
@@ -506,7 +526,7 @@ function glossaryFor(t){const low=String(t||"").toLowerCase();return (CUR.glossa
 function choice(name,opts,cls){let val=null;const g=h("div",{class:"choice "+(cls||""),role:"group","aria-label":name});
   opts.forEach(([v,t])=>g.append(h("button",{type:"button","aria-pressed":"false","data-v":String(v),onclick:e=>{val=val===v?null:v;[...g.children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(val))))}},t)));
   g.get=()=>val;return g}
-function codeChoice(){return choice("Main error",Object.entries(CODES).map(([k,v])=>[k,k+" "+v]),"codes")}
+function codeChoice(){return choice("Main mistake",Object.keys(CODES).map(k=>[k,CODEHINT[k]]),"codes")}
 function recInput(id){const inp=h("input",{type:"file",id,accept:"video/*,audio/*"});
   return h("div",{class:"field rec-in"},h("label",{for:id},"Recording (optional)"),inp,
     h("span",{class:"small muted"},S.assets?"Videos are saved to your log. Audio-only recordings stay on this device.":"Recordings stay on this device."))}
@@ -550,7 +570,7 @@ function captureFor(a){
         m.kind!=="pass"&&!quiz?h("p",{class:"small muted"},"Target: "+m.target+" "+m.unit+(m.kind==="tempo"?" (survival can be slower or simplified)":"")):null,
         quiz||res,num?h("div",{class:"inline"},h("label",{for:"cv"+k,class:"small"},m.kind==="count"?"Changes in 60 s":"Tempo you played"),num,
           m.kind==="count"&&BBtools.counter.last?h("button",{type:"button",class:"btn small",onclick:()=>{num.value=BBtools.counter.last.n}},"Use counter: "+BBtools.counter.last.n):null):null,
-        h("details",null,h("summary",{class:"small"},"Main error, if any"),code),recInput("cr"+k));
+        h("details",null,h("summary",{class:"small"},"What went wrong most, if anything"),code),recInput("cr"+k));
       row.get=()=>({it,res:res.get(),val:num?num.value:quiz?quiz.score():null,code:code.get(),file:row.querySelector("input[type=file]").files[0]||null});return row});
     const cold=h("label",{class:"inline small"},h("input",{type:"checkbox",id:"wasCold",checked:true}),"I didn't warm up on these first (cold)");
     const note=h("textarea",{id:"cNote",placeholder:"Note for next time (optional)"});
@@ -567,19 +587,19 @@ function captureFor(a){
     return box;
   }
   // practice capture
-  const out=choice("How did it go?",[["clean","Clean"],["shaky","Shaky"],["broke","Broke down"]]);
+  const out=choice("How did it go?",[["clean","Clean: no real mistakes"],["shaky","Shaky: got through with slips"],["broke","Broke down: had to stop"]]);
   const tempo=h("input",{type:"number",id:"pTempo",inputmode:"numeric",placeholder:"bpm"});
   const code=codeChoice();
   const l=a.lesson&&LN[a.lesson];const open=l?l.checks.filter(c=>lvItem(c.id)<3):[];
   const warm=open.length>0&&["bottleneck","integrate","remedy"].includes(a.kind)?h("fieldset",null,h("legend",null,"Did you hit a lesson target, warmed up?"),
-    open.map((c,k)=>h("label",{class:"inline small",for:"wm"+k},h("input",{type:"checkbox",id:"wm"+k,"data-id":c.id}),c.text)),
+    open.map((c,k)=>h("label",{class:"inline small",for:"wm"+k},h("input",{type:"checkbox",id:"wm"+k,"data-id":c.id}),c.say||c.text)),
     h("p",{class:"note",style:"margin:0"},"Ticking one makes it Survival now and puts a cold check at the start of your next session.")):null;
   const note=h("textarea",{id:"pNote",placeholder:"One line: what changed, what's next (optional)"});
   const st=h("p",{class:"savenote",role:"status"});
   box.append(...[h("div",{class:"field"},h("span",{class:"lab"},"How did it go?"),out),
-    h("div",{class:"inline"},h("label",{for:"pTempo",class:"small"},"Reliable tempo"),tempo,S.session&&S.session.opened?h("button",{type:"button",class:"btn small",onclick:()=>{tempo.value=$$("tempo").value}},"Use player tempo ("+$$("tempo").value+")"):null),
-    h("div",{class:"field"},h("span",{class:"lab"},"Main error (pick one)"),code),warm,
-    h("details",null,h("summary",{class:"small"},"Add a recording"),recInput("pr")),note,st,
+    h("div",{class:"inline"},h("label",{for:"pTempo",class:"small"},"Fastest speed you could play it cleanly (beats per minute)"),tempo,S.session&&S.session.opened?h("button",{type:"button",class:"btn small",onclick:()=>{tempo.value=$$("tempo").value}},"Use player tempo ("+$$("tempo").value+")"):null),
+    h("div",{class:"field"},h("span",{class:"lab"},"What went wrong most? Pick one, if anything did"),code),warm,
+    h("details",null,h("summary",{class:"small"},"Add a recording (optional)"),recInput("pr")),note,st,
     h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{e.currentTarget.disabled=true;st.textContent="Saving…";
       const changes=[];if(warm)warm.querySelectorAll("input:checked").forEach(i=>changes.push(applyResult("item",i.dataset.id,3,false,tempo.value)));
       let rec=null;const f=$$("pr")&&$$("pr").files[0];if(f)rec=await saveRecording(f,st);
@@ -627,15 +647,15 @@ async function recEl(rec){if(!rec)return null;const video=/^video/.test(rec.type
 function openLog(tune){
   const sh=$$("sheet"),inn=$$("sheetIn");
   const ts=h("select",{id:"lgTune",class:"inp"},h("option",{value:""},"No particular tune"),Object.entries(CUR.tunes).map(([n,t])=>h("option",{value:n,selected:+n===tune},"#"+n+" "+t.t)));
-  const role=choice("Role",[["R","Rhythm"],["M","Melody"]]);const out=choice("How did it go?",[["clean","Clean"],["shaky","Shaky"],["broke","Broke down"]]);
+  const role=choice("Role",[["R","Rhythm"],["M","Melody"]]);const out=choice("How did it go?",[["clean","Clean: no real mistakes"],["shaky","Shaky: got through with slips"],["broke","Broke down: had to stop"]]);
   const min=h("input",{type:"number",id:"lgMin",value:10,min:1,max:240});const tp=h("input",{type:"number",id:"lgTempo",placeholder:"bpm",value:tune&&typeof curN!=="undefined"&&curN===tune?$$("tempo").value:""});
   const code=codeChoice(),note=h("textarea",{id:"lgNote",placeholder:"What you worked on (optional)"}),st=h("p",{class:"savenote",role:"status"});
   const close=()=>{sh.hidden=true;put(inn,)};
   put(inn,h("div",{class:"between"},h("h2",{id:"sheetTitle"},"Log practice"),h("button",{type:"button",class:"btn small",onclick:close},"Cancel")),
     h("div",{class:"field"},h("label",{for:"lgTune"},"Tune"),ts),h("div",{class:"field"},h("span",{class:"lab"},"Role"),role),
-    h("div",{class:"inline"},h("label",{for:"lgMin",class:"small"},"Minutes"),min,h("label",{for:"lgTempo",class:"small"},"Reliable tempo"),tp),
-    h("div",{class:"field"},h("span",{class:"lab"},"How did it go?"),out),h("details",null,h("summary",{class:"small"},"Main error, if any"),code),
-    h("details",null,h("summary",{class:"small"},"Add a recording"),recInput("lgRec")),note,st,
+    h("div",{class:"inline"},h("label",{for:"lgMin",class:"small"},"Minutes"),min,h("label",{for:"lgTempo",class:"small"},"Fastest clean speed (beats per minute)"),tp),
+    h("div",{class:"field"},h("span",{class:"lab"},"How did it go?"),out),h("details",null,h("summary",{class:"small"},"What went wrong most, if anything"),code),
+    h("details",null,h("summary",{class:"small"},"Add a recording (optional)"),recInput("lgRec")),note,st,
     h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{e.currentTarget.disabled=true;let rec=null;const f=$$("lgRec").files[0];if(f)rec=await saveRecording(f,st);
       addAttempt({kind:"free",tune:+ts.value||null,role:role.get(),minutes:+min.value||0,tempo:+tp.value||null,outcome:out.get(),code:code.get(),rec,note:note.value.trim().slice(0,400)});
       close()}},"Save"));
@@ -668,7 +688,7 @@ function startAssessment(l,kind){
   const root=$$("v-session");S.session={acts:[],i:0,special:true,changes:[]};go("session");
   const dims=DIMS.map(([name,test],k)=>{const g=choice(name,[[0,"0"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]]);const r=h("div",{class:"citem"},h("span",{class:"ct"},name),h("p",{class:"small muted"},test),g);r.get=()=>g.get();return r});
   const earlier=Object.entries(S.items).filter(([id,v])=>CHECK[id]&&(v.s||0)>=3&&CHECK[id].lesson<l.n).map(([id])=>id);
-  const draw=pick(earlier,3).map(id=>{const g=choice("Retention",[[3,"Held up"],[0,"Shaky"]],"res");const r=h("div",{class:"citem"},h("span",{class:"ct"},CHECK[id].text),g);r.get=()=>({id,res:g.get()});return r});
+  const draw=pick(earlier,3).map(id=>{const g=choice("Retention",[[3,"Held up"],[0,"Shaky"]],"res");const r=h("div",{class:"citem"},h("span",{class:"ct"},CHECK[id].say||CHECK[id].text),g);r.get=()=>({id,res:g.get()});return r});
   const parts=kind==="quarterly"?(QUARTER[l.n]||QUARTER[13]).map((t,k)=>h("label",{class:"inline small",for:"qp"+k},h("input",{type:"checkbox",id:"qp"+k}),String.fromCharCode(65+k)+". "+t)):[];
   const note=h("textarea",{id:"aNote",placeholder:kind==="quarterly"?"Outside feedback, and what to change next quarter":"What you'll focus on next"});
   put(root,h("section",{class:"panel stack"},h("p",{class:"eyebrow"},"Lesson "+l.n+" · "+(kind==="quarterly"?"Quarterly challenge":"Unit check")),h("h2",null,l.title),
@@ -695,7 +715,7 @@ function renderCourse(){
     h("div",{class:"stack tight"},meter(cs.c,cs.n),h("p",{class:"small muted"},"Course mastery counts skills at Solid or Owned. Any lesson is open: pick one and Today follows it until you go back to the suggested path.")),
     h("div",{class:"hub"},
       h("button",{type:"button",onclick:()=>startDiagnostic()},diagDone?"Redo the diagnostic":"Starting diagnostic",h("span",null,diagDone?"Taken "+niceDate(S.assess.find(a=>a.kind==="diagnostic").date):"12 tasks, about 45 min. Skip what you can already do.")),
-      h("button",{type:"button",onclick:()=>{const l=cu||LESSONS[0];const due=coldQueue();if(due.length)startSession(due.slice(0,6).map(c=>({kind:c.store==="skill"?"skill":"review",title:c.store==="skill"?"Skill check":"Retention check",text:itemLabel(c.store,c.id),why:c.why,minutes:2,items:[{store:c.store,id:c.id}],lesson:c.store==="item"?CHECK[c.id].lesson:null,cold:true})),{});else alert0("Nothing is due for a retention check right now.")}},"Retention checks",h("span",null,coldQueue().length+" due now"))),
+      h("button",{type:"button",onclick:()=>{const l=cu||LESSONS[0];const due=coldQueue();if(due.length)startSession(due.slice(0,6).map(c=>({kind:c.store==="skill"?"skill":"review",title:c.store==="skill"?"Skill check":"Memory check",text:itemLabel(c.store,c.id),why:c.why,minutes:2,items:[{store:c.store,id:c.id}],lesson:c.store==="item"?CHECK[c.id].lesson:null,cold:true})),{});else alert0("Nothing is due for a memory check right now.")}},"Memory checks",h("span",null,coldQueue().length+" due now"))),
     ...UNITS.map(u=>{const us=unitStats(u);return h("section",{class:"panel unit","aria-labelledby":"u"+u.id},
       h("div",{class:"uh"},h("div",null,h("span",{class:"uq"},u.quarter+" · Unit "+u.id),h("h3",{id:"u"+u.id},u.title)),h("span",{class:"small muted num"},(us.c[3]+us.c[4])+"/"+us.n)),meter(us.c,us.n),
       h("ol",{class:"lessons"},u.lessons.map(n=>{const l=LN[n],lv=lessonLevel(l),ok=passed(l);
@@ -723,13 +743,13 @@ function renderLesson(n){
         isFocus?h("button",{type:"button",class:"btn",onclick:()=>setProfile({focus:null})},"Back to the suggested path"):null,
         l.checks.length?h("button",{type:"button",class:"btn",onclick:()=>checkNow(l.checks.map(c=>({store:"item",id:c.id})),"Test out of lesson "+n,n)},"Test out: check it all cold"):null)),
     l.checks.length?h("section",{class:"panel stack"},h("h3",null,"Checks"),h("ul",{class:"checklist"},l.checks.map(c=>{const it=S.items[c.id]||{};
-      return h("li",null,pill(it.s||0,it.mus),h("div",{class:"stack tight"},h("span",null,c.text),
+      return h("li",null,pill(it.s||0,it.mus),h("div",{class:"stack tight"},h("span",null,c.say||c.text),
         h("span",{class:"small muted"},[c.role==="R"?"Rhythm":c.role==="M"?"Melody":"Rhythm and melody",it.best?"best "+it.best+(c.metric.kind==="count"?" changes":" bpm"):null,it.due&&(it.s||0)>=3?"next check "+niceDate(it.due):null,it.warm&&(it.s||0)<3?"met warm "+niceDate(it.warm)+": cold check pending":null].filter(Boolean).join(" · ")),
         h("button",{type:"button",class:"linkish small",style:"align-self:flex-start",onclick:()=>checkNow([{store:"item",id:c.id}],"Check: "+(c.tunes[0]?tuneShort(c.tunes[0]):"lesson "+n),n)},"Check now")))}))):null,
     (l.primaryIds.length||l.supportIds.length)?h("section",{class:"panel stack"},h("h3",null,"Tunes"),h("div",{class:"tunebtns"},
       [...new Set([...l.primaryIds,...l.supportIds])].map(t=>h("button",{type:"button",onclick:()=>{applyPreset({tune:t});go("tune-"+t)}},tuneName(t),l.supportIds.includes(t)&&!l.primaryIds.includes(t)?" (supporting)":"")))):null,
     h("section",{class:"panel stack"},h("h3",null,"The plan"),h("dl",{class:"facts"},
-      [["Repertoire",l.primary+(l.supporting&&l.supporting!=="—"?" Supporting: "+l.supporting:"")],["Deliberate practice",l.dp],["Play it in context",l.application],["Review",l.review]].filter(x=>x[1]).map(([k,v])=>h("div",null,h("dt",null,k),h("dd",null,v)))),
+      [["Repertoire",l.primary+(l.supporting&&l.supporting!=="—"?" Supporting: "+l.supporting:"")],["What to practise",l.dp],["Put it to use",l.application],["Old tunes to keep playing",l.review]].filter(x=>x[1]).map(([k,v])=>h("div",null,h("dt",null,k),h("dd",null,v)))),
       ad?h("details",null,h("summary",null,"If it's going faster or slower"),h("p",{style:"margin-top:6px"},h("b",null,"Faster: "),ad[1]),h("p",{style:"margin-top:6px"},h("b",null,"Slower: "),ad[2])):null,
       l.listen&&BOOKS.hatfield?h("p",{class:"note"},BOOKS.hatfield.listen.text):null,
       l.focus.length?h("div",{class:"stack tight"},h("span",{class:"small muted"},"Skills"),h("div",{class:"presets"},l.focus.filter(s=>SK[s]).map(s=>h("a",{href:"#skills",class:"chip",style:"text-decoration:none",onclick:()=>{S.openSkill=s}},s+" "+SK[s].name+" · "+LV[lvSkill(s)])))):null),

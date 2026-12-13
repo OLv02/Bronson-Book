@@ -224,6 +224,39 @@ const lessons = plan.weeks.map(w => {
     holds: note.holds || "", why: note.why || "", builds: note.builds || "",
     refs: w.refs || [], think: w.think || null, dayText: w.dayText || null, listen: !!w.listen };
 });
+// ---------- plain-language directions ----------
+// data/plain.json holds the wording the app shows; the docs keep the curriculum's own shorthand.
+// Every book reference must survive the rewrite (new ones may be added), or the book buttons would point somewhere else.
+const plain = JSON.parse(read("app/data/plain.json"));
+const refKey = t => [...String(t || "").matchAll(/\(Hatfield pp?\. (\d+)(?:\s*[–-]\s*(\d+))?/g)].map(m => m[1] + "-" + (m[2] || m[1])).sort().join(",");
+// "#28, #36 L1 (R)." → "#28 I'll Tell Me Ma, #36 Country Bluegrass Jam in G (level 1, chords)"
+const plainReview = r => r.replace(/\.\s*$/, "")
+  .replace(/#(\d+)\/#(\d+)/g, (m, a, c) => "#" + a + " or #" + c)
+  .replace(/#(\d+)( L(\d))?( \((R|M)\))?/g, (m, n, l, lv, x, rm) => { const t = plan.tunes[n]; const bits = [lv ? "level " + lv : "", rm === "R" ? "chords" : rm === "M" ? "melody" : ""].filter(Boolean);
+    return "#" + n + (t ? " " + t.t : "") + (bits.length ? " (" + bits.join(", ") + ")" : ""); })
+  .replace(/^All Q1 repertoire, cold/, "Everything from lessons 1–12, with no warm-up").replace(/^All Q1 core, cold/, "Your main tunes from lessons 1–12, with no warm-up")
+  .replace(/^All Q2 to date, cold/, "Everything from lesson 13 on, with no warm-up").replace(/^All core through week 25, cold/, "Your main tunes from lessons 1–25, with no warm-up")
+  .replace(/^Consolidation of Q3 so far/, "Everything from lesson 27 on").replace(/^All core, cold, without first rehearsing/, "All your main tunes, with no warm-up and no practice run first")
+  .replace(/^All core, cold/, "All your main tunes, with no warm-up").replace(/^All core/, "All your main tunes")
+  .replace(/^Diagnostic battery \(file 9\)/, "The starting diagnostic").replace(/ rhythm$/, " (chords)").replace(/ break$/, " (your own version)");
+const tagRedwing = t => /#4\b/.test(t) ? t : t.replace(/\bRedwing\b/, "#4 Redwing");
+const swap = (where, from, to) => { if (to == null) return from; if (refKey(from).split(",").some(r => r && !refKey(to).split(",").includes(r))) throw new Error("plain.json changes the book pages in " + where + ": " + refKey(from) + " → " + refKey(to)); return tagRedwing(to); };
+for (const [w, days] of Object.entries(plain.daily)) for (const [d, arr] of Object.entries(days)) {
+  const orig = plan.daily[w] && plan.daily[w].days[d];
+  if (!orig || orig.length !== arr.length) throw new Error("plain.json daily " + w + " " + d + " doesn't match the plan (" + (orig ? orig.length : 0) + " lines vs " + arr.length + ")");
+  plan.daily[w].days[d] = arr.map((t, i) => swap("week " + w + " " + d, orig[i], t));
+}
+lessons.forEach(l => {
+  const k = String(l.n);
+  if (plain.dp[k] != null && l.dp) l.dp = swap("lesson " + k + " practice", l.dp, plain.dp[k]);
+  if (plain.app[k] != null) l.application = swap("lesson " + k + " application", l.application, plain.app[k]);
+  if (plain.dayText[k]) for (const [d, t] of Object.entries(plain.dayText[k])) l.dayText[d] = swap("lesson " + k + " day " + d, l.dayText[d], t);
+  l.checks.forEach(c => { if (plain.checks[c.id]) c.say = plain.checks[c.id]; });
+  if (l.review) l.review = plainReview(l.review);
+});
+const unsaid = lessons.flatMap(l => l.checks.filter(c => !c.say).map(c => c.id));
+if (unsaid.length) console.warn("No plain wording for checks: " + unsaid.join(", "));
+
 const tunes = Object.fromEntries(Object.entries(plan.tunes).map(([n, t]) => [n, { t: t.t, ty: t.ty, cls: t.cls }]));
 Object.values(plan.daily).forEach(d => Object.values(d.days).flat().forEach(t => checkPages("daily plan", t)));
 const CUR = { skills, units, lessons, daily: plan.daily, dayNotes: plan.notes.days, special: plan.notes.special, glossary: plan.notes.glossary, tunes, TRACK, books };
