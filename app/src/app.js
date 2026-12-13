@@ -56,22 +56,24 @@ function addDays(s,n){const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);r
 function daysBetween(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)}
 function monday(s){const d=new Date(s+"T12:00:00");const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)}
 function niceDate(s){const d=new Date(s+"T12:00:00");return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}
-function tuneName(n){const t=CUR.tunes[n];return "#"+n+" "+(t?t.t:"Tune "+n)}
-function tuneShort(n){const t=CUR.tunes[n];return t?t.t.replace(/\s*\(.*\)$/,"").split(" / ")[0]:"#"+n}
+function tuneInfo(n){return CUR.tunes[n]||allTunes()[n]||null}
+function tuneName(n){const t=tuneInfo(n);return "#"+n+" "+(t?t.t:"Tune "+n)}
+function tuneShort(n){const t=tuneInfo(n);return t?t.t.replace(/\s*\(.*\)$/,"").split(" / ")[0]:"#"+n}
 function pill(lv,mus){return h("span",{class:"lv l"+lv},LV[lv],mus?h("span",{class:"mus","aria-label":"musical"}," ♪"):null)}
 function lsGet(k,d){try{const v=localStorage.getItem("bbapp-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem("bbapp-"+k,JSON.stringify(v))}catch(e){}}
 function pick(arr,n){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
 
 // ---------- state ----------
-const S={db:null,assets:null,local:false,loaded:false,saveErr:"",
+const ATTEMPT_LIMIT=800,ASSESS_LIMIT=200;
+const S={db:null,assets:null,local:false,loaded:false,saveErr:"",meta:{},
   profile:{len:15,weeklyTarget:4,focus:null,diag:false,skipped:[]},items:{},skills:{},attempts:[],assess:[],
   view:"today",session:null,lesson:null,returnTo:null,playCtx:null};
 
 // ---------- persistence ----------
 let wq=Promise.resolve();
 function queue(fn){wq=wq.then(fn).then(()=>{if(S.saveErr){S.saveErr="";renderChrome()}},e=>{S.saveErr="Couldn't save: "+((e&&e.message)||"the log is unreachable")+". Your last change may not be kept. Try again in a moment.";renderChrome();});return wq}
-function persistLocal(){lsSet("state",{profile:S.profile,items:S.items,skills:S.skills,attempts:S.attempts.slice(0,800),assess:S.assess})}
+function persistLocal(){lsSet("state",{profile:S.profile,items:S.items,skills:S.skills,attempts:S.attempts.slice(0,ATTEMPT_LIMIT),assess:S.assess})}
 function setProfile(p){Object.assign(S.profile,p);if(S.local)persistLocal();else if(S.db)queue(()=>S.db.doc("profile/me").set(S.profile));scheduleRender()}
 function putItem(id,v){S.items[id]=v;if(S.local)persistLocal();else if(S.db)queue(()=>S.db.doc("items/"+id).set(v))}
 function putSkill(id,v){S.skills[id]=v;if(S.local)persistLocal();else if(S.db)queue(()=>S.db.doc("skills/"+id).set(v))}
@@ -85,13 +87,15 @@ async function initStore(){
     S.loaded=true;scheduleRender();return}
   S.db=db;
   try{S.assets=await window.claude.use("assets")}catch(e){S.assets=null}
-  let pending=5;const done=()=>{if(--pending<=0&&!S.loaded){S.loaded=true;scheduleRender()}};
+  let pending=5;const done=()=>{if(--pending<=0&&!S.loaded){S.loaded=true;scheduleRender();bmSchedule()}};
   const err=e=>{S.saveErr="Couldn't read your practice log: "+((e&&e.message)||"unavailable")+".";done();renderChrome()};
-  db.doc("profile/me").onSnapshot(s=>{if(s.exists)Object.assign(S.profile,s.data());done();scheduleRender()},err);
-  db.collection("items").onSnapshot(q=>{S.items=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));done();scheduleRender()},err);
-  db.collection("skills").onSnapshot(q=>{S.skills=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));done();scheduleRender()},err);
-  db.collection("attempts").orderBy("ts","desc").limit(800).onSnapshot(q=>{S.attempts=q.docs.map(d=>Object.assign({_id:d.id},d.data()));done();scheduleRender()},err);
-  db.collection("assessments").orderBy("ts","desc").limit(200).onSnapshot(q=>{S.assess=q.docs.map(d=>Object.assign({_id:d.id},d.data()));done();scheduleRender()},err);
+  // seen(): remember whether each view is confirmed by the store (not a cached copy, no unconfirmed writes), for the bandmate summary.
+  const seen=(k,s)=>{const m=s&&s.metadata;S.meta[k]=m?{cache:!!m.fromCache,pending:!!m.hasPendingWrites}:{unknown:true};bmSchedule()};
+  db.doc("profile/me").onSnapshot(s=>{if(s.exists)Object.assign(S.profile,s.data());seen("profile",s);done();scheduleRender()},err);
+  db.collection("items").onSnapshot(q=>{S.items=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));seen("items",q);done();scheduleRender()},err);
+  db.collection("skills").onSnapshot(q=>{S.skills=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));seen("skills",q);done();scheduleRender()},err);
+  db.collection("attempts").orderBy("ts","desc").limit(ATTEMPT_LIMIT).onSnapshot(q=>{S.attempts=q.docs.map(d=>Object.assign({_id:d.id},d.data()));seen("attempts",q);done();scheduleRender()},err);
+  db.collection("assessments").orderBy("ts","desc").limit(ASSESS_LIMIT).onSnapshot(q=>{S.assess=q.docs.map(d=>Object.assign({_id:d.id},d.data()));seen("assess",q);done();scheduleRender()},err);
   setTimeout(()=>{if(!S.loaded){S.loaded=true;scheduleRender()}},10000);
 }
 
@@ -464,7 +468,7 @@ function renderToday(){
     u?h("div",{class:"stack tight"},h("div",{class:"between small"},h("span",null,"Unit "+u.id+" "+u.title+": "+(us.c[3]+us.c[4])+" of "+us.n+" checks Solid"),h("span",{class:"muted"},Math.round(100*(us.c[3]+us.c[4])/Math.max(1,us.n))+"%")),meter(us.c,us.n)):null,
     h("div",{class:"stack tight"},h("div",{class:"between small"},h("span",null,"Year 1: "+cs.solid+" of "+cs.n+" skills Solid or better"),h("span",{class:"muted"},Math.round(100*cs.solid/cs.n)+"%")),meter(cs.c,cs.n))));
   kids.push(h("nav",{class:"quick","aria-label":"Tools"},h("a",{href:"#tools"},"Metronome",h("span",null,"Speed trainer, gap click")),h("a",{href:"#tools"},"Tuner",h("span",null,"Tuning notes")),
-    h("a",{href:"#play"},"Songbook",h("span",null,"All 57 tunes"))));
+    h("a",{href:"#play"},"Songbook",h("span",null,CUR.songbook?"All "+CUR.songbook.count+" tunes":"All tunes"))));
   kids.push(h("button",{type:"button",class:"btn",onclick:()=>openLog(null)},"Log practice you did on your own"));
   put(root,...kids);
 }
@@ -582,7 +586,7 @@ function captureFor(a){
       let rec=null;const f=vals.find(v=>v.file);if(f)rec=await saveRecording(f.file,st);
       addAttempt({kind:"check",lesson:a.lesson||null,act:a.kind,cold:isCold,minutes:a.minutes,items:vals.map(v=>({store:v.it.store,id:v.it.id,res:v.res,val:v.val?+v.val:null,code:v.code})),
         code:(vals.find(v=>v.code)||{}).code||null,tempo:+(vals.find(v=>v.val&&CHECK[v.it.id]&&CHECK[v.it.id].metric.kind==="tempo")||{}).val||null,
-        tune:(a.items[0].store==="item"&&CHECK[a.items[0].id].tunes[0])||null,changes:changes.map(c=>({id:c.id,store:c.store,from:c.from,to:c.to})),rec,note:note.value.trim().slice(0,400)});
+        tune:(a.items[0].store==="item"&&CHECK[a.items[0].id].tunes[0])||null,player:playerCtx(),changes:changes.map(c=>({id:c.id,store:c.store,from:c.from,to:c.to})),rec,note:note.value.trim().slice(0,400)});
       nextAct(changes,a.minutes)}},"Save and continue"));
     return box;
   }
@@ -605,7 +609,7 @@ function captureFor(a){
       let rec=null;const f=$$("pr")&&$$("pr").files[0];if(f)rec=await saveRecording(f,st);
       const p=presetFor(a);
       addAttempt({kind:"practice",lesson:a.lesson||null,act:a.kind,day:S.session?S.session.day:null,minutes:a.minutes,outcome:out.get(),tempo:+tempo.value||null,code:code.get(),
-        tune:p.tune||null,skills:a.skills||null,changes:changes.map(c=>({id:c.id,store:c.store,from:c.from,to:c.to})),rec,note:note.value.trim().slice(0,400)});
+        tune:p.tune||null,skills:a.skills||null,player:playerCtx(),changes:changes.map(c=>({id:c.id,store:c.store,from:c.from,to:c.to})),rec,note:note.value.trim().slice(0,400)});
       nextAct(changes,a.minutes)}},"Save and continue")].filter(Boolean));
   return box;
 }
@@ -644,9 +648,11 @@ async function recEl(rec){if(!rec)return null;const video=/^video/.test(rec.type
   catch(e){return h("span",{class:"hm"},"Recording kept on another device.")}}
 
 // ---------- free practice log ----------
+// Course tunes plus every songbook tune that is not in the course (e.g. #60 Faded Love), so any tune can be logged and named.
+function allTunes(){const o=Object.assign({},CUR.tunes);try{if(typeof SB!=="undefined"&&SB&&SB.songs)SB.songs.forEach(x=>{if(x&&x.n&&!o[x.n])o[x.n]={t:x.title}})}catch(e){}return o}
 function openLog(tune){
   const sh=$$("sheet"),inn=$$("sheetIn");
-  const ts=h("select",{id:"lgTune",class:"inp"},h("option",{value:""},"No particular tune"),Object.entries(CUR.tunes).map(([n,t])=>h("option",{value:n,selected:+n===tune},"#"+n+" "+t.t)));
+  const ts=h("select",{id:"lgTune",class:"inp"},h("option",{value:""},"No particular tune"),Object.entries(allTunes()).sort((a,b)=>a[0]-b[0]).map(([n,t])=>h("option",{value:n,selected:+n===tune},"#"+n+" "+t.t)));
   const role=choice("Role",[["R","Rhythm"],["M","Melody"]]);const out=choice("How did it go?",[["clean","Clean: no real mistakes"],["shaky","Shaky: got through with slips"],["broke","Broke down: had to stop"]]);
   const min=h("input",{type:"number",id:"lgMin",value:10,min:1,max:240});const tp=h("input",{type:"number",id:"lgTempo",placeholder:"bpm",value:tune&&typeof curN!=="undefined"&&curN===tune?$$("tempo").value:""});
   const code=codeChoice(),note=h("textarea",{id:"lgNote",placeholder:"What you worked on (optional)"}),st=h("p",{class:"savenote",role:"status"});
@@ -817,7 +823,9 @@ function renderProgress(){
   kids.push(h("section",{class:"panel stack"},h("h3",null,"Settings"),
     h("div",{class:"inline"},h("span",{class:"small"},"Session length"),h("div",{class:"seg",role:"group","aria-label":"Session length"},[15,30,45].map(n=>h("button",{type:"button","aria-pressed":String((S.profile.len||15)===n),onclick:()=>setProfile({len:n})},n+" min")))),
     h("div",{class:"inline"},h("label",{for:"wkT",class:"small"},"Practice days that make a week count"),h("select",{id:"wkT",class:"inp",style:"width:auto",onchange:e=>setProfile({weeklyTarget:+e.target.value})},[3,4,5,6,7].map(n=>h("option",{value:n,selected:(S.profile.weeklyTarget||4)===n},String(n))))),
-    h("p",{class:"small muted"},S.local?"Your log is saved in this browser only.":"Your log is saved to your private claude.ai log and syncs between your devices. Audio-only recordings stay on the device that made them.")));
+    h("p",{class:"small muted"},S.local?"Your log is saved in this browser only.":"Your log is saved to your private claude.ai log and syncs between your devices. Audio-only recordings stay on the device that made them."),
+    CUR.songbook?h("p",{class:"small muted"},"Songbook in this version: "+CUR.songbook.count+" songs, up to #"+CUR.songbook.last+"."):null));
+  kids.push(bmPanel());
   put(root,...kids);
 }
 function spark(v){const w=120,hh=28,mx=Math.max(...v),mn=Math.min(...v),r=Math.max(1,mx-mn);
@@ -825,6 +833,100 @@ function spark(v){const w=120,hh=28,mx=Math.max(...v),mn=Math.min(...v),r=Math.m
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 "+w+" "+hh);svg.setAttribute("aria-hidden","true");
   const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" "));svg.append(p);
   const c=document.createElementNS(svg.namespaceURI,"circle");const L=pts[pts.length-1];c.setAttribute("cx",L[0]);c.setAttribute("cy",L[1]);c.setAttribute("r",3);svg.append(c);return svg}
+
+// ---------- bandmate connection ----------
+// A sanitized summary of the log (app/src/bandmate.js) for an AI bandmate, written to the same private store as the log
+// (bandmate/snapshot). It's written only from what the store has confirmed, on its own path: a failure here never
+// touches the practice log or its save banner. Sharing is off until the owner turns it on. See docs/integrations/.
+const BM=window.BBbandmate||null;
+const bm={timer:0,busy:false,again:false,retry:0,waits:0,st:Object.assign(lsGet("bandmate",{}),{lastErr:null})}; // errors are retried on load, so an old one isn't shown
+function playerCtx(){if(!S.session||!S.session.opened||typeof curN==="undefined"||!curN)return null;
+  let loop=null;if(range){const bars=barsList(),a=bars[range.fi],b=bars[range.ti];if(a&&b)loop={from:{part:a.part,bar:a.bi+1},to:{part:b.part,bar:b.bi+1}}}
+  const melody=typeof view!=="undefined"&&view==="melody"&&!$$("viewSeg").hidden;
+  return {tune:curN,tempo:+$$("tempo").value||null,fretboard:melody?"melody":"chords",loop}}
+const bmShare=()=>!!(S.profile.bandmate&&S.profile.bandmate.share);
+const bmTz=()=>(S.profile.bandmate&&S.profile.bandmate.tz)||(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return "UTC"}})();
+function bmConfirmed(){const ks=["profile","items","skills","attempts","assess"];if(!ks.every(k=>S.meta[k]))return false;
+  if(ks.some(k=>S.meta[k].cache||S.meta[k].pending))return false;return ks.every(k=>S.meta[k].unknown)?null:true}
+function bmDerived(){const c=current();let T=null;try{T=buildToday()}catch(e){}
+  const lvl=n=>BM.LEVELS[n]||"not-started";
+  return {
+    currentLesson:c?{id:c.n,title:c.title,unit:c.unit,unitTitle:(UNITS.find(u=>u.id===c.unit)||{}).title||null,objective:c.objective||null,checkpoint:!!c.checkpoint,
+      day:T&&T.day!=null?T.day+1:null,dayFunction:T&&T.day!=null?DAYFN[T.day]:null,special:T&&T.special||null,
+      chosenByUser:S.profile.focus===c.n,suggestedPathLessonId:(frontier()||{}).n||null,
+      focusSkills:c.focus.filter(s=>SK[s]),
+      tunes:[...new Set([...c.primaryIds,...c.supportIds])].filter(n=>CUR.tunes[n]).map(n=>({id:n,title:CUR.tunes[n].t,primary:c.primaryIds.includes(n)})),
+      checks:c.checks.map(k=>({id:k.id,text:k.text,role:k.role==="R"?"rhythm":k.role==="M"?"melody":"rhythm-and-melody",tunes:k.tunes,level:lvl(lvItem(k.id)),nextCheckDue:(S.items[k.id]||{}).due||null}))}:null,
+    today:T&&T.acts?T.acts.map(a=>{const p=presetFor(a);return {slot:a.kind,title:a.title,minutes:a.minutes,cold:!!a.cold,tune:p.tune||null,tempoBpm:p.tempo||null}}):null,
+    currentLessonTunes:c?[...new Set([...c.primaryIds,...c.supportIds])]:[],
+    courseComplete:!!(T&&T.done),retentionDue:coldQueue().length,solidSkills:courseStats().solid,dominantCode:dominantCode(),
+    skillLevels:Object.fromEntries(SKILLS.map(s=>[s.id,lvSkill(s.id)])),
+    tuneLevels:Object.fromEntries(Object.keys(CUR.tunes).map(n=>[n,tuneLevels(+n)]))};
+}
+function bmBuild(){return BM.buildSnapshot({state:{profile:S.profile,attempts:S.attempts,assess:S.assess,items:S.items,skills:S.skills},
+  cur:{tunes:allTunes(),skills:SK,lessons:LN,checks:CHECK,dims:DIMS.map(d=>d[0])},derived:bmDerived(),now:Date.now(),timeZone:bmTz(),
+  limits:{attempts:ATTEMPT_LIMIT,assess:ASSESS_LIMIT},source:{storage:S.local?"local":S.db?"db":"unknown",confirmed:bmConfirmed(),saveError:!!S.saveErr}})}
+function bmSave(){lsSet("bandmate",bm.st);bmRenderStatus()}
+function bmSchedule(delay){if(!BM||!S.db||!S.loaded||(!bmShare()&&!bm.st.clearPending))return;clearTimeout(bm.timer);bm.timer=setTimeout(bmRun,delay==null?3000:delay);bmRenderStatus()}
+async function bmRun(){bm.timer=0;
+  if(bm.busy){bm.again=true;return}
+  if(!BM||!S.db){bmRenderStatus();return}
+  if(!bmShare()){if(bm.st.clearPending)await bmClear();else bmRenderStatus();return}
+  // Wait for practice saves to settle and for the store to confirm what we'd summarize.
+  if(S.saveErr){bm.st.waiting="save-error";bmSave();bm.timer=setTimeout(bmRun,60000);return}
+  if(bmConfirmed()===false&&bm.waits<20){bm.waits++;bm.timer=setTimeout(bmRun,3000);return}
+  bm.waits=0;bm.st.waiting=null;
+  let snap;try{snap=bmBuild()}catch(e){bm.st.lastErr="build: "+((e&&e.message)||"failed");bmSave();return}
+  const dg=BM.digest(snap);if(dg===bm.st.digest&&bm.st.lastOk){bmSave();return}
+  bm.busy=true;bm.st.lastTry=Date.now();
+  try{await wq;await S.db.doc("bandmate/snapshot").set(snap);bm.st.lastOk=Date.now();bm.st.digest=dg;bm.st.lastErr=null;bm.retry=0}
+  catch(e){bm.st.lastErr=(e&&e.code)||"unavailable";bm.retry++;bm.timer=setTimeout(bmRun,Math.min(600000,15000*2**bm.retry))}
+  finally{bm.busy=false;bmSave();if(bm.again){bm.again=false;bmSchedule(500)}}
+}
+async function bmSetShare(on,st){
+  setProfile({bandmate:Object.assign({},S.profile.bandmate,{share:on})});
+  bm.st.lastErr=null;
+  if(on){bm.st.digest=null;bm.st.clearPending=false;bmSchedule(200);return}
+  clearTimeout(bm.timer);bm.timer=0;bm.retry=0;bm.st.clearPending=true;bmSave();
+  if(S.db)await bmClear()}
+// Replaces the shared summary with a record that says sharing is off. Retried until it succeeds.
+async function bmClear(){if(bm.busy){bm.again=true;return}bm.busy=true;
+  try{await wq;await S.db.doc("bandmate/snapshot").set(BM.disabledSnapshot(Date.now()));bm.st.digest=null;bm.st.cleared=Date.now();bm.st.clearPending=false;bm.st.lastErr=null;bm.retry=0}
+  catch(e){bm.st.lastErr=(e&&e.code)||"unavailable";bm.retry++;bm.timer=setTimeout(bmRun,Math.min(600000,15000*2**bm.retry))}
+  finally{bm.busy=false;bmSave();if(bm.again){bm.again=false;bmSchedule(500)}}}
+function bmStatus(){if(!BM)return ["err","The bandmate connection isn't built into this copy of the app."];
+  if(S.local)return ["off","This device saves only in this browser, so your bandmate can't see this log. Your practice is still saved here. Export a summary below if you want to share it."];
+  if(!bmShare()&&bm.st.clearPending)return ["warn","Sharing is off, but the summary your bandmate could already see hasn't been cleared yet"+(bm.st.lastErr?" ("+bm.st.lastErr+")":"")+". Nothing new is shared. The app keeps trying while it's open."];
+  if(!bmShare())return ["off","Sharing is off. Your bandmate gets nothing new from this app."];
+  if(S.saveErr)return ["warn","Waiting: your practice log has a save problem (see Today). The summary updates once your practice is saved."];
+  if(bm.st.lastErr)return ["warn","Couldn't update your bandmate's summary ("+bm.st.lastErr+"). Your practice is saved; the app tries again while it's open."];
+  if(bm.timer||bm.busy)return ["busy","Connected, updates pending."];
+  if(bm.st.lastOk)return ["ok","Connected, summary up to date."];
+  return ["busy","Connected, preparing the first summary."]}
+function bmRenderStatus(){const el=$$("bmStatus");if(!el)return;const [k,msg]=bmStatus();el.className="bmstatus "+k;el.textContent=msg;
+  const w=$$("bmWhen");if(w)w.textContent=bm.st.lastOk?"Last updated "+new Date(bm.st.lastOk).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"})+" from this device.":""}
+function bmPanel(){
+  const on=bmShare(),st=h("p",{class:"savenote",role:"status"});
+  const pre=h("pre",{class:"bmjson"});const prev=h("details",null,h("summary",{class:"small"},"Preview what's shared"),pre);
+  prev.addEventListener("toggle",()=>{if(prev.open&&BM)pre.textContent=JSON.stringify(bmBuild(),null,2)});
+  const copy=h("button",{type:"button",class:"btn small",onclick:async()=>{const txt=JSON.stringify(bmBuild(),null,2);
+    try{await navigator.clipboard.writeText(txt);st.textContent="Copied the summary."}catch(e){prev.open=true;pre.textContent=txt;const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);st.textContent="Selected below: copy it with your keyboard or menu."}}},"Copy summary (JSON)");
+  const dl=h("button",{type:"button",class:"btn small",hidden:true,onclick:async()=>{try{const d=await window.claude.use("downloads");
+    await d.save({filename:"practice-snapshot-"+today()+".json",data:new Blob([JSON.stringify(bmBuild(),null,2)],{type:"application/json"})});st.textContent="Saved."}catch(e){st.textContent=(e&&e.message)||"The file wasn't saved."}}},"Download summary");
+  try{if(window.claude&&window.claude.use)Promise.resolve(window.claude.use("downloads")).then(d=>{if(d)dl.hidden=false}).catch(()=>{})}catch(e){}
+  const tzs=(()=>{try{return Intl.supportedValuesOf("timeZone")}catch(e){return []}})();const dev=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return "UTC"}})();
+  const tz=h("select",{id:"bmTz",class:"inp",style:"width:auto;max-width:100%",onchange:e=>{setProfile({bandmate:Object.assign({},S.profile.bandmate,{tz:e.target.value||null})});bm.st.digest=null;bmSchedule()}},
+    h("option",{value:""},"This device ("+dev+")"),tzs.map(z=>h("option",{value:z,selected:(S.profile.bandmate||{}).tz===z},z)));
+  const sec=h("section",{class:"panel stack",id:"bmPanel","aria-labelledby":"bmH"},
+    h("h3",{id:"bmH"},"Bandmate connection"),
+    h("p",{class:"small"},"Lets an AI bandmate you've set up in your Claude account see a summary of your practice: when you practised, which lessons and tunes, tempos, results, levels and what's next. It never gets your notes or recordings, and it can't change your log."),
+    S.local?null:h("label",{class:"inline small",for:"bmOn"},h("input",{type:"checkbox",id:"bmOn",checked:on,onchange:e=>bmSetShare(e.target.checked,st)}),"Share a practice summary with my bandmate"),
+    h("p",{id:"bmStatus",class:"bmstatus",role:"status"}),h("p",{id:"bmWhen",class:"small muted"}),
+    h("p",{class:"small muted"},"Where it goes: a summary record (bandmate/snapshot) in this app's private claude.ai storage, next to your log. Only you can open it, and agents working as you in Claude can read it. Turning sharing off clears it; those agents can still read the log itself until you remove their access in Claude. ",h("b",null,"Practising never depends on this.")),
+    h("div",{class:"inline"},h("label",{for:"bmTz",class:"small"},"Time zone for your week"),tz),
+    h("div",{class:"btnrow"},copy,dl),prev,st);
+  setTimeout(bmRenderStatus,0);return sec}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)bmSchedule()});
 
 // ---------- sheet viewer ----------
 let zoomW=1;

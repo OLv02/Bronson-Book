@@ -277,3 +277,7 @@ fieldset select{min-height:38px;flex:0 1 auto;font-weight:400}
 .quiz label{display:block;margin-bottom:4px}
 .quiz .inp{width:7em}
 .qfb.ok{color:var(--good)}.qfb.no{color:var(--bad)}
+/* bandmate connection */
+.bmstatus{margin:0;padding:8px 12px;border-radius:10px;font-size:.92rem;background:var(--hl);color:var(--hl-ink)}
+.bmstatus.ok{border-left:4px solid var(--good)}.bmstatus.warn,.bmstatus.err{border-left:4px solid var(--bad)}.bmstatus.off,.bmstatus.busy{border-left:4px solid var(--muted)}
+.bmjson{max-height:320px;overflow:auto;font-size:.75rem;white-space:pre-wrap;word-break:break-word;background:var(--hl);color:var(--hl-ink);padding:10px;border-radius:8px;margin:8px 0 0}

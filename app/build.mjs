@@ -259,12 +259,16 @@ if (unsaid.length) console.warn("No plain wording for checks: " + unsaid.join(",
 
 const tunes = Object.fromEntries(Object.entries(plan.tunes).map(([n, t]) => [n, { t: t.t, ty: t.ty, cls: t.cls }]));
 Object.values(plan.daily).forEach(d => Object.values(d.days).flat().forEach(t => checkPages("daily plan", t)));
-const CUR = { skills, units, lessons, daily: plan.daily, dayNotes: plan.notes.days, special: plan.notes.special, glossary: plan.notes.glossary, tunes, TRACK, books };
+// Songbook stamp: which of the book's songs this build carries. The Stand shows it, and app/check-sync.mjs compares it with the book.
+const songNums = SBdata.songs.map(s => s.n).sort((a, b) => a - b);
+const songbook = { count: songNums.length, last: songNums[songNums.length - 1] };
+const CUR = { skills, units, lessons, daily: plan.daily, dayNotes: plan.notes.days, special: plan.notes.special, glossary: plan.notes.glossary, tunes, TRACK, books, songbook };
 
 // ---------- assemble ----------
 const shell = fs.readFileSync(path.join(here, "src/shell.html"), "utf8");
 const css = fs.readFileSync(path.join(here, "src/app.css"), "utf8");
 const tools = fs.readFileSync(path.join(here, "src/tools.js"), "utf8");
+const bandmate = fs.readFileSync(path.join(here, "src/bandmate.js"), "utf8");
 const app = fs.readFileSync(path.join(here, "src/app.js"), "utf8");
 function assemble(cur, script = pScript) {
 const json = JSON.stringify(cur).replace(/</g, "\\u003c");
@@ -275,8 +279,9 @@ const out = shell
   .replace("/*CURRICULUM*/", () => json)
   .replace("/*PLAYER_SCRIPT*/", () => script)
   .replace("/*TOOLS_SCRIPT*/", () => tools)
+  .replace("/*BANDMATE_SCRIPT*/", () => bandmate)
   .replace("/*APP_SCRIPT*/", () => app);
-for (const k of ["PLAYER_STYLE", "APP_STYLE", "PLAYER_MARKUP", "CURRICULUM", "PLAYER_SCRIPT", "TOOLS_SCRIPT", "APP_SCRIPT"])
+for (const k of ["PLAYER_STYLE", "APP_STYLE", "PLAYER_MARKUP", "CURRICULUM", "PLAYER_SCRIPT", "TOOLS_SCRIPT", "BANDMATE_SCRIPT", "APP_SCRIPT"])
   if (out.includes(k)) throw new Error("Placeholder left in shell: " + k);
 return out;
 }
@@ -293,10 +298,16 @@ if (Object.keys(local).length) {
     const extra = JSON.stringify(JSON.parse(read("private/songs.local.json"))).replace(/</g, "\\u003c");
     privScript = patch(pScript, "\nconst SHAPES=", `\n{const X=${extra};for(const[n,v]of Object.entries(X)){if(v.mel)MEL[n]=v.mel;const b=SB.songs.find(s=>s.n===+n);if(b&&v.melody)b.melody=v.melody}}\nconst SHAPES=`, "private songs");
     console.log("Merged " + Object.keys(JSON.parse(read("private/songs.local.json"))).length + " private melody(ies) into private/practice.html.");
+    const orphans = Object.keys(JSON.parse(read("private/songs.local.json"))).filter(n => !songNums.includes(+n));
+    if (orphans.length) console.warn("WARNING: private melodies for songs not in the book (add the song to index.html first): #" + orphans.join(", #"));
   }
   fs.writeFileSync(path.join(root, "private/practice.html"), assemble(Object.assign({}, CUR, { books: withLinks }), privScript));
   console.log("Wrote private/practice.html (with private book links) for publishing.");
+  // Record what this private build contains, for app/check-sync.mjs (stays in private/, out of git).
+  const privMel = fs.existsSync(path.join(root, "private/songs.local.json")) ? Object.keys(JSON.parse(read("private/songs.local.json"))).map(Number) : [];
+  fs.writeFileSync(path.join(root, "private/stand-build.json"), JSON.stringify({ songs: songNums, privateMelodies: privMel, builtAt: new Date().toISOString() }, null, 1));
 }
 const nChecks = lessons.reduce((a, l) => a + l.checks.length, 0);
+console.log(`Songbook: ${songbook.count} songs, up to #${songbook.last}.`);
 console.log(`Built dist/practice.html: ${(out.length / 1024).toFixed(0)} KB · ${skills.length} skills · ${units.length} units · ${lessons.length} lessons · ${nChecks} checks`);
 if (process.argv.includes("--dump")) fs.writeFileSync(path.join(here, "dist/curriculum.json"), JSON.stringify(CUR, null, 1));
