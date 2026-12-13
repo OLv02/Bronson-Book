@@ -4,7 +4,7 @@ Oct 25, 2026 · @Owen
 
 ## Overview
 
-Backing guitar is a practice page for 55 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 45 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
+Backing guitar is a practice page for 56 tunes from the Bronson Fiddle Songbook. It plays a guitar backing, and a fiddle melody for 45 of the tunes, while a fretboard shows exactly which shape to hold and which strings to hit on every beat.
 
 It's built for a guitarist learning to back up a fiddle session. You can pick a tune, watch the chord changes come up in time, and play along at any tempo. Everything in it comes from the songbook file itself:
 
@@ -137,7 +137,7 @@ A song's note also flags anything specific. Examples include a key change (Reel 
 
 ## Song-by-song coverage
 
-All 58 of the songbook’s entries are on the page. 55 have a backing, and 45 of them play a melody. The two bossa nova songs and The Irish Rover are listed under "Songbook only (no backing)" and show just their songbook panel. In the Form column, letters and numbers name the parts in playing order. Songs with special part names, like Redwing's verse and chorus, use labels like V1, V2 and C.
+All 59 of the songbook’s entries are on the page. 56 have a backing, and 45 of them play a melody. The two bossa nova songs and The Irish Rover are listed under "Songbook only (no backing)" and show just their songbook panel. In the Form column, letters and numbers name the parts in playing order. Songs with special part names, like Redwing's verse and chorus, use labels like V1, V2 and C.
 
 | # | Tune | Type | Key | Capo | Melody | Chords from | Form |
 |---|---|---|---|---|---|---|---|
@@ -196,6 +196,7 @@ All 58 of the songbook’s entries are on the page. 55 have a backing, and 45 of
 | 57 | Danny Boy (Londonderry Air) | Song | G Major | — | Yes | Melody file chord symbols | A B |
 | 58 | Wild Mountain Thyme (Fei Ho Fingerstyle Arrangement) | Song | D Major | — (drop D in the original) | Yes | Suggested, from the arrangement's bass line | I V1 Int V2 V3 Out |
 | 59 | Touching Cloth | Reel | E Major | 2 | Yes | Suggested | A A B B |
+| 60 | Faded Love | Song | D Major | — | Private app only | Sheet chord symbols | Verse Verse Chorus |
 | 37 | Água de Beber | Bossa nova | A Minor | — | No | Songbook only, no backing | — |
 | 39 | How Insensitive | Bossa nova | — | — | No | Songbook only, no backing | — |
 | 48 | The Irish Rover | Song | — | — | No | Songbook only, no backing (notation pending) | — |
@@ -215,6 +216,7 @@ All 58 of the songbook’s entries are on the page. 55 have a backing, and 45 of
   - **The backing, fretboard and play-along melody** stay in standard tuning with regular chord shapes, and the play-along melody is the tune line only. It rests in the intro, interlude and outro, which are a guitar vamp with no tune.
   - **Chords:** the arrangement has no chord symbols, so the chords are worked out from its bass line.
 - **Touching Cloth (#59) has suggested chords.** The Session setting (tune #1413) has no chord symbols, so the chords are a starting point: E, A and B, played as D, G and A shapes with capo 2. The rolls (~) play as plain held notes.
+- **Faded Love (#60) has chords only on this page.** The song (Bob Wills, 1950) is under copyright, so its melody notation and play-along melody are kept in the git-ignored `private/songs.local.json` and built only into the private Practice Stand app, the same way as the Hatfield manual. The transcription comes from your "Faded Love Violins" sheet, without the lyrics.
 - **The Irish Rover has no backing yet.** Your songbook marks its notation as pending, so it's listed under "Songbook only (no backing)" with its source link.
 - **Recordings and videos need internet.** They play from the original sites. If you open the page straight from your computer (file://), YouTube may refuse the embedded video; its link still works.
 - **Sound needs a tap to start.** Browsers only allow audio after you press a button. On an iPhone, make sure the silent switch is off.

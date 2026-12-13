@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "..");
-const read = p => fs.readFileSync(path.join(root, p), "utf8");
+const read = p => fs.readFileSync(path.join(root, p), "utf8").replace(/\r\n/g, "\n"); // git on Windows may check files out with CRLF
 
 // ---------- player ----------
 const page = read("index.html");
@@ -266,14 +266,14 @@ const shell = fs.readFileSync(path.join(here, "src/shell.html"), "utf8");
 const css = fs.readFileSync(path.join(here, "src/app.css"), "utf8");
 const tools = fs.readFileSync(path.join(here, "src/tools.js"), "utf8");
 const app = fs.readFileSync(path.join(here, "src/app.js"), "utf8");
-function assemble(cur) {
+function assemble(cur, script = pScript) {
 const json = JSON.stringify(cur).replace(/</g, "\\u003c");
 const out = shell
   .replace("/*PLAYER_STYLE*/", () => pStyle.replace(/^<style>\n?|<\/style>$/g, ""))
   .replace("/*APP_STYLE*/", () => css)
   .replace("<!--PLAYER_MARKUP-->", () => pMarkup)
   .replace("/*CURRICULUM*/", () => json)
-  .replace("/*PLAYER_SCRIPT*/", () => pScript)
+  .replace("/*PLAYER_SCRIPT*/", () => script)
   .replace("/*TOOLS_SCRIPT*/", () => tools)
   .replace("/*APP_SCRIPT*/", () => app);
 for (const k of ["PLAYER_STYLE", "APP_STYLE", "PLAYER_MARKUP", "CURRICULUM", "PLAYER_SCRIPT", "TOOLS_SCRIPT", "APP_SCRIPT"])
@@ -287,7 +287,14 @@ fs.writeFileSync(path.join(here, "dist/practice.html"), out);
 if (Object.keys(local).length) {
   const withLinks = JSON.parse(JSON.stringify(books));
   for (const [id, v] of Object.entries(local)) if (withLinks[id]) Object.assign(withLinks[id], v);
-  fs.writeFileSync(path.join(root, "private/practice.html"), assemble(Object.assign({}, CUR, { books: withLinks })));
+  // Melodies of copyrighted songs (private/songs.local.json) are merged in here only, never into git or the public page.
+  let privScript = pScript;
+  if (fs.existsSync(path.join(root, "private/songs.local.json"))) {
+    const extra = JSON.stringify(JSON.parse(read("private/songs.local.json"))).replace(/</g, "\\u003c");
+    privScript = patch(pScript, "\nconst SHAPES=", `\n{const X=${extra};for(const[n,v]of Object.entries(X)){if(v.mel)MEL[n]=v.mel;const b=SB.songs.find(s=>s.n===+n);if(b&&v.melody)b.melody=v.melody}}\nconst SHAPES=`, "private songs");
+    console.log("Merged " + Object.keys(JSON.parse(read("private/songs.local.json"))).length + " private melody(ies) into private/practice.html.");
+  }
+  fs.writeFileSync(path.join(root, "private/practice.html"), assemble(Object.assign({}, CUR, { books: withLinks }), privScript));
   console.log("Wrote private/practice.html (with private book links) for publishing.");
 }
 const nChecks = lessons.reduce((a, l) => a + l.checks.length, 0);
