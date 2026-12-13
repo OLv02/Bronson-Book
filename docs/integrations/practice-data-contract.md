@@ -81,7 +81,7 @@ Weekly totals are reported per type (`loggedMinutesByType`). Say "about 20 minut
 | `unavailable` | No record could be read (error, no access) | "I couldn't check your practice log." No conclusions. |
 | `sharing-disabled` | `sharing:"disabled"` | Don't use practice data. Don't ask why. |
 | `incompatible` | Major schema version isn't 1 | "The log's format changed; I need an update." |
-| `stale` | The raw `attempts` collection has a record newer than `checkpoint.latestEventAt` | Use the raw records, or say the summary is behind. |
+| `stale` | Known only to the app or an owner-side tool: a raw record newer than `checkpoint.latestEventAt`. **The bandmate does not read raw collections**; it reads the summary only. | Say the summary may be behind. |
 | `uncertain` | `saveErrorAtGeneration` | Mention that the app had a save problem. Don't treat gaps as missed practice. |
 | `aged` | Written more than 36 h ago, nothing newer found | Normal: the app hasn't been opened. Facts are true as of `today`. "No practice recorded since <date>" is fine; "you didn't practise" is not. |
 | `current` | Otherwise | Use it. |

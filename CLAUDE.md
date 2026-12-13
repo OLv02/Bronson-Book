@@ -38,4 +38,4 @@ The private files live in the main checkout's `private/` folder. In another work
 ## Other rules
 
 - Every practice direction must be clear to anyone. The app's wording lives in `app/data/plain.json`.
-- The AI bandmate (Claude Duet) only reads `bandmate/snapshot` and the log. It never writes practice records. See `docs/integrations/`.
+- The AI bandmate (Claude Duet) reads only `bandmate/snapshot`, never the raw collections, and never writes to the database. Its governing documents are kept privately (not in this repo). See `docs/integrations/`.
