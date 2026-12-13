@@ -44,7 +44,7 @@ The bandmate-facing view of Bronson Book's log. It is separate from the app's in
 | `durationMinutes` + `durationType` | See below. Never add types together and call the result "time played". |
 | `tune`, `lessonId`, `sessionDay` | As recorded. `tune.title` and `tune.type` come from the compiled songbook index. |
 | `musicalRole` | `rhythm`, `melody` or `rhythm-and-melody`. Taken from the free-practice choice, the check's role, or the player's fretboard view. Otherwise `null`. |
-| `tempoBpm` + `tempoKind` | The tempo you typed as reliable (`user-reported-reliable`), or a check's tempo result (`check-result`). |
+| `tempoBpm` + `tempoKind` | The tempo you typed as reliable (`user-reported-reliable`); a tempo typed for a run you marked "broke down" (`user-reported-attempt`, not counted as last or best tempo); or a check's tempo result (`check-result`). |
 | `player` | New. The player's tune, tempo, fretboard view and loop when the player was opened from the session. It is the setting you played along at, not a judged result. |
 | `outcome` | `clean`, `shaky` or `broke-down` (self-reported). |
 | `checkResults` | Per item: `not-yet`, `survival`, `solid` or `solid-and-musical`, plus the measured value (changes/min or bpm). |

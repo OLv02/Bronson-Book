@@ -182,6 +182,14 @@ test("player context saved with an activity becomes role, tempo and loop", () =>
   assert.equal(e.tempoBpm, null, "the player's tempo is not reported as the learner's reliable tempo");
 });
 
+test("a tempo on a broken-down run is an attempt, not a reliable speed", () => {
+  const e = BM.projectEvent(rec("2026-12-10", { tune, tempo: 84, kind: "free", outcome: "broke" }), cur);
+  assert.equal(e.tempoBpm, 84); assert.equal(e.tempoKind, "user-reported-attempt");
+  const s = snap([rec("2026-12-10", { tune, tempo: 60, kind: "free", outcome: "clean" }), rec("2026-12-11", { tune, tempo: 84, kind: "free", outcome: "broke" })]);
+  const r = s.repertoire.find(x => x.tune.id === tune);
+  assert.equal(r.lastTempoBpm, 60); assert.equal(r.bestTempoBpm, 60);
+});
+
 test("repertoire comes from records and levels; practising a tune doesn't make it mastered", () => {
   const s = snap([rec("2026-12-10", { tune, tempo: 80, kind: "free", role: "R" }), rec("2026-12-11", { tune, tempo: 90, kind: "free", role: "R" })]);
   const r = s.repertoire.find(x => x.tune.id === tune);

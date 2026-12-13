@@ -127,7 +127,7 @@
         "tune": { "type": ["object", "null"], "properties": { "id": { "type": "integer" }, "title": { "type": ["string", "null"] }, "type": { "type": ["string", "null"] } } },
         "musicalRole": { "enum": ["rhythm", "melody", "rhythm-and-melody", null] },
         "tempoBpm": { "type": ["number", "null"] },
-        "tempoKind": { "enum": ["user-reported-reliable", "check-result", null] },
+        "tempoKind": { "enum": ["user-reported-reliable", "user-reported-attempt", "check-result", null] },
         "player": { "type": ["object", "null"], "description": "The player's settings when the activity was saved, if it was opened from the session." },
         "durationMinutes": { "type": ["number", "null"] },
         "durationType": { "enum": ["prescribed", "user-reported", "nominal", "none", "unknown"] },

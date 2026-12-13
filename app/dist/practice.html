@@ -1327,7 +1327,7 @@ function projectEvent(a,cur){
     tune:tuneRef(a.tune,cur),
     musicalRole:role,
     tempoBpm:posNum(a.tempo),
-    tempoKind:posNum(a.tempo)?(kind==="check"?"check-result":"user-reported-reliable"):null,
+    tempoKind:posNum(a.tempo)?(kind==="check"?"check-result":a.outcome==="broke"?"user-reported-attempt":"user-reported-reliable"):null,
     player:a.player&&posNum(a.player.tempo)?{tune:tuneRef(a.player.tune,cur),tempoBpm:posNum(a.player.tempo),fretboard:a.player.fretboard==="melody"?"melody":a.player.fretboard==="chords"?"chords":null,loop:a.player.loop||null}:null,
     durationMinutes:minutes!=null&&kind!=="skip"?minutes:null,
     durationType:minutes!=null&&kind!=="skip"?DURATION[kind]||"unknown":"none",
@@ -1382,7 +1382,7 @@ function buildSnapshot(input){
   const d28=addDays(today,-28);
   events.slice().reverse().forEach(e=>{const n=e.tune&&e.tune.id;if(!n)return;const r=touch(n);r.activitiesLoaded++;
     if(e.localDate&&e.localDate>=d28)r.activitiesLast28Days++;if(e.localDate&&(!r.lastPractised||e.localDate>r.lastPractised))r.lastPractised=e.localDate;
-    if(e.tempoBpm){r.lastTempoBpm=e.tempoBpm;r.bestTempoBpm=Math.max(r.bestTempoBpm||0,e.tempoBpm)}
+    if(e.tempoBpm&&e.tempoKind!=="user-reported-attempt"){r.lastTempoBpm=e.tempoBpm;r.bestTempoBpm=Math.max(r.bestTempoBpm||0,e.tempoBpm)}
     if(e.musicalRole&&!r.rolesPractised.includes(e.musicalRole))r.rolesPractised.push(e.musicalRole)});
   Object.entries(d.tuneLevels||{}).forEach(([n,tl])=>{if(!(tl.R||tl.M)&&!rep[n])return;const r=touch(+n);r.rhythmLevel=LEVELS[tl.R]||"not-started";r.melodyLevel=LEVELS[tl.M]||"not-started";r.musical=!!tl.mus});
   (d.currentLessonTunes||[]).forEach(n=>{if(cur.tunes&&cur.tunes[n])touch(n).inCurrentLesson=true});
@@ -2127,12 +2127,15 @@ function openLog(tune){
   const sh=$$("sheet"),inn=$$("sheetIn");
   const ts=h("select",{id:"lgTune",class:"inp"},h("option",{value:""},"No particular tune"),Object.entries(allTunes()).sort((a,b)=>a[0]-b[0]).map(([n,t])=>h("option",{value:n,selected:+n===tune},"#"+n+" "+t.t)));
   const role=choice("Role",[["R","Rhythm"],["M","Melody"]]);const out=choice("How did it go?",[["clean","Clean: no real mistakes"],["shaky","Shaky: got through with slips"],["broke","Broke down: had to stop"]]);
-  const min=h("input",{type:"number",id:"lgMin",value:10,min:1,max:240});const tp=h("input",{type:"number",id:"lgTempo",placeholder:"bpm",value:tune&&typeof curN!=="undefined"&&curN===tune?$$("tempo").value:""});
+  const min=h("input",{type:"number",id:"lgMin",value:10,min:1,max:240});const tp=h("input",{type:"number",id:"lgTempo",placeholder:"bpm",value:""});
+  // The player's tempo is only a setting, so it is offered, not filled in: the box means the fastest clean speed.
+  const fromPlayer=tune&&typeof curN!=="undefined"&&curN===tune&&$$("tempo")?+$$("tempo").value:0;
+  const useTp=fromPlayer?h("button",{type:"button",class:"btn small",onclick:()=>{tp.value=String(fromPlayer)}},"Use player tempo ("+fromPlayer+")"):null;
   const code=codeChoice(),note=h("textarea",{id:"lgNote",placeholder:"What you worked on (optional)"}),st=h("p",{class:"savenote",role:"status"});
   const close=()=>{sh.hidden=true;put(inn,)};
   put(inn,h("div",{class:"between"},h("h2",{id:"sheetTitle"},"Log practice"),h("button",{type:"button",class:"btn small",onclick:close},"Cancel")),
     h("div",{class:"field"},h("label",{for:"lgTune"},"Tune"),ts),h("div",{class:"field"},h("span",{class:"lab"},"Role"),role),
-    h("div",{class:"inline"},h("label",{for:"lgMin",class:"small"},"Minutes"),min,h("label",{for:"lgTempo",class:"small"},"Fastest clean speed (beats per minute)"),tp),
+    h("div",{class:"inline"},h("label",{for:"lgMin",class:"small"},"Minutes"),min,h("label",{for:"lgTempo",class:"small"},"Fastest clean speed (beats per minute)"),tp,useTp),
     h("div",{class:"field"},h("span",{class:"lab"},"How did it go?"),out),h("details",null,h("summary",{class:"small"},"What went wrong most, if anything"),code),
     h("details",null,h("summary",{class:"small"},"Add a recording (optional)"),recInput("lgRec")),note,st,
     h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{e.currentTarget.disabled=true;let rec=null;const f=$$("lgRec").files[0];if(f)rec=await saveRecording(f,st);

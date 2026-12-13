@@ -69,7 +69,7 @@ function projectEvent(a,cur){
     tune:tuneRef(a.tune,cur),
     musicalRole:role,
     tempoBpm:posNum(a.tempo),
-    tempoKind:posNum(a.tempo)?(kind==="check"?"check-result":"user-reported-reliable"):null,
+    tempoKind:posNum(a.tempo)?(kind==="check"?"check-result":a.outcome==="broke"?"user-reported-attempt":"user-reported-reliable"):null,
     player:a.player&&posNum(a.player.tempo)?{tune:tuneRef(a.player.tune,cur),tempoBpm:posNum(a.player.tempo),fretboard:a.player.fretboard==="melody"?"melody":a.player.fretboard==="chords"?"chords":null,loop:a.player.loop||null}:null,
     durationMinutes:minutes!=null&&kind!=="skip"?minutes:null,
     durationType:minutes!=null&&kind!=="skip"?DURATION[kind]||"unknown":"none",
@@ -124,7 +124,7 @@ function buildSnapshot(input){
   const d28=addDays(today,-28);
   events.slice().reverse().forEach(e=>{const n=e.tune&&e.tune.id;if(!n)return;const r=touch(n);r.activitiesLoaded++;
     if(e.localDate&&e.localDate>=d28)r.activitiesLast28Days++;if(e.localDate&&(!r.lastPractised||e.localDate>r.lastPractised))r.lastPractised=e.localDate;
-    if(e.tempoBpm){r.lastTempoBpm=e.tempoBpm;r.bestTempoBpm=Math.max(r.bestTempoBpm||0,e.tempoBpm)}
+    if(e.tempoBpm&&e.tempoKind!=="user-reported-attempt"){r.lastTempoBpm=e.tempoBpm;r.bestTempoBpm=Math.max(r.bestTempoBpm||0,e.tempoBpm)}
     if(e.musicalRole&&!r.rolesPractised.includes(e.musicalRole))r.rolesPractised.push(e.musicalRole)});
   Object.entries(d.tuneLevels||{}).forEach(([n,tl])=>{if(!(tl.R||tl.M)&&!rep[n])return;const r=touch(+n);r.rhythmLevel=LEVELS[tl.R]||"not-started";r.melodyLevel=LEVELS[tl.M]||"not-started";r.musical=!!tl.mus});
   (d.currentLessonTunes||[]).forEach(n=>{if(cur.tunes&&cur.tunes[n])touch(n).inCurrentLesson=true});
