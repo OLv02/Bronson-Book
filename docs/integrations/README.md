@@ -116,7 +116,7 @@ Updated Dec 13, 2026, about 05:15 UTC.
 | Sharing turned on (Dec 13) | ✅ The summary was written and matched the practice records exactly: tunes, tempos, results, difficulty codes, minutes, streaks, current lesson and time zone; no notes or recordings. |
 | Duet reads the real summary | ✅ Duet reported the last practice, tune, tempo, result, plan and weekly count correctly, said when the summary was generated, and mentioned what isn't recorded. |
 | Activity 1 (new practice reaches Duet) | ✅ New records reached the summary about 4 s after saving (checkpoint advanced; weekly totals, streak and musical role from the player updated; the player tempo kept separate from the self-reported tempo). Duet read the new records correctly, and flagged an unusual player tempo without guessing (the player tempo had been set on purpose). |
-| Activity 2 (keeps updating) | Pending |
+| Activity 2 (keeps updating) | ✅ A free-practice entry reached the summary about 3 s after saving. Duet read it and worked out the weekly totals and the unfinished plan correctly. Gap noted: a record edited outside the app reaches the summary only the next time the app opens. |
 
 ### Cleanup (Dec 13, approved by you)
 - Deleted `bandmate/probe` from the Practice Stand database. Only `bandmate/snapshot` remains in that collection; practice records untouched.
