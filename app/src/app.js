@@ -480,7 +480,7 @@ function specialCard(T){const l=T.lesson;
   if(T.special==="diagnostic")return h("section",{class:"panel hero stack"},h("p",{class:"eyebrow"},"Before lesson 1"),h("h3",null,"Starting diagnostic"),
     h("p",{class:"lede"},CUR.special.diagnostic),h("p",{class:"small"},"About 45 minutes, 12 short tasks. Anything you score 3 on is marked Solid and checked again a week later, so you can skip lessons you've already got."),
     h("div",{class:"btnrow"},h("button",{type:"button",class:"primary",onclick:()=>startDiagnostic()},"Start the diagnostic"),
-      h("button",{type:"button",class:"btn",onclick:()=>setProfile({diag:true})},"Skip it and start lesson 1")));
+      h("button",{type:"button",class:"btn",onclick:()=>{if(S.session&&S.session.special&&!S.session.finished)S.session=null;setProfile({diag:true})}},"Skip it and start lesson 1")));
   const q=T.special==="quarterly";
   return h("section",{class:"panel hero stack"},h("p",{class:"eyebrow"},"Lesson "+l.n+" · "+(q?"quarterly challenge":"unit check")),h("h3",null,l.title),
     h("p",{class:"lede"},q?"A bigger checkpoint: a recorded set, every core tune cold, the ten areas scored, a transfer test and some outside feedback. Spread it over one or two days.":CUR.special.monthly),
@@ -614,8 +614,13 @@ function captureFor(a){
   return box;
 }
 function nextAct(changes,min){const s=S.session;if(!s)return;s.changes.push(...changes.filter(c=>c.from!==c.to));s.done++;s.minutes+=min||0;s.i++;s.opened=false;
-  if(typeof mode!=="undefined"&&mode)stop();BBtools.stopAll();renderSession();window.scrollTo(0,0)}
-function endSession(){const s=S.session;if(!s)return;s.i=s.acts.length;renderSession()}
+  stopSound();renderSession();window.scrollTo(0,0)}
+// Ending a session also silences anything it started: the player, the metronome, the tuning notes.
+function stopSound(){try{if(typeof mode!=="undefined"&&mode)stop()}catch(e){}try{BBtools.stopAll()}catch(e){}}
+function endSession(){const s=S.session;if(!s)return;stopSound();s.i=s.acts.length;renderSession();window.scrollTo(0,0)}
+// A check (diagnostic, unit check, quarterly) can be left without saving anything.
+function leaveCheck(){stopSound();BBtools.wakeOff();S.session=null;go("today")}
+function leaveBtn(){return h("button",{type:"button",class:"btn ghost",onclick:()=>leaveCheck()},"Leave without saving")}
 function renderResults(){
   const s=S.session,root=$$("v-session");stopTimer();BBtools.wakeOff();
   const st=streaks(),T=buildToday(),next=T.acts?T.acts[0]:null;
@@ -690,7 +695,7 @@ function startDiagnostic(){
           if(cur.s!==from){putSkill(sid,cur);changes.push({id:sid,store:"skill",from,to:cur.s})}})});
       addAssess({kind:"diagnostic",lesson:null,scores:Object.fromEntries(DIAG.map(([id],k)=>[id,sc[k]]))});
       addAttempt({kind:"diag",minutes:45,changes});setProfile({diag:true});
-      S.session={acts:[],i:0,done:1,minutes:45,changes,special:true};renderResults()}},"Save the diagnostic")));
+      S.session={acts:[],i:0,done:1,minutes:45,changes,special:true};renderResults()}},"Save the diagnostic"),leaveBtn()));
   renderChrome();
 }
 function startAssessment(l,kind){
@@ -710,7 +715,7 @@ function startAssessment(l,kind){
       const ranked=sc.map((v,i)=>[v,i]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>DIMS[x[1]][0]);
       addAssess({kind,lesson:l.n,unit:l.unit,scores:sc,low:ranked,parts:parts.map(p=>p.querySelector("input").checked),note:note.value.trim().slice(0,600)});
       addAttempt({kind:"assess",lesson:l.n,minutes:kind==="quarterly"?90:40,changes:changes.map(c=>({id:c.id,store:c.store,from:c.from,to:c.to}))});
-      S.session={acts:[],i:0,done:1,minutes:kind==="quarterly"?90:40,changes:changes.filter(c=>c.from!==c.to),special:true};renderResults()}},"Save the "+(kind==="quarterly"?"challenge":"check"))));
+      S.session={acts:[],i:0,done:1,minutes:kind==="quarterly"?90:40,changes:changes.filter(c=>c.from!==c.to),special:true};renderResults()}},"Save the "+(kind==="quarterly"?"challenge":"check")),leaveBtn()));
   renderChrome();
 }
 function checkNow(items,title,lesson){startSession([{kind:"check",title,text:"No warm-up on these. Play each once and score it honestly.",minutes:Math.max(2,items.length*2),items,lesson,cold:true}],{lesson})}
