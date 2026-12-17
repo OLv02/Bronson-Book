@@ -64,7 +64,7 @@ Redwing chords (verse): G | G | C | G | D | G | A5 | D, second time ending A5–
 | **Wed** | Pulse | **Boom-chuck on G alone:** bass = 6th string on beats 1 and 3, chuck = strings 1–4 on beats 2 and 4. 2 min. Then G–C with boom-chuck (C bass = 5th string). Keep the bass out of the strum: strum the top 3–4 strings only and let the bass ring on under it (Hatfield p. 12). *Think first: play it with the bass re-hit in the strum. What happens to the bass line?* | Redwing verse boom-chuck at 60 (D bass = 4th string) | Lilt Redwing chorus | Free |
 | **Thu** | Pulse | D→A5 and A5→D loop (verse bars 6–8), page loop on bar 7 | Redwing verse + chorus boom-chuck at 65 | #53 melody, page melody 0 | Free |
 | **Fri** | Pulse | Worst coded error from Thu, 10-min block | **Simulated ensemble:** page plays Redwing melody; you boom-chuck the whole form at 70. Stop deliberately once and re-enter | Record #53 melody; listen for notes only | Free |
-| **Sat** | Pulse | Redwing melody, **verse bars 1–4** ("G3D G2 B2 \| d6 B2"): G = open G, D = open D, B = open B, d = 2nd string 3rd fret. Count the 3-beat d ("d6" = six eighths) | Review #53 rhythm + melody | Lilt Redwing verse | Long free play |
+| **Sat** | Pulse | Redwing melody, **pickup and verse bars 1–2** ("D2 \| G2GG G2B2 \| d6G2"): G = open G, D = open D, B = open B, d = 2nd string 3rd fret. Count the 3-beat d ("d6" = six eighths) | Review #53 rhythm + melody | Lilt Redwing verse | Long free play |
 | **Sun** | **Cold test:** (1) G–D changes per minute; (2) Redwing verse rhythm at 70 with the page; (3) #53 full melody from memory with backing at 70. Record; log | | | | |
 
 ---
