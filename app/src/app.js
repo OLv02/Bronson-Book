@@ -67,7 +67,7 @@ function pick(arr,n){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=M
 // ---------- state ----------
 const ATTEMPT_LIMIT=800,ASSESS_LIMIT=200;
 const S={db:null,assets:null,local:false,loaded:false,saveErr:"",meta:{},
-  profile:{len:15,weeklyTarget:4,focus:null,diag:false,skipped:[]},items:{},skills:{},attempts:[],assess:[],
+  profile:{len:15,weeklyTarget:4,focus:null,diag:false,skipped:[]},items:{},skills:{},attempts:[],assess:[],changes:{},
   view:"today",session:null,lesson:null,returnTo:null,playCtx:null};
 
 // ---------- persistence ----------
@@ -79,6 +79,15 @@ function putItem(id,v){S.items[id]=v;if(S.local)persistLocal();else if(S.db)queu
 function putSkill(id,v){S.skills[id]=v;if(S.local)persistLocal();else if(S.db)queue(()=>S.db.doc("skills/"+id).set(v))}
 function addAttempt(a){a=JSON.parse(JSON.stringify(a));a.ts=a.ts||Date.now();a.date=a.date||today();S.attempts.unshift(a);if(S.local)persistLocal();else if(S.db)queue(()=>S.db.collection("attempts").add(a));scheduleRender()}
 function addAssess(a){a.ts=Date.now();a.date=today();S.assess.unshift(a);if(S.local)persistLocal();else if(S.db)queue(()=>S.db.collection("assessments").add(a));scheduleRender()}
+// Chord change trainer: saved songs live in their own changes/ collection (one doc per song), or in this browser without the log.
+const chgSubs=[];let _chgLocal=null;
+const chgLocal=()=>_chgLocal||(_chgLocal=BBchanges.localStore("bbapp-changes"));
+const chgNotify=()=>chgSubs.forEach(f=>{try{f()}catch(e){}});
+const CHG_STORE={get local(){return !S.db},
+  list(){return S.db?Object.values(S.changes):chgLocal().list()},
+  save(song){if(!S.db)return chgLocal().save(song);S.changes[song.id]=song;chgNotify();return queue(()=>S.db.doc("changes/"+song.id).set(song))},
+  remove(id){if(!S.db)return chgLocal().remove(id);const k=id;S.changes=Object.fromEntries(Object.entries(S.changes).filter(([x])=>x!==k));chgNotify();return queue(()=>S.db.doc("changes/"+k)["delete"]())},
+  onChange(f){chgSubs.push(f);chgLocal().onChange(f)}};
 
 async function initStore(){
   let db=null;
@@ -96,6 +105,7 @@ async function initStore(){
   db.collection("skills").onSnapshot(q=>{S.skills=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));seen("skills",q);done();scheduleRender()},err);
   db.collection("attempts").orderBy("ts","desc").limit(ATTEMPT_LIMIT).onSnapshot(q=>{S.attempts=q.docs.map(d=>Object.assign({_id:d.id},d.data()));seen("attempts",q);done();scheduleRender()},err);
   db.collection("assessments").orderBy("ts","desc").limit(ASSESS_LIMIT).onSnapshot(q=>{S.assess=q.docs.map(d=>Object.assign({_id:d.id},d.data()));seen("assess",q);done();scheduleRender()},err);
+  db.collection("changes").onSnapshot(q=>{S.changes=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));chgNotify()},e=>{});
   setTimeout(()=>{if(!S.loaded){S.loaded=true;scheduleRender()}},10000);
 }
 
@@ -306,16 +316,18 @@ function renderMyState(){const box=$$("myState");if(!box||typeof curN==="undefin
     h("button",{type:"button",class:"btn small",onclick:()=>openLog(n)},"Log practice"));}
 
 // ---------- chrome, router ----------
-const VIEWS=["today","course","skills","play","tools","progress","session","book"];
+const VIEWS=["today","course","skills","play","tools","progress","session","book","changes"];
 function route(){
   let v=(location.hash||"#today").slice(1);let lesson=null;
   if(/^tune-\d+$/.test(v))v="play";else if(/^book-\d+$/.test(v)){S.bookPage=+v.split("-")[1];v="book"}else if(/^lesson-\d+$/.test(v)){lesson=+v.split("-")[1];v="course"}
   if(!VIEWS.includes(v))v="today";if(v==="session"&&!S.session)v="today";
   S.view=v;S.lesson=lesson&&LN[lesson]?lesson:null;
   VIEWS.forEach(k=>{$$("v-"+k).hidden=k!==v});
-  document.querySelectorAll(".tabs a").forEach(a=>{const on=a.dataset.v===v||(v==="skills"&&a.dataset.v==="course")||(v==="session"&&a.dataset.v==="today");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll(".tabs a").forEach(a=>{const on=a.dataset.v===v||(v==="skills"&&a.dataset.v==="course")||(v==="session"&&a.dataset.v==="today")||(v==="changes"&&a.dataset.v==="tools");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v!=="play"&&typeof mode!=="undefined"&&mode&&!S.session)stop();
-  if(v==="tools"){BBtools.mount($$("v-tools"));renderBookIndex()}
+  if(v!=="changes")BBchanges.close();
+  if(v==="tools"){BBtools.mount($$("v-tools"));chgCard();renderBookIndex()}
+  if(v==="changes")mountChanges();
   if(v==="book")renderBook();
   if(v==="play"){renderMyState();renderTrainer();try{if(/^#tune-/.test(location.hash)===false)history.replaceState(null,"","#tune-"+curN)}catch(e){}}
   render();renderChrome();unzoom();window.scrollTo(0,0);
@@ -394,6 +406,18 @@ function bookMissing(root,id,pg,status,err){const b=BOOKS[id];
   status.replaceWith(h("div",{class:"panel stack"},h("p",null,err&&!/couldn't load/.test(err.message||"")?"The book couldn't be shown here ("+(err.message||"unknown error")+").":"The book isn't available on this device yet."),
     h("div",{class:"field"},h("label",{for:"bookFile"},"Add the book (PDF) once, and the app keeps it"),inp),st,
     b.drive?h("a",{href:b.drive,target:"_blank",rel:"noopener",class:"btn",style:"justify-self:start;text-decoration:none;display:inline-flex;align-items:center"},"Open in Google Drive (p. "+pg+")"):null))}
+// ---------- chord changes (src/changes.js) ----------
+function chgCard(){const host=$$("v-tools");if($$("chgCard"))return;
+  host.prepend(h("section",{class:"panel stack",id:"chgCard"},h("div",{class:"between"},h("h2",null,"Chord changes"),
+      h("button",{type:"button",class:"primary",onclick:()=>go("changes")},"Open")),
+    h("p",{class:"lede"},"Pick the chords you need once and save them as a song. Then practise the changes in time: the next chord shows big with a countdown, you strum on the beat, and it speeds up a little after every round.")))}
+function mountChanges(){const d=JSON.parse($$("chordsdb").textContent);
+  BBchanges.mount($$("v-changes"),{data:d.db,book:d.book,store:CHG_STORE,exportImport:true,
+    audio:()=>{try{if(typeof ensure==="function"&&ensure())return ctx}catch(e){}return null},
+    onStart:()=>{stopSound()},
+    // A run of 20 seconds or more is logged as practice, so it counts for the streaks.
+    onFinish:r=>addAttempt({kind:"changes",minutes:Math.max(1,Math.round(r.seconds/60)),seconds:r.seconds,chords:r.chords.slice(0,24),
+      rounds:r.rounds,startBpm:r.startBpm,endBpm:r.endBpm,bestBpm:r.bestBpm,lastBpm:r.lastBpm})})}
 function renderBookIndex(){const host=$$("v-tools");let box=$$("bookIndex");if(!box){box=h("section",{class:"panel stack",id:"bookIndex"});host.append(box)}
   const parts=[];Object.entries(BOOKS).forEach(([id,b])=>{
     parts.push(h("h3",null,"In the book: "+b.title),h("p",{class:"small muted"},b.author+". Each page lists the lessons and skills that use it."),
@@ -467,7 +491,7 @@ function renderToday(){
     h("div",{class:"stack tight"},h("div",{class:"between small"},h("span",null,"This week: "+st.thisWeek+" of "+st.target+" practice days"),h("span",{class:"muted"},st.week+"-week streak")),meter([0,0,0,Math.min(st.thisWeek,st.target),0],st.target)),
     u?h("div",{class:"stack tight"},h("div",{class:"between small"},h("span",null,"Unit "+u.id+" "+u.title+": "+(us.c[3]+us.c[4])+" of "+us.n+" checks Solid"),h("span",{class:"muted"},Math.round(100*(us.c[3]+us.c[4])/Math.max(1,us.n))+"%")),meter(us.c,us.n)):null,
     h("div",{class:"stack tight"},h("div",{class:"between small"},h("span",null,"Year 1: "+cs.solid+" of "+cs.n+" skills Solid or better"),h("span",{class:"muted"},Math.round(100*cs.solid/cs.n)+"%")),meter(cs.c,cs.n))));
-  kids.push(h("nav",{class:"quick","aria-label":"Tools"},h("a",{href:"#tools"},"Metronome",h("span",null,"Speed trainer, gap click")),h("a",{href:"#tools"},"Tuner",h("span",null,"Tuning notes")),
+  kids.push(h("nav",{class:"quick","aria-label":"Tools"},h("a",{href:"#tools"},"Metronome",h("span",null,"Speed trainer, gap click")),h("a",{href:"#tools"},"Tuner",h("span",null,"Tuning notes")),h("a",{href:"#changes"},"Chord changes",h("span",null,"Changes in time, getting faster")),
     h("a",{href:"#play"},"Songbook",h("span",null,CUR.songbook?"All "+CUR.songbook.count+" tunes":"All tunes"))));
   kids.push(h("button",{type:"button",class:"btn",onclick:()=>openLog(null)},"Log practice you did on your own"));
   put(root,...kids);
@@ -822,9 +846,10 @@ function renderProgress(){
     a.low&&a.low.length?h("p",{class:"small"},"Focus next: "+a.low.join(" and ")):null))));
   // history and recordings
   const hist=h("ul",{class:"hist"});
-  S.attempts.slice(0,30).forEach(a=>{const li=h("li",null,h("span",null,h("b",null,a.kind==="check"?"Check":a.kind==="free"?"Own practice":a.kind==="diag"?"Diagnostic":a.kind==="assess"?"Assessment":SLOTNAME[a.act]||"Practice"),
+  S.attempts.slice(0,30).forEach(a=>{const li=h("li",null,h("span",null,h("b",null,a.kind==="check"?"Check":a.kind==="free"?"Own practice":a.kind==="changes"?"Chord changes":a.kind==="diag"?"Diagnostic":a.kind==="assess"?"Assessment":SLOTNAME[a.act]||"Practice"),
+      a.kind==="changes"&&a.chords?" · "+a.chords.join(" "):"",
       a.lesson?" · lesson "+a.lesson:"",a.tune?" · "+tuneShort(a.tune):""),
-    h("span",{class:"hm"},[niceDate(a.date),a.minutes?a.minutes+" min":null,a.tempo?a.tempo+" bpm":null,a.outcome,a.code?"error "+a.code:null,a.note].filter(Boolean).join(" · ")));
+    h("span",{class:"hm"},[niceDate(a.date),a.minutes?a.minutes+" min":null,a.tempo?a.tempo+" bpm":null,a.kind==="changes"?(a.rounds?a.rounds+" rounds, "+a.startBpm+" to "+a.lastBpm+" bpm":"no full round"):null,a.outcome,a.code?"error "+a.code:null,a.note].filter(Boolean).join(" · ")));
     if(a.rec)recEl(a.rec).then(e=>{if(e)li.append(e)});hist.append(li)});
   kids.push(h("section",{class:"panel stack"},h("h3",null,"History"),S.attempts.length?hist:h("p",{class:"empty"},"Your sessions and checks will be listed here, with any recordings.")));
   // settings

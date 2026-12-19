@@ -28,6 +28,7 @@ function colDocs(c,o){let ds=Object.keys(store).filter(k=>k.startsWith(c+"/")&&k
 function notify(){subs.forEach(s=>setTimeout(()=>s.fn(s.doc?snapDoc(s.doc):colDocs(s.col,s.o)),5))}
 const db={
   doc:p=>({set:async v=>{await new Promise(r=>setTimeout(r,20));check(p);store[p]=JSON.parse(JSON.stringify(v));save();notify()},
+    ["delete"]:async()=>{await new Promise(r=>setTimeout(r,20));check(p);const k=p;store=Object.fromEntries(Object.entries(store).filter(([x])=>x!==k));save();notify()},
     get:async()=>snapDoc(p),onSnapshot:(fn,e)=>{subs.push({doc:p,fn});setTimeout(()=>fn(snapDoc(p)),5);return ()=>{}}}),
   collection:c=>{const mk=o=>({orderBy:(f,d)=>mk(Object.assign({},o,{field:f,dir:d})),limit:l=>mk(Object.assign({},o,{lim:l})),
     onSnapshot:(fn,e)=>{subs.push({col:c,o,fn});setTimeout(()=>fn(colDocs(c,o)),5);return ()=>{}},

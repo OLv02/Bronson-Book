@@ -33,7 +33,7 @@ const rec = (date, o = {}) => Object.assign({ _id: "doc" + (++n), kind: "practic
 
 test("empty history is a valid empty result, not missing data", () => {
   const s = snap([]);
-  assert.equal(s.schemaVersion, "1.0");
+  assert.equal(s.schemaVersion, "1.1");
   assert.equal(s.sharing, "enabled");
   assert.equal(s.practice.lastRecorded, null);
   assert.equal(s.practice.thisWeek.recordedPracticeDays, 0);

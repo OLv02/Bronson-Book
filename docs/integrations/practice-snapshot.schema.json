@@ -105,7 +105,7 @@
         "recordedPracticeDays": { "type": "integer", "minimum": 0, "maximum": 7 },
         "practiceDates": { "type": "array", "items": { "$ref": "#/$defs/date" } },
         "activitiesLogged": { "type": "integer" },
-        "loggedMinutesByType": { "type": "object", "propertyNames": { "enum": ["prescribed", "user-reported", "nominal", "unknown"] }, "additionalProperties": { "type": "number" } },
+        "loggedMinutesByType": { "type": "object", "propertyNames": { "enum": ["prescribed", "user-reported", "nominal", "timed", "unknown"] }, "additionalProperties": { "type": "number" } },
         "targetMet": { "type": "boolean" }
       }
     },
@@ -115,7 +115,7 @@
       "properties": {
         "eventId": { "type": "string", "description": "db:<document id>, or local:<ts>:<hash> for browser-only records." },
         "sourceRecordId": { "type": ["string", "null"] },
-        "activityType": { "enum": ["session-activity", "mastery-check", "free-practice", "diagnostic", "assessment", "skipped-checkpoint", "other"] },
+        "activityType": { "enum": ["session-activity", "mastery-check", "free-practice", "diagnostic", "assessment", "skipped-checkpoint", "chord-changes", "other"] },
         "activitySlot": { "type": ["string", "null"] },
         "completionStatus": { "enum": ["logged", "skipped"] },
         "recordedAt": { "type": ["string", "null"], "format": "date-time", "description": "When the record was saved, which is when the activity was finished." },
@@ -130,7 +130,7 @@
         "tempoKind": { "enum": ["user-reported-reliable", "user-reported-attempt", "check-result", null] },
         "player": { "type": ["object", "null"], "description": "The player's settings when the activity was saved, if it was opened from the session." },
         "durationMinutes": { "type": ["number", "null"] },
-        "durationType": { "enum": ["prescribed", "user-reported", "nominal", "none", "unknown"] },
+        "durationType": { "enum": ["prescribed", "user-reported", "nominal", "timed", "none", "unknown"] },
         "outcome": { "enum": ["clean", "shaky", "broke-down", null] },
         "checkResults": { "type": ["array", "null"] },
         "cold": { "type": ["boolean", "null"] },
@@ -139,7 +139,10 @@
         "lessonFocusSkills": { "type": "array", "items": { "type": "string" } },
         "levelChanges": { "type": "array" },
         "hasRecording": { "type": "boolean" },
-        "hasNote": { "type": "boolean" }
+        "hasNote": { "type": "boolean" },
+        "chordChanges": { "type": ["object", "null"], "description": "Since 1.1. A chord change trainer run: chord names in playing order, full rounds, and tempos. null for other activities.",
+          "properties": { "chords": { "type": "array", "items": { "type": "string" } }, "rounds": { "type": "integer" }, "startBpm": { "type": ["number", "null"] },
+            "fastestRoundBpm": { "type": ["number", "null"] }, "lastRoundBpm": { "type": ["number", "null"] }, "endBpm": { "type": ["number", "null"] }, "seconds": { "type": ["number", "null"] } } }
       }
     }
   }

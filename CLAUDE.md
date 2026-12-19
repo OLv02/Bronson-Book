@@ -29,7 +29,7 @@ The private files live in the main checkout's `private/` folder. In another work
 ### Safety steps for publishing the Stand (data preservation is release-blocking)
 
 - Read the artifact's current version first (`get_artifact`). If it isn't the version recorded in `private/stand-published.json`, someone else has published: find out what changed before you replace it.
-- Back up the database first (`db_list` of `attempts`, `profile`, `assess`, `items`, `skills`) to `private/backup-<date>/`.
+- Back up the database first (`db_list` of `attempts`, `profile`, `assess`, `items`, `skills`, `changes`) to `private/backup-<date>/`. `changes` holds the chord change trainer's saved songs.
 - Check that the public `app/dist/practice.html` diff contains nothing private: no copyrighted melodies, no Drive links, no book text.
 - Publish `private/practice.html` as `index.html` with `base_version` set to the live version. **Leave out `capabilities`** so the database declaration (owner-only) carries forward. Never pass `{}`, which would remove the database.
 - Afterwards, the same `db_list` calls must return the same records, and a read with `asLevel: admin` must return nothing (owner-only still holds).

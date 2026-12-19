@@ -270,6 +270,19 @@ const css = fs.readFileSync(path.join(here, "src/app.css"), "utf8");
 const tools = fs.readFileSync(path.join(here, "src/tools.js"), "utf8");
 const bandmate = fs.readFileSync(path.join(here, "src/bandmate.js"), "utf8");
 const app = fs.readFileSync(path.join(here, "src/app.js"), "utf8");
+// Chord change trainer: the module, its styles, the chord library (vendor/, from chords-db, MIT) and each book tune's chords.
+const changesJs = fs.readFileSync(path.join(here, "src/changes.js"), "utf8");
+const changesCss = fs.readFileSync(path.join(here, "src/changes.css"), "utf8");
+const chordLib = JSON.parse(read("vendor/chords-guitar.min.json"));
+const songsMatch = /^const SONGS=(\[.*\]);\s*$/m.exec(page);
+if (!songsMatch) throw new Error("Couldn't find SONGS in index.html");
+// A tune's chords in the order they first appear (the shapes you finger, as the player shows them).
+const bookChords = JSON.parse(songsMatch[1]).map(s => {
+  const seen = []; for (const k of Object.keys(s.parts || {})) for (const t of String(s.parts[k]).split(/[|\s]+/)) if (t && !seen.includes(t)) seen.push(t);
+  const sb = SBdata.songs.find(b => b.n === s.n);
+  return { n: s.n, t: (sb && sb.title) || s.title || "Tune " + s.n, chords: seen };
+}).filter(s => s.chords.length >= 2).sort((a, b) => a.n - b.n);
+const chordsData = JSON.stringify({ db: chordLib, book: bookChords }).replace(/</g, "\\u003c");
 function assemble(cur, script = pScript) {
 const json = JSON.stringify(cur).replace(/</g, "\\u003c");
 const out = shell
@@ -280,14 +293,26 @@ const out = shell
   .replace("/*PLAYER_SCRIPT*/", () => script)
   .replace("/*TOOLS_SCRIPT*/", () => tools)
   .replace("/*BANDMATE_SCRIPT*/", () => bandmate)
+  .replace("/*CHANGES_STYLE*/", () => changesCss)
+  .replace("/*CHORDS_DATA*/", () => chordsData)
+  .replace("/*CHANGES_SCRIPT*/", () => changesJs)
   .replace("/*APP_SCRIPT*/", () => app);
-for (const k of ["PLAYER_STYLE", "APP_STYLE", "PLAYER_MARKUP", "CURRICULUM", "PLAYER_SCRIPT", "TOOLS_SCRIPT", "BANDMATE_SCRIPT", "APP_SCRIPT"])
+for (const k of ["PLAYER_STYLE", "APP_STYLE", "PLAYER_MARKUP", "CURRICULUM", "PLAYER_SCRIPT", "TOOLS_SCRIPT", "BANDMATE_SCRIPT", "APP_SCRIPT", "CHANGES_STYLE", "CHORDS_DATA", "CHANGES_SCRIPT"])
   if (out.includes(k)) throw new Error("Placeholder left in shell: " + k);
 return out;
 }
 const out = assemble(CUR);
 fs.mkdirSync(path.join(here, "dist"), { recursive: true });
 fs.writeFileSync(path.join(here, "dist/practice.html"), out);
+// The public chord change trainer page (repo root, served by GitHub Pages next to index.html). Public data only.
+const cpage = fs.readFileSync(path.join(here, "src/changes-page.html"), "utf8")
+  .replace("/*SONGBOOK_STYLE*/", () => pStyle.replace(/^<style>\n?|<\/style>$/g, ""))
+  .replace("/*CHANGES_STYLE*/", () => changesCss)
+  .replace("/*CHORDS_DATA*/", () => chordsData)
+  .replace("/*CHANGES_SCRIPT*/", () => changesJs);
+for (const k of ["SONGBOOK_STYLE", "CHANGES_STYLE", "CHORDS_DATA", "CHANGES_SCRIPT"]) if (cpage.includes("/*" + k + "*/")) throw new Error("Placeholder left in changes page: " + k);
+fs.writeFileSync(path.join(root, "changes.html"), cpage);
+console.log("Wrote changes.html (public chord change trainer, " + bookChords.length + " songbook tunes).");
 // The version to publish adds the private Drive links (the fallback when the PDF can't load). It stays in private/, out of git.
 if (Object.keys(local).length) {
   const withLinks = JSON.parse(JSON.stringify(books));

@@ -1,0 +1,81 @@
+/* Chord change trainer. Colours and type come from the songbook's tokens (--bg, --ink, --accent, --display…). */
+.chg-songs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chg-song{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.chg-song p{margin:0}
+.chg-song-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.chg-song-h b{font-family:var(--display);font-size:1.2rem}
+.chg-names{font-family:var(--display);font-weight:700;font-size:1.05rem;word-spacing:2px}
+.chg-msg{background:var(--accent-soft);border-radius:8px;padding:8px 10px;margin:0}
+.chg-credit{margin:0}
+.chg-io summary{cursor:pointer;font-weight:700}
+.chg-file{display:inline-flex;align-items:center;position:relative;overflow:hidden}
+.chg-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chg-name,.chg-q{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%;box-sizing:border-box}
+.chg-strip{list-style:none;margin:0;padding:4px 2px 8px;display:flex;gap:8px;overflow-x:auto}
+.chg-chip{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:112px}
+.chg-chip b{font-family:var(--display);font-size:1.2rem}
+.chg-chipbtns{display:flex;gap:4px}
+.chg-chipbtns .btn.small,.chg-chipbtns button{min-height:32px;min-width:32px;padding:0 6px}
+.chg-keys{display:flex;flex-wrap:wrap;gap:6px}
+.chg-keys button{min-width:44px}
+.chg-keys button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chg-results{display:flex;flex-direction:column;gap:12px}
+.chg-res-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.chg-res-h b{font-family:var(--display);font-size:1.25rem}
+.chg-vs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chg-v{display:flex;flex-direction:column;align-items:center;gap:2px;height:auto;min-height:0;padding:6px 6px 4px}
+.chg-v:hover{border-color:var(--accent)}
+.chg-set{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.chg-set legend{font-weight:700;padding:0 4px}
+.chg-set .inline{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chg-set input[type=number]{width:5.5em;font:inherit;min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.chg-set p{margin:0}
+
+/* chord boxes */
+.chg-diag{color:var(--ink);line-height:0}
+.chg-box{display:block;width:100%;height:auto;overflow:visible}
+.chg-diag.sm{width:76px}.chg-diag.md{width:120px}.chg-diag.lg{width:min(62vw,300px)}
+.chg-box .st{stroke:currentColor;stroke-width:1.2}
+.chg-box .fr{stroke:currentColor;stroke-width:1.2;opacity:.75}
+.chg-box .fr.nut{stroke-width:5;opacity:1}
+.chg-box .dot{fill:currentColor}
+.chg-box .fg{fill:var(--surface);font:700 12px var(--body,system-ui)}
+.chg-box .op{fill:none;stroke:currentColor;stroke-width:1.6}
+.chg-box .mx{fill:currentColor;font:700 14px var(--body,system-ui)}
+.chg-box .bf{fill:currentColor;font:700 12px var(--body,system-ui)}
+
+/* the practice screen: fills the window, readable from a music stand */
+html.chg-open,html.chg-open body{overflow:hidden}
+.chg-run{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));box-sizing:border-box}
+.chg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.chg-top b{font-family:var(--display);font-size:1.1rem}
+.chg-status{margin:2px 0 0;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.chg-stage{flex:1;display:grid;grid-template-columns:minmax(120px,auto) 1fr;grid-template-rows:1fr auto;grid-template-areas:"now next" "beat beat";gap:10px;min-height:0;margin-top:8px}
+.chg-now{grid-area:now;align-self:start;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:120px}
+.chg-nowname{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1}
+.chg-lab{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chg-next{grid-area:next;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
+.chg-nextname{font-family:var(--display);font-weight:700;font-size:clamp(3.5rem,14vw,8rem);line-height:.95;color:var(--accent)}
+.chg-how{color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
+.chg-beat{grid-area:beat;display:flex;flex-direction:column;align-items:center;gap:8px}
+.chg-count{font-family:var(--display);font-weight:700;font-size:clamp(3rem,12vw,6.5rem);line-height:1;font-variant-numeric:tabular-nums;min-height:1em}
+.chg-run.strum .chg-count{color:var(--accent-ink);background:var(--accent);border-radius:16px;padding:0 .3em}
+.chg-dots{display:flex;gap:10px}
+.chg-dots i{width:18px;height:18px;border-radius:50%;background:var(--line);display:block}
+.chg-dots i.s{border-radius:4px}
+.chg-dots i.hit{background:var(--ink)}
+.chg-dots i.s.hit{background:var(--accent)}
+.chg-keys-hint{text-align:center;margin:6px 0 0}
+.chg-sum{margin:auto;max-width:560px;display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center}
+.chg-sum h2{font-family:var(--display);margin:0}
+.chg-sum p{margin:0}
+.chg-sum[hidden],.chg-stage[hidden]{display:none!important}
+@media (max-width:560px){
+  .chg-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"now" "next" "beat"}
+  .chg-now{flex-direction:row;justify-content:center;gap:10px;align-self:stretch;padding:6px 10px}
+  .chg-now .chg-diag.md{width:72px}
+  .chg-diag.lg{width:min(58vw,240px)}
+}
+@media (max-height:560px) and (min-width:561px){.chg-diag.lg{width:min(32vh,220px)}.chg-nextname{font-size:clamp(2.5rem,12vh,5rem)}}
+@media (prefers-reduced-motion:reduce){.chg-run *{transition:none!important}}

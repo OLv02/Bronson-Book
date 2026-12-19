@@ -4,7 +4,7 @@
 // Runs in the page (window.BBbandmate) and in Node for the tests (module.exports).
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.BBbandmate=api})(typeof self!=="undefined"?self:this,function(){
 "use strict";
-const SCHEMA_VERSION="1.0";
+const SCHEMA_VERSION="1.1"; // 1.1 adds chord change trainer runs (activityType "chord-changes", durationType "timed", chordChanges)
 const RECENT_DAYS=42,RECENT_MAX=60,ASSESS_MAX=6;
 const LEVELS=["not-started","practising","survival","solid","owned"];
 const CODES={L:"left-hand",P:"pick-direction",X:"string-crossing",T:"timing",M:"memory",C:"chord-change",B:"bass-order"};
@@ -12,8 +12,8 @@ const ROLE={R:"rhythm",M:"melody",B:"rhythm-and-melody"};
 const OUTCOME={clean:"clean",shaky:"shaky",broke:"broke-down"};
 const RESULT={0:"not-yet",2:"survival",3:"solid",5:"solid-and-musical"};
 // What a record's minutes mean depends on how it was logged. Nothing in the app times the playing itself.
-const DURATION={practice:"prescribed",check:"prescribed",free:"user-reported",diag:"nominal",assess:"nominal",skip:"none"};
-const TYPE={practice:"session-activity",check:"mastery-check",free:"free-practice",diag:"diagnostic",assess:"assessment",skip:"skipped-checkpoint"};
+const DURATION={practice:"prescribed",check:"prescribed",free:"user-reported",diag:"nominal",assess:"nominal",skip:"none",changes:"timed"};
+const TYPE={practice:"session-activity",check:"mastery-check",free:"free-practice",diag:"diagnostic",assess:"assessment",skip:"skipped-checkpoint",changes:"chord-changes"};
 
 // ---------- dates (YYYY-MM-DD strings as whole UTC days: UTC has no DST, so a day is always one step) ----------
 function dayNum(s){const [y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5}
@@ -52,6 +52,7 @@ function projectEvent(a,cur){
   let role=a.role?ROLE[a.role]||null:null;
   if(!role&&items.length){const rs=[...new Set(items.map(it=>check[it.id]&&check[it.id].role).filter(Boolean))];if(rs.length===1)role=ROLE[rs[0]]}
   if(!role&&a.player&&a.player.fretboard)role=a.player.fretboard==="melody"?"melody":"rhythm";
+  if(!role&&kind==="changes")role="rhythm";
   const codes=[...new Set([a.code,...items.map(it=>it.code)].filter(c=>CODES[c]))];
   const minutes=num(a.minutes);
   const ev={
@@ -82,6 +83,9 @@ function projectEvent(a,cur){
     skills:[...named].filter(s=>cur.skills[s]),
     lessonFocusSkills:l?l.focus.slice():[],
     levelChanges:(a.changes||[]).filter(c=>c&&c.from!==c.to).map(c=>({store:c.store==="skill"?"skill":"check",id:c.id,from:LEVELS[c.from]||null,to:LEVELS[c.to]||null})),
+    // Chord change trainer: chord names and tempos only (never the saved song's name). bestBpm/lastBpm are full rounds.
+    chordChanges:kind==="changes"?{chords:(Array.isArray(a.chords)?a.chords:[]).filter(c=>typeof c==="string"&&/^[A-G][#b]?[\w#\/+-]{0,10}$/.test(c)).slice(0,24),
+      rounds:num(a.rounds)||0,startBpm:posNum(a.startBpm),fastestRoundBpm:posNum(a.bestBpm),lastRoundBpm:posNum(a.lastBpm),endBpm:posNum(a.endBpm),seconds:num(a.seconds)}:null,
     hasRecording:!!a.rec,
     hasNote:!!(a.note&&String(a.note).trim())
   };

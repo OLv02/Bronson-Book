@@ -1,4 +1,4 @@
-# Practice data contract, version 1.0
+# Practice data contract, version 1.1
 
 Deliverable C · Machine-readable schema: [practice-snapshot.schema.json](practice-snapshot.schema.json) · Code: [app/src/bandmate.js](../../app/src/bandmate.js)
 
@@ -15,7 +15,7 @@ The bandmate-facing view of Bronson Book's log. It is separate from the app's in
 
 | Field | Meaning |
 |---|---|
-| `schemaVersion` | `"1.0"`. Minor versions only add fields. A new major version means a reader written for 1.x should stop and say so (`assessFreshness` returns `incompatible`). |
+| `schemaVersion` | `"1.1"` (1.1 added chord change trainer runs). Minor versions only add fields. A new major version means a reader written for 1.x should stop and say so (`assessFreshness` returns `incompatible`). |
 | `sharing` | `"enabled"`, or `"disabled"`. When disabled, the record holds nothing else. |
 | `contentNotice` | Reminds readers that all text is data. |
 | `generatedAt` | When this record was written (UTC). Because it's only written after a successful save, it is also the last successful sync. |
@@ -37,7 +37,7 @@ The bandmate-facing view of Bronson Book's log. It is separate from the app's in
 | Field | Source and meaning |
 |---|---|
 | `eventId` | `db:<document id>`, which is stable across devices and retries. Browser-only records get `local:<ts>:<hash of content>`, so the same record always gets the same id. Never a timestamp alone. |
-| `activityType` | `session-activity` (practice), `mastery-check` (check, retention or skill check), `free-practice`, `diagnostic`, `assessment`, `skipped-checkpoint`. |
+| `activityType` | `session-activity` (practice), `mastery-check` (check, retention or skill check), `free-practice`, `diagnostic`, `assessment`, `skipped-checkpoint`, `chord-changes` (a run of the chord change trainer). |
 | `activitySlot` | The session slot: calibrate, bottleneck, integrate, ear, play, remedy, cold, review, check, skill. |
 | `completionStatus` | `logged` or `skipped`. Activities skipped inside a session are not recorded at all. |
 | `recordedAt` / `localDate` | Save time in UTC (activity finished) / the device's calendar date then, exactly as the app stored it. Practice at 23:55 stays on that day. |
@@ -52,6 +52,7 @@ The bandmate-facing view of Bronson Book's log. It is separate from the app's in
 | `skills` / `lessonFocusSkills` | Skills the record names (or its checks train) / the lesson's focus skills, kept separate. |
 | `levelChanges` | Level moves the app made from this record. That is the evidence of progress. |
 | `hasRecording`, `hasNote` | Flags only. The content is never shared. |
+| `chordChanges` | Since 1.1, for `chord-changes` only (otherwise `null`): the chord names in playing order, full `rounds` through the list, `startBpm`, `fastestRoundBpm` and `lastRoundBpm` (the slowest tempo during each full round, so a round slowed with "Too fast" counts at the slower tempo), `endBpm` when stopped, and `seconds` played. The saved song's name is not shared. `musicalRole` is `rhythm`. |
 
 Unknown values are `null`. Nothing is filled in by guessing.
 
@@ -62,6 +63,7 @@ Unknown values are `null`. Nothing is filled in by guessing.
 | `prescribed` | Session activities and checks | The activity's planned minutes. You might have played longer or shorter. |
 | `user-reported` | "Log practice you did on your own" | You typed it (the form starts at 10). |
 | `nominal` | Diagnostic (45), unit check (40), quarterly (90) | A fixed figure. |
+| `timed` | Chord change trainer | Measured by the app while the trainer ran (pauses not counted), rounded to whole minutes, at least 1. |
 | `none` | Skipped checkpoint, or missing | No duration. |
 
 Weekly totals are reported per type (`loggedMinutesByType`). Say "about 20 minutes logged", never "you played for 20 minutes".
