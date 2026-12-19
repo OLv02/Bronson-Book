@@ -265,14 +265,14 @@ const songbook = { count: songNums.length, last: songNums[songNums.length - 1] }
 const CUR = { skills, units, lessons, daily: plan.daily, dayNotes: plan.notes.days, special: plan.notes.special, glossary: plan.notes.glossary, tunes, TRACK, books, songbook };
 
 // ---------- assemble ----------
-const shell = fs.readFileSync(path.join(here, "src/shell.html"), "utf8");
-const css = fs.readFileSync(path.join(here, "src/app.css"), "utf8");
-const tools = fs.readFileSync(path.join(here, "src/tools.js"), "utf8");
-const bandmate = fs.readFileSync(path.join(here, "src/bandmate.js"), "utf8");
-const app = fs.readFileSync(path.join(here, "src/app.js"), "utf8");
+const shell = read("app/src/shell.html");
+const css = read("app/src/app.css");
+const tools = read("app/src/tools.js");
+const bandmate = read("app/src/bandmate.js");
+const app = read("app/src/app.js");
 // Chord change trainer: the module, its styles, the chord library (vendor/, from chords-db, MIT) and each book tune's chords.
-const changesJs = fs.readFileSync(path.join(here, "src/changes.js"), "utf8");
-const changesCss = fs.readFileSync(path.join(here, "src/changes.css"), "utf8");
+const changesJs = read("app/src/changes.js");
+const changesCss = read("app/src/changes.css");
 const chordLib = JSON.parse(read("vendor/chords-guitar.min.json"));
 const songsMatch = /^const SONGS=(\[.*\]);\s*$/m.exec(page);
 if (!songsMatch) throw new Error("Couldn't find SONGS in index.html");
@@ -305,7 +305,7 @@ const out = assemble(CUR);
 fs.mkdirSync(path.join(here, "dist"), { recursive: true });
 fs.writeFileSync(path.join(here, "dist/practice.html"), out);
 // The public chord change trainer page (repo root, served by GitHub Pages next to index.html). Public data only.
-const cpage = fs.readFileSync(path.join(here, "src/changes-page.html"), "utf8")
+const cpage = read("app/src/changes-page.html")
   .replace("/*SONGBOOK_STYLE*/", () => pStyle.replace(/^<style>\n?|<\/style>$/g, ""))
   .replace("/*CHANGES_STYLE*/", () => changesCss)
   .replace("/*CHORDS_DATA*/", () => chordsData)
