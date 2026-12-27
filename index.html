@@ -60,6 +60,7 @@ select{flex:1;min-width:0;font-weight:700}
 .beat.on.b{background:var(--bass-soft);border-color:var(--bass);color:var(--ink)}
 .toggles{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:.9rem}
 .toggles label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+.toggles label[hidden]{display:none}
 .toggles input{width:18px;height:18px;accent-color:var(--accent)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:8px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
@@ -186,6 +187,10 @@ figcaption{font-size:.8rem;color:var(--muted);margin:0 0 4px}
     <div class="slider" id="melRow"><label for="melv">Melody</label><input type="range" id="melv" min="0" max="100" step="1" value="70"><output id="melOut">70%</output></div>
     <p class="note" id="noMel" hidden style="margin:0">There's no melody saved for this tune in your songbook, so only the guitar plays.</p>
     <div class="slider"><label for="vol">Guitar</label><input type="range" id="vol" min="0" max="100" step="1" value="80"><output id="volOut">80%</output></div>
+    <div class="toggles" style="margin-top:0" id="partToggles">
+      <label id="playMelLab"><input type="checkbox" id="playMel" checked> Play the melody</label>
+      <label><input type="checkbox" id="playChords" checked> Play the chords</label>
+    </div>
     <div class="toggles" style="margin-top:0">
       <label><input type="checkbox" id="countin" checked> Count-in bar</label>
       <label><input type="checkbox" id="click"> Metronome click</label>
@@ -331,7 +336,7 @@ function renderSong(){
     `<span class="chip capo">${s.capo?"Capo "+s.capo:s.easyCapo?"No capo · easy capo "+s.easyCapo:"No capo"}</span>`+
     (MEL[s.n]?`<span class="chip mel">Melody included</span>`:"")+
     (SRC_FLAG[s.src]?`<span class="chip flag">${SRC_FLAG[s.src]}</span>`:"");
-  $("melRow").hidden=!MEL[s.n];$("noMel").hidden=!!MEL[s.n];
+  $("melRow").hidden=!MEL[s.n];$("noMel").hidden=!!MEL[s.n];$("playMelLab").hidden=!MEL[s.n];
   const L=[];
   if(s.audio)L.push(`<a href="${s.audio}" target="_blank" rel="noopener">Reference recording</a>`);
   if(s.listen)L.push(`<a href="${s.listen}" target="_blank" rel="noopener">Reference video</a>`);
@@ -613,7 +618,7 @@ function ensure(){
   catch(e){$("status").textContent="Audio isn't available in this browser";return false}
 }
 function mk(){master=ctx.createGain();master.gain.value=0.9;const cp=ctx.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;master.connect(cp);cp.connect(ctx.destination);
-  gBus=ctx.createGain();gBus.gain.value=($("vol").value/100)*1.6;gBus.connect(master);mBus=ctx.createGain();mBus.gain.value=$("melv").value/100;mBus.connect(master);cBus=ctx.createGain();cBus.gain.value=0.5;cBus.connect(master)}
+  gBus=ctx.createGain();gBus.gain.value=gLev();gBus.connect(master);mBus=ctx.createGain();mBus.gain.value=mLev();mBus.connect(master);cBus=ctx.createGain();cBus.gain.value=0.5;cBus.connect(master)}
 function pluck(m,w,d,v,cut){const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type="sawtooth";o.frequency.value=mf(m);f.type="lowpass";
   f.frequency.setValueAtTime(cut,w);f.frequency.exponentialRampToValueAtTime(Math.max(300,cut/4),w+d);o.connect(f);f.connect(g);g.connect(gBus);
   g.gain.setValueAtTime(0.0001,w);g.gain.linearRampToValueAtTime(v,w+0.005);g.gain.exponentialRampToValueAtTime(0.001,w+d);o.start(w);o.stop(w+d+0.02)}
@@ -707,7 +712,11 @@ function loadSong(n){if(mode)stop();
 }
 
 $("play").onclick=()=>mode?stop():begin(0);
-$("melv").oninput=()=>{$("melOut").textContent=$("melv").value+"%";if(mBus)mBus.gain.value=$("melv").value/100};
+function mLev(){return $("playMel").checked?$("melv").value/100:0}
+function gLev(){return $("playChords").checked?($("vol").value/100)*1.6:0}
+$("melv").oninput=()=>{$("melOut").textContent=$("melv").value+"%";if(mBus)mBus.gain.value=mLev()};
+$("playMel").onchange=()=>{if(mBus)mBus.gain.value=mLev()};
+$("playChords").onchange=()=>{if(gBus)gBus.gain.value=gLev()};
 $("song").onchange=e=>loadSong(+e.target.value);
 $("prev").onclick=()=>{const i=ORDER.indexOf(curN);loadSong(ORDER[(i-1+ORDER.length)%ORDER.length])};
 $("next").onclick=()=>{const i=ORDER.indexOf(curN);loadSong(ORDER[(i+1)%ORDER.length])};
@@ -715,7 +724,7 @@ $("tempo").oninput=()=>{
   if(mode){const now=ctx.currentTime;anchorT=anchorT+(now-anchorTime)/curE8;anchorTime=now;curE8=e8()}
   $("tempoOut").textContent=$("tempo").value+" bpm";
 };
-$("vol").oninput=()=>{$("volOut").textContent=$("vol").value+"%";if(gBus)gBus.gain.value=($("vol").value/100)*1.6};
+$("vol").oninput=()=>{$("volOut").textContent=$("vol").value+"%";if(gBus)gBus.gain.value=gLev()};
 ["flip","alt"].forEach(id=>{$(id).checked=store.get(id,$(id).checked);$(id).onchange=()=>{store.set(id,$(id).checked);drawBoard(-1,null)}});
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!only&&!["INPUT","SELECT","BUTTON","TEXTAREA","AUDIO","SUMMARY"].includes(document.activeElement.tagName)&&!document.activeElement.classList.contains("bar")){e.preventDefault();mode?stop():begin(0)}});
 // Deep links: index.html#tune-46 opens tune #46; the address bar follows the current tune.
