@@ -2088,6 +2088,14 @@ function passed(l){if(l.checkpoint)return S.assess.some(a=>a.lesson===l.n)||(S.p
   if(!l.checks.length)return S.attempts.some(a=>a.lesson===l.n&&a.kind==="practice");
   return l.checks.every(c=>lvItem(c.id)>=3)||testedOut(l)}
 function frontier(){return LESSONS.find(l=>!passed(l))||null}
+// Lessons held back by one check: every other check in the lesson is Solid, this one isn't yet. The current lesson comes first.
+function holdups(){const out=[];LESSONS.forEach(l=>{if(l.checkpoint||l.checks.length<2||passed(l))return;
+    const open=l.checks.filter(c=>lvItem(c.id)<3);if(open.length===1)out.push({lesson:l,check:open[0]})});
+  const c=current();out.sort((a,b)=>((b.lesson===c)-(a.lesson===c))||(a.lesson.n-b.lesson.n));return out}
+function holdNote(x){const v=S.items[x.check.id]||{},s=v.s||0;
+  const st=v.warm&&s<3?"You passed it warmed up on "+niceDate(v.warm)+". Now it needs one pass with no warm-up.":s===2?"So far you're at Survival on it.":v.at?"You've practised it but haven't passed it cold yet.":"You haven't tried this one yet.";
+  const nx=x.lesson===current()?LESSONS.find(l=>l.n>x.lesson.n&&!passed(l)):null;
+  return st+(nx?" Pass it and you move on to lesson "+nx.n+(nx.primaryIds.length?" ("+nx.primaryIds.map(tuneShort).join(", ")+")":"")+".":"")}
 function current(){const f=S.profile.focus&&LN[S.profile.focus];if(f&&!passed(f))return f;return frontier()}
 function unitStats(u){const ids=u.lessons.flatMap(n=>LN[n].checks.map(c=>c.id));const c=[0,0,0,0,0];ids.forEach(id=>c[lvItem(id)]++);return {n:ids.length,c}}
 function courseStats(){const c=[0,0,0,0,0];SKILLS.forEach(s=>c[lvSkill(s.id)]++);return {n:SKILLS.length,c,solid:c[3]+c[4]}}
@@ -2429,6 +2437,13 @@ function renderToday(){
   if(S.profile.focus&&LN[S.profile.focus]&&!passed(LN[S.profile.focus])){const f=frontier();
     kids.push(h("div",{class:"banner"},h("span",null,"Today follows lesson "+S.profile.focus+", your choice."+(f&&f.n!==S.profile.focus?" The suggested path is at lesson "+f.n+".":"")),
       h("button",{type:"button",onclick:()=>setProfile({focus:null})},"Back to the suggested path")))}
+  const hu=T.done?[]:holdups();
+  if(hu.length)kids.push(h("section",{class:"panel stack","aria-labelledby":"huH"},
+    h("p",{class:"eyebrow"},"One check away"),
+    h("h3",{id:"huH"},hu.length===1?"One thing is holding you back":"One thing is holding back each of "+hu.length+" lessons"),
+    h("ul",{class:"checklist"},hu.map(x=>h("li",null,h("div",{class:"stack tight",style:"flex:1"},h("span",null,h("b",null,"Lesson "+x.lesson.n+": "),x.check.say||x.check.text),h("span",{class:"small muted"},holdNote(x))),
+      h("button",{type:"button",class:"btn",onclick:()=>checkNow([{store:"item",id:x.check.id}],"Lesson "+x.lesson.n+" check, cold",x.lesson.n)},"Do it now, cold")))),
+    h("p",{class:"note",style:"margin:0"},"Everything else in "+(hu.length===1?"that lesson":"those lessons")+" is already Solid. Pass this once with no warm-up and the lesson is done. Its songs keep coming back as retention checks.")));
   if(T.done){kids.push(h("section",{class:"panel"},h("p",null,"Every lesson in year 1 is passed. Keep your owned tunes alive with the retention checks, and look at the Progress tab for your year.")));}
   else if(T.special){kids.push(specialCard(T));}
   else{
