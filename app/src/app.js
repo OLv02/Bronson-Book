@@ -220,6 +220,10 @@ function buildToday(){
   cold.slice(0,take).forEach(c=>acts.push({kind:c.store==="skill"?"skill":(S.items[c.id]&&S.items[c.id].warm&&(S.items[c.id].s||0)<3?"cold":"review"),
     title:c.store==="skill"?"Skill check: "+c.id+" "+SK[c.id].name:(CHECK[c.id].tunes[0]?tuneShort(CHECK[c.id].tunes[0])+": ":"")+"cold check",
     text:itemLabel(c.store,c.id),why:c.why,minutes:2,items:[{store:c.store,id:c.id}],lesson:c.store==="item"?CHECK[c.id].lesson:null,cold:true}));
+  // The last check holding this lesson back opens every session, so ordinary practice days can finish the lesson.
+  const hold=holdups().find(x=>x.lesson===l);
+  if(hold&&d!==6&&!acts.some(a=>a.items&&a.items.some(i=>i.id===hold.check.id)))acts.unshift({kind:"check",title:"Lesson "+l.n+": the one check left",
+    text:hold.check.say||hold.check.text,why:"Everything else in this lesson is Solid. Pass this once, with no warm-up, and you move on.",minutes:2,items:[{store:"item",id:hold.check.id}],lesson:l.n,cold:true});
   const usedCold=acts.length*2;
   if(d===6){
     const open=l.checks.filter(c=>lvItem(c.id)<3);
@@ -643,7 +647,9 @@ function captureFor(a){
     h("div",{class:"inline"},h("label",{for:"pTempo",class:"small"},"Fastest speed you could play it cleanly (beats per minute)"),tempo,S.session&&S.session.opened?h("button",{type:"button",class:"btn small",onclick:()=>{tempo.value=$$("tempo").value}},"Use player tempo ("+$$("tempo").value+")"):null),
     h("div",{class:"field"},h("span",{class:"lab"},"What went wrong most? Pick one, if anything did"),code),warm,
     h("details",null,h("summary",{class:"small"},"Add a recording (optional)"),recInput("pr")),note,st,
-    h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{e.currentTarget.disabled=true;st.textContent="Saving…";
+    h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{
+      if(out.get()==null){st.textContent="Choose how it went first (Broke down is fine).";st.classList.add("err");return}
+      e.currentTarget.disabled=true;st.classList.remove("err");st.textContent="Saving…";
       const changes=[];if(warm)warm.querySelectorAll("input:checked").forEach(i=>changes.push(applyResult("item",i.dataset.id,3,false,tempo.value)));
       let rec=null;const f=$$("pr")&&$$("pr").files[0];if(f)rec=await saveRecording(f,st);
       const p=presetFor(a);
@@ -709,7 +715,9 @@ function openLog(tune){
     h("div",{class:"inline"},h("label",{for:"lgMin",class:"small"},"Minutes"),min,h("label",{for:"lgTempo",class:"small"},"Fastest clean speed (beats per minute)"),tp,useTp),
     h("div",{class:"field"},h("span",{class:"lab"},"How did it go?"),out),h("details",null,h("summary",{class:"small"},"What went wrong most, if anything"),code),
     h("details",null,h("summary",{class:"small"},"Add a recording (optional)"),recInput("lgRec")),note,st,
-    h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{e.currentTarget.disabled=true;let rec=null;const f=$$("lgRec").files[0];if(f)rec=await saveRecording(f,st);
+    h("button",{type:"button",class:"primary bigbtn",onclick:async e=>{
+      if(out.get()==null){st.textContent="Choose how it went first (Broke down is fine).";st.classList.add("err");return}
+      e.currentTarget.disabled=true;st.classList.remove("err");let rec=null;const f=$$("lgRec").files[0];if(f)rec=await saveRecording(f,st);
       addAttempt({kind:"free",tune:+ts.value||null,role:role.get(),minutes:+min.value||0,tempo:+tp.value||null,outcome:out.get(),code:code.get(),rec,note:note.value.trim().slice(0,400)});
       close()}},"Save"));
   sh.hidden=false;sh.onclick=e=>{if(e.target===sh)close()};
