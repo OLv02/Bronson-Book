@@ -203,7 +203,7 @@ All 59 of the songbook’s entries are on the page. 56 have a backing, and 45 of
 
 ## Limitations and things to know
 
-- **The sound is synthesized.** Guitar and fiddle are simple browser-generated tones, good for hearing the changes and the melody line, not realistic instruments. For the real feel, use the reference recording links.
+- **The sound is built from recorded notes.** The guitar and fiddle play real recordings of single notes, one at a time, so they sound like the instruments but not like a full performance. If the recordings can't load, simpler browser-made tones play instead. For the real feel, use the reference recording links.
 - **Melody is missing for 10 tunes,** because the songbook has no stored notation for them. Those play guitar only, and the page says so.
 - **Some melody files are different settings from the sheet.** Rubber Dolly's melody is in F and Orange Blossom Special's is a simple break in E, so their backing follows the melody, not the printed arrangement or your written chart.
 - **Estimated and suggested chords need checking.** Tunes tagged "Timing estimated" or "Suggested chords" are best-effort, so trust your ear and the recording over the page.

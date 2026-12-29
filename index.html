@@ -610,7 +610,7 @@ function playbackSession(){
 // fresh context, so it replaces any context that isn't running; begin() watches for a clock that stays put.
 let audioStuck=false,watch=null;
 function ensure(){
-  playbackSession();
+  playbackSession();BBsound.load();
   try{if(ctx&&(audioStuck||ctx.state!=="running")){try{ctx.close()}catch(e){}ctx=null;audioStuck=false}
     if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();mk()}
     ctx.resume().then(()=>{if(ctx.state!=="running")$("status").textContent="The browser is holding back sound. Tap Play again."}).catch(()=>{});
@@ -618,11 +618,49 @@ function ensure(){
   catch(e){$("status").textContent="Audio isn't available in this browser";return false}
 }
 function mk(){master=ctx.createGain();master.gain.value=0.9;const cp=ctx.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;master.connect(cp);cp.connect(ctx.destination);
-  gBus=ctx.createGain();gBus.gain.value=gLev();gBus.connect(master);mBus=ctx.createGain();mBus.gain.value=mLev();mBus.connect(master);cBus=ctx.createGain();cBus.gain.value=0.5;cBus.connect(master)}
-function pluck(m,w,d,v,cut){const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type="sawtooth";o.frequency.value=mf(m);f.type="lowpass";
+  gBus=ctx.createGain();gBus.gain.value=gLev();gBus.connect(master);mBus=ctx.createGain();mBus.gain.value=mLev();mBus.connect(master);cBus=ctx.createGain();cBus.gain.value=0.5;cBus.connect(master);BBsound.room()}
+// Recorded guitar and violin notes (vendor/sounds.js, made by app/tools/make-sounds.mjs). They load once the page has
+// opened. Until they're ready, or if they can't load, the simple tones below play instead, so Play always works.
+const BBsound=(()=>{
+  const GUITAR=1.5,FIDDLE=0.54; // levels matched to the simple tones
+  let notes=null,loading=null,impulse=null,fiddleBus=null;
+  // Each clip has a marker click ahead of the note, because browsers leave different amounts of padding at the
+  // start of an MP3. The note begins 2000 samples after the marker's centre.
+  async function decode(raw){
+    const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,1,44100),out={};
+    for(const set in raw){out[set]=[];await Promise.all(Object.entries(raw[set]).map(async([m,[cents,gain,n,ls,le,b64]])=>{
+      const bytes=Uint8Array.from(atob(b64),x=>x.charCodeAt(0));
+      const b=await new Promise((ok,no)=>{const p=c.decodeAudioData(bytes.buffer,ok,no);if(p&&p.catch)p.catch(no)}),d=b.getChannelData(0);
+      let k=0;for(let i=0;i<2900;i++)if(Math.abs(d[i])>Math.abs(d[k]))k=i;
+      const buf=c.createBuffer(1,n,44100);buf.getChannelData(0).set(d.subarray(k+2000,k+2000+n));
+      out[set].push({m:+m,cents,gain,buf,ls:ls/44100,le:le/44100})}))}
+    return out}
+  function load(){return loading||(loading=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="vendor/sounds.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})
+    .then(()=>decode(window.BBSOUNDS)).then(s=>{notes=s;delete window.BBSOUNDS;if(master)room()}).catch(()=>{loading=null}))}
+  // A little room around both instruments. mk() calls this for every new set of sound channels.
+  function room(){fiddleBus=null;if(!notes)return;
+    const sr=ctx.sampleRate,n=Math.floor(sr*0.9);
+    if(!impulse||impulse.sampleRate!==sr){impulse=ctx.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=impulse.getChannelData(c);let y=0;
+      for(let i=Math.floor(sr*0.012);i<n;i++){const t=i/n;y+=(Math.random()*2-1-y)*(0.5-0.38*t);d[i]=y*Math.pow(1-t,2)*Math.exp(-4*t)}}}
+    const r=ctx.createConvolver(),wet=ctx.createGain();r.buffer=impulse;wet.gain.value=0.22;gBus.connect(r);mBus.connect(r);r.connect(wet);wet.connect(master);
+    // Take the edge off the violin's top end.
+    fiddleBus=ctx.createBiquadFilter();fiddleBus.type="highshelf";fiddleBus.frequency.value=3800;fiddleBus.gain.value=-5;fiddleBus.connect(mBus)}
+  const near=(set,m)=>notes[set].reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a);
+  const vary=x=>1+(Math.random()*2-1)*x; // small differences from note to note, as a player makes
+  function voice(z,m,w,off,to){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=z.buf;s.playbackRate.value=Math.pow(2,(m-z.m-z.cents/100)/12);
+    if(z.le){s.loop=true;s.loopStart=z.ls;s.loopEnd=z.le}s.connect(g);g.connect(to);s.start(w,off);return[s,g.gain,z.gain]}
+  function pluck(m,w,d,v,cut){const bass=cut<2000,[s,g,k]=voice(near(bass?"bass":"strum",m),m,w+(bass?0:Math.random()*0.004),0,gBus);
+    g.setValueAtTime(v*k*GUITAR*vary(0.1),w);g.setTargetAtTime(0,w+d,0.07);s.stop(w+d+0.45)}
+  function fiddle(m,w,dur){const v=FIDDLE*vary(0.07),len=Math.max(0.05,dur*0.97),[s,g,k]=voice(near("bow",m),m,w,0.07+Math.random()*0.05,fiddleBus),a=Math.min(0.028,len*0.3),end=Math.max(w+a,w+len-0.012);
+    g.setValueAtTime(0,w);g.linearRampToValueAtTime(v*k,w+a);g.setValueAtTime(v*k,end);g.setTargetAtTime(0,end,0.022);s.stop(w+len+0.16)}
+  return{load,room,pluck,fiddle,ready:()=>!!fiddleBus};
+})();
+function pluck(m,w,d,v,cut){if(BBsound.ready())return BBsound.pluck(m,w,d,v,cut);
+  const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type="sawtooth";o.frequency.value=mf(m);f.type="lowpass";
   f.frequency.setValueAtTime(cut,w);f.frequency.exponentialRampToValueAtTime(Math.max(300,cut/4),w+d);o.connect(f);f.connect(g);g.connect(gBus);
   g.gain.setValueAtTime(0.0001,w);g.gain.linearRampToValueAtTime(v,w+0.005);g.gain.exponentialRampToValueAtTime(0.001,w+d);o.start(w);o.stop(w+d+0.02)}
-function fiddle(m,w,dur){const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain(),g2=ctx.createGain();
+function fiddle(m,w,dur){if(BBsound.ready())return BBsound.fiddle(m,w,dur);
+  const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain(),g2=ctx.createGain();
   o.type="sawtooth";o2.type="square";o.frequency.value=mf(m);o2.frequency.value=mf(m)*1.003;lfo.frequency.value=5.5;lg.gain.value=mf(m)*0.006;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
   f.type="lowpass";f.frequency.value=2600;f.Q.value=1.5;g2.gain.value=0.25;o2.connect(g2);g2.connect(f);o.connect(f);f.connect(g);g.connect(mBus);
   const len=Math.max(0.04,dur*0.92),a=Math.min(0.02,len*0.3);
@@ -733,6 +771,7 @@ function markHash(){try{if(location.hash!=="#tune-"+curN)history.replaceState(nu
 const _loadSong=loadSong;loadSong=function(n){_loadSong(n);markHash()};
 window.addEventListener("hashchange",()=>{const n=hashTune();if(n!==null&&n!==curN)loadSong(n)});
 loadSong(hashTune()??store.get("song",47));
+if(document.readyState==="complete")BBsound.load();else window.addEventListener("load",()=>BBsound.load());
 </script>
 
 </body></html>

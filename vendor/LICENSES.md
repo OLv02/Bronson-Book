@@ -26,6 +26,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## sounds.js
+
+Single guitar and violin notes, trimmed and levelled by `app/tools/make-sounds.mjs`. Both sources are dedicated to the public domain (CC0 1.0), so no credit is required. Thank you to the people who recorded them.
+
+- **Guitar:** Meta Steel Guitar, from Meta Open Sound (https://github.com/facebookincubator/Meta-open-sound).
+- **Violin:** the solo violin in VSCO 2 Community Edition by Versilian Studios (https://github.com/sgossner/VSCO-2-CE).
+
 ## abcjs-basic-6.6.4.min.js
 
 abcjs (https://github.com/paulrosen/abcjs), MIT licence. The licence notice is in the file's header.
